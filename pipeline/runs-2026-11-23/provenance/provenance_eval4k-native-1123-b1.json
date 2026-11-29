@@ -1,0 +1,235 @@
+{
+ "label": "eval4k-native-1123-b1",
+ "input": "4k_testing_b1",
+ "args": "VIDEO_ROOT=$HOME/thesis-videos-1123/inputs RESULTS_ROOT=$HOME/thesis-videos-1123/results",
+ "video_root": "$HOME/thesis-videos-1123/inputs",
+ "run_dir": "$HOME/thesis-videos-1123/results/eval4k-native-1123-b1",
+ "module_yml": "lpr_eff/module_thesis.yml",
+ "env": {
+  "SCHED_MODE": "all",
+  "PLATE_GAP": null,
+  "VEHICLE_GAP": null,
+  "IDLE_MAX_GAP": null,
+  "BACKOFF_FACTOR": null,
+  "KEYFRAMES_ONLY": "0",
+  "FRAME_WIDTH": "3840",
+  "FRAME_HEIGHT": "2160",
+  "PROC_SIZE": null,
+  "MODULE_IMAGE": null,
+  "GST_IMAGE": null
+ },
+ "inputs": [
+  {
+   "path": "4k_testing_b1/20261013_172424_00343_N_A.MP4",
+   "width": 3840,
+   "height": 2160,
+   "nb_frames": 1379,
+   "r_frame_rate": "30/1",
+   "bytes": 186646528,
+   "mtime": 1791926710,
+   "sha256": "71e71bf949ad48d1ba61ea5c9051d3abeca2522c4af6db738a3663ceb5704622"
+  },
+  {
+   "path": "4k_testing_b1/20261013_172645_00344_N_A.MP4",
+   "width": 3840,
+   "height": 2160,
+   "nb_frames": 1800,
+   "r_frame_rate": "30/1",
+   "bytes": 243269632,
+   "mtime": 1791926864,
+   "sha256": "d76cfd0180a827c27f5bb5f3f922d3dbe3d6795d47f557b0371f0387d8bb05e9"
+  },
+  {
+   "path": "4k_testing_b1/20261013_172745_00345_N_A.MP4",
+   "width": 3840,
+   "height": 2160,
+   "nb_frames": 1800,
+   "r_frame_rate": "30/1",
+   "bytes": 243269632,
+   "mtime": 1791926924,
+   "sha256": "55464da9b6eaacfa2423d482aaa5416aa6b89c3399280815486a7bab0641e557"
+  },
+  {
+   "path": "4k_testing_b1/20261013_172845_00346_N_A.MP4",
+   "width": 3840,
+   "height": 2160,
+   "nb_frames": 420,
+   "r_frame_rate": "30/1",
+   "bytes": 56623104,
+   "mtime": 1791926938,
+   "sha256": "4660a7d5f692c3598fd8cff674c8c9e37971abe900ed06711f310695c70e1dc3"
+  },
+  {
+   "path": "4k_testing_b1/20261013_173018_00347_N_A.MP4",
+   "width": 3840,
+   "height": 2160,
+   "nb_frames": 1285,
+   "r_frame_rate": "30/1",
+   "bytes": 174063616,
+   "mtime": 1791927060,
+   "sha256": "b28df2a30a7fb04e7b37aeb2e72d922213c2e98ccad41e62744f90770f190790"
+  },
+  {
+   "path": "4k_testing_b1/20261013_173213_00349_N_A.MP4",
+   "width": 3840,
+   "height": 2160,
+   "nb_frames": 1800,
+   "r_frame_rate": "30/1",
+   "bytes": 243269632,
+   "mtime": 1791927192,
+   "sha256": "5da0fd4594ec9e74f49326e18069a88389231f088c059598cd161a2c7fd335fb"
+  },
+  {
+   "path": "4k_testing_b1/20261013_173313_00350_N_A.MP4",
+   "width": 3840,
+   "height": 2160,
+   "nb_frames": 1800,
+   "r_frame_rate": "30/1",
+   "bytes": 243269632,
+   "mtime": 1791927252,
+   "sha256": "85cb55f7245b03abe81c5d5cb25970da9a4d7d9d105e36b65191f145c9c0004c"
+  },
+  {
+   "path": "4k_testing_b1/20261013_173413_00351_N_A.MP4",
+   "width": 3840,
+   "height": 2160,
+   "nb_frames": 1800,
+   "r_frame_rate": "30/1",
+   "bytes": 243269632,
+   "mtime": 1791927312,
+   "sha256": "062fba00c10b3c94022db5c36a7fe190e11632c0715d58f41fb1248f79e94b4b"
+  }
+ ],
+ "status": {
+  "compose_up_ok": true,
+  "expected_eos": 8,
+  "eos": 8,
+  "errors_in_module_log": 0,
+  "per_clip": [
+   {
+    "clip": "4k_testing_b1/20261013_172424_00343_N_A.MP4",
+    "expected_frames": 1379,
+    "processed_frames": 1379,
+    "complete": true
+   },
+   {
+    "clip": "4k_testing_b1/20261013_172645_00344_N_A.MP4",
+    "expected_frames": 1800,
+    "processed_frames": 1800,
+    "complete": true
+   },
+   {
+    "clip": "4k_testing_b1/20261013_172745_00345_N_A.MP4",
+    "expected_frames": 1800,
+    "processed_frames": 1800,
+    "complete": true
+   },
+   {
+    "clip": "4k_testing_b1/20261013_172845_00346_N_A.MP4",
+    "expected_frames": 420,
+    "processed_frames": 420,
+    "complete": true
+   },
+   {
+    "clip": "4k_testing_b1/20261013_173018_00347_N_A.MP4",
+    "expected_frames": 1285,
+    "processed_frames": 1285,
+    "complete": true
+   },
+   {
+    "clip": "4k_testing_b1/20261013_173213_00349_N_A.MP4",
+    "expected_frames": 1800,
+    "processed_frames": 1800,
+    "complete": true
+   },
+   {
+    "clip": "4k_testing_b1/20261013_173313_00350_N_A.MP4",
+    "expected_frames": 1800,
+    "processed_frames": 1800,
+    "complete": true
+   },
+   {
+    "clip": "4k_testing_b1/20261013_173413_00351_N_A.MP4",
+    "expected_frames": 1800,
+    "processed_frames": 1800,
+    "complete": true
+   }
+  ],
+  "ok": true
+ },
+ "state_before": [
+  "date_utc=2026-11-24T00:26:54.631310106Z",
+  "nvpmodel=NV Power Mode: MAXN_SUPER 2 ",
+  "cpu0 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "cpu1 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "cpu2 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "cpu3 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "cpu4 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "cpu5 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "devfreq vic cur=115200000 min=115200000 max=435200000 gov=tegra_wmark",
+  "devfreq nvjpg cur=499200000 min=115200000 max=499200000 gov=userspace",
+  "devfreq nvdec cur=115200000 min=115200000 max=524800000 gov=tegra_wmark",
+  "devfreq nvjpg cur=499200000 min=115200000 max=499200000 gov=userspace",
+  "devfreq ofa cur=537600000 min=115200000 max=537600000 gov=tegra_wmark",
+  "devfreq gpu cur=1020000000 min=1020000000 max=1020000000 gov=nvhost_podgov",
+  "thermal cpu-thermal=49718",
+  "thermal gpu-thermal=47593",
+  "thermal cv0-thermal=unreadable",
+  "thermal cv1-thermal=unreadable",
+  "thermal cv2-thermal=unreadable",
+  "thermal soc0-thermal=48125",
+  "thermal soc1-thermal=49406",
+  "thermal soc2-thermal=47812",
+  "thermal tj-thermal=49968",
+  "free                total        used        free      shared  buff/cache   available",
+  "free Mem:            7619        2794        1707           4        3118        4588",
+  "free Swap:          16383        2671       13712"
+ ],
+ "state_after": [
+  "date_utc=2026-11-24T00:30:03.734464087Z",
+  "nvpmodel=NV Power Mode: MAXN_SUPER 2 ",
+  "cpu0 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "cpu1 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "cpu2 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "cpu3 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "cpu4 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "cpu5 cur=1728000 min=1728000 max=1728000 gov=schedutil",
+  "devfreq vic cur=115200000 min=115200000 max=435200000 gov=tegra_wmark",
+  "devfreq nvjpg cur=499200000 min=115200000 max=499200000 gov=userspace",
+  "devfreq nvdec cur=115200000 min=115200000 max=524800000 gov=tegra_wmark",
+  "devfreq nvjpg cur=499200000 min=115200000 max=499200000 gov=userspace",
+  "devfreq ofa cur=537600000 min=115200000 max=537600000 gov=tegra_wmark",
+  "devfreq gpu cur=1020000000 min=1020000000 max=1020000000 gov=nvhost_podgov",
+  "thermal cpu-thermal=61031",
+  "thermal gpu-thermal=58312",
+  "thermal cv0-thermal=unreadable",
+  "thermal cv1-thermal=unreadable",
+  "thermal cv2-thermal=unreadable",
+  "thermal soc0-thermal=58687",
+  "thermal soc1-thermal=59625",
+  "thermal soc2-thermal=58406",
+  "thermal tj-thermal=61031",
+  "free                total        used        free      shared  buff/cache   available",
+  "free Mem:            7619        2841        1868           4        2909        4541",
+  "free Swap:          16383        2691       13692"
+ ],
+ "images": [
+  "sha256:32178dc12e9b237c71ad28fc760524f936a3f8977250b93f9f19aa196e80635f ghcr.io/insight-platform/savant-deepstream-l4t@sha256:a8541290e085782c94f6b83ae0f1f5b2709c6f6f6ffc459bbd256d553d3b6f77",
+  "sha256:3ae4f748aedc9270d3f1d822e43e8be9699691c4f0de00c488aed566116179a8 ghcr.io/insight-platform/savant-adapters-gstreamer-l4t@sha256:9e88140d4e89e4d68d8ed522a86bef0b52156de82fcdcd3483fa05c9ee7d6422"
+ ],
+ "code_md5": [
+  "639d1a1f807000921ebf2d71cfc96ae7  ./frame_scheduler.py",
+  "c9d019d6d1bc29ec2e0c0765b21246df  ./lpr_ctc.py",
+  "3303a70c817ac58df644934f9e24f3b6  ./lprnet_converter.py",
+  "21987b7f005f8b964d61168e661b8f96  ./lprnet_converter_v2.py",
+  "e7a917fdbb339609674517587d0d6fb1  ./plate_telemetry.py",
+  "c5803496f5ced9a3a5c9f2ac9d9579e7  ./plate_telemetry_v2.py",
+  "08007fe34ca75407fb82e819fb4b5b09  ./module_eff_allveh.yml",
+  "bd51cbc4e9363ac9111ce7bf17fe9e07  ./module_eff.yml",
+  "1b11af2643a4923d7cef0f2c97849801  ./module_thesis.yml",
+  "5dea252cfb2c4a7b8e626c4c79ba46a3  ./tracker_sparse.yml",
+  "6116fbeafc6e0935d348d1683a9117ed  ./dict_us.txt",
+  "29df30e4bd24cc5d5f9b7bc16c4917ef  $HOME/lpr-efficient/scripts/run_thesis.sh",
+  "91e26a29caec58eae5fa4135b00575ac  $HOME/lpr-efficient/compose/lpr-eff.yml"
+ ]
+}

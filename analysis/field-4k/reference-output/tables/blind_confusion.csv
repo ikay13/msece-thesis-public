@@ -1,0 +1,6 @@
+blind \ final,full,partial,cannot_read,not_a_plate,two_vehicles
+full,38,0,0,0,0
+partial,2,4,0,0,0
+cannot_read,0,0,2,0,0
+not_a_plate,0,0,0,6,0
+two_vehicles,0,0,0,0,2

@@ -1,0 +1,17 @@
+# Every file is stored byte for byte (no end-of-line conversion), so that data/**/SHA256SUMS,
+# calibration/images/charuco-96/SHA256SUMS, the hashes in the run records and the MD5s that the thesis cites
+# (pipeline/samples/lpr_eff/module_thesis.yml, tracker_sparse.yml) still match after a clone and inside the
+# GitHub/Zenodo source archive. Text files written on the Windows analysis computer keep their CRLF line ends:
+# the seven telemetry records CHECKS*.json, MERGE.json, run.json, clip_tracks.csv and clip_tracks.json in
+# data/field-4k-2026-10/telemetry/, the files in analysis/field-4k/reference-output/, the outputs and tables
+# under calibration/ and seven of its MATLAB scripts.
+# No Git LFS: GitHub's source archives (which Zenodo archives) would hold only LFS pointer files.
+* -text
+*.png binary
+*.jpg binary
+*.JPG binary
+*.jpeg binary
+*.mat binary
+*.pdf binary
+*.gz binary
+*.zip binary

@@ -1,0 +1,17 @@
+# Exact versions of the packages that the scripts and tests in analysis/ import, as installed in the environment
+# that produced analysis/field-4k/reference-output (CPython 3.14.10, 64-bit Windows). The environment has no pip;
+# the list was read with importlib.metadata.
+#   eval4k_stats.py:      numpy, pandas, scipy, matplotlib (and PyYAML through read_rules.py)
+#   compare_reference.py: standard library only
+#   read_rules.py:        numpy, pandas, PyYAML
+#   tests/:               numpy, pandas, PyYAML, pytest
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.1
+PyYAML==6.0.3
+pytest==9.2.0
+scipy==1.18.1
+# Not imported directly; installed in the same environment as dependencies of the packages above:
+# contourpy==1.4.0 cycler==0.12.1 fonttools==4.68.0 kiwisolver==1.5.1 packaging==26.3 pillow==13.0.0
+# pyparsing==3.3.3 python-dateutil==4.0.0 tzdata==2026.6 colorama==0.4.6 iniconfig==2.3.1 pluggy==1.7.0
+# Pygments==2.21.0

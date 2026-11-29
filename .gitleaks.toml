@@ -1,0 +1,16 @@
+# gitleaks configuration (secrets) for msece-thesis-public, gitleaks 8.30.1: the default rule set.
+# A second, private configuration with privacy rules (paths, hosts, e-mails, MACs, SSIDs, GPS) is
+# kept outside this repository, because it has to name the private values it looks for.
+# Run before the first commit and before every push (exit code 1 = findings):
+#   gitleaks dir . --no-banner --redact -v
+#   gitleaks git . --no-banner --redact -v
+# Mark a reviewed line with `gitleaks:allow` only after checking it.
+
+title = "msece-thesis-public secrets"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "License texts"
+paths = ['''(^|/)LICENSES/''']

@@ -1,0 +1,15 @@
+{
+ "label": "thesis3-1080",
+ "input": "20251103_152221_00611_N_A.MP4",
+ "proc_w": 1920,
+ "proc_h": 1080,
+ "clips": 1,
+ "processing_s": 13.32,
+ "processed_frames": 1800,
+ "fps": 135.2,
+ "mean_power_W": 16.97,
+ "energy_J": 226.0,
+ "mean_gpu_pct": 62.5,
+ "max_ram_MB": 5515,
+ "ok": true
+}

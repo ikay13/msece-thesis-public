@@ -1,0 +1,18 @@
+
+=== 96-image final (A)  (calibration\matlab\..\original\fisheye_calibration_export\matlab_workspace.mat)
+a0 = 2059.1718 px | centre = (1955.0625, 1115.7445) | stretch = [0.999833 0.0059545; -0.00234142 1]
+HFOV  = 110.611 deg  (left 56.362, right 54.249)
+VFOV  = 60.790 deg  (top 31.409, bottom 29.381)
+DFOV  = 127.850 deg (TL-BR), 128.249 deg (TR-BL)
+Equidistant approximation (as in another_compareFOV...): H 106.847, V 60.101 deg
+Round-trip check via worldToImage: max reprojection difference 9.09e-13 px
+undistortFisheyePoints: HFOV 110.611, VFOV 60.790 deg
+
+=== 68-image (Dec 3)  (calibration\matlab\..\original\cameraParams.mat)
+a0 = 2071.4580 px | centre = (1953.9934, 1116.8289) | stretch = [1.00005 0.00585369; -0.00318211 1]
+HFOV  = 109.999 deg  (left 56.019, right 53.980)
+VFOV  = 60.449 deg  (top 31.264, bottom 29.184)
+DFOV  = 127.218 deg (TL-BR), 127.506 deg (TR-BL)
+Equidistant approximation (as in another_compareFOV...): H 106.213, V 59.745 deg
+Round-trip check via worldToImage: max reprojection difference 6.82e-13 px
+undistortFisheyePoints: HFOV 109.999, VFOV 60.449 deg

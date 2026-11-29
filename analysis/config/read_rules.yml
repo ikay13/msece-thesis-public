@@ -1,0 +1,29 @@
+# Read-acceptance rules for read_rules.py (offline; the Orin stores every raw read, so these can be
+# tightened or loosened at any time without re-running). Every value is PROVISIONAL until it has been
+# chosen on a calibration split of hand-labelled plates and then evaluated on a separate held-out split
+# (choosing and evaluating on the same plates would overstate accuracy).
+# Decisions so far (James, 2026-11-18): short plates are real (university buses with 4 characters,
+# specialty plates with 1-2), so length must not decide; a score condition is wanted; persistence over
+# time may be contiguous or cumulative; partial reads and no-reads must be counted, not dropped.
+
+read:                     # one LPRNet reading on one frame
+  min_chars: 1            # do not exclude short plates by length
+  max_chars: 8            # US plates have at most 8 characters
+  min_score: 0.5          # product of the emitted characters' probabilities (lpr_all_score)
+  min_char_conf: 0.0      # lowest single-character probability (0 = no extra condition)
+
+track:                    # one plate track (NvDCF track id within one clip)
+  consensus: position_vote  # 'mode' = most frequent whole string; 'position_vote' = per-character vote
+                            # weighted by character probability over readings of the modal length
+                            # (whole-string mode is weak on noisy OCR: votes split across near-identical strings)
+  min_share: 0.5          # mode: the string's share of accepted readings; position_vote: the weakest
+                          # position's winning vote fraction
+  min_position_agreement: 1.0   # position_vote: fraction of characters a reading must share with the
+                                # consensus to count towards its time (1.0 = identical)
+  max_gap_s: 0.5          # a longer gap between two readings of the consensus breaks a contiguous run
+  min_contiguous_s: 0.5   # consensus held this long without a break ...
+  min_cumulative_s: 1.0   # ... or accumulated over the whole track
+  require: any            # contiguous | cumulative | any | both
+
+partial:
+  char_conf_floor: 0.5    # in a partial read, characters whose mean probability is below this become '?'

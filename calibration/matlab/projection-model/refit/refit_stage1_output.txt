@@ -1,0 +1,121 @@
+refit_stage1_fit | 17-Nov-2026 04:06:53 | MATLAB 26.2.0.3433840 (R2026b) Update 1
+
+################ 96-image: 96 images, 5184 corners used (0 NaN dropped); MATLAB MeanReprojectionError 0.5003 px
+VALIDATION  rotvec round trip max|dR| 4.44e-16 | own Scaramuzza projection vs worldToImage: max 1.44e-12 px, RMS 3.77e-13 px
+            MATLAB solution evaluated by own code: RMS 0.5817 px, mean 0.5003 px
+COVERAGE    detected-corner theta (MATLAB model): max 1.0379 rad (59.47 deg) at px (76, 275); 99th pct 0.9778 rad
+            theta > 1 rad: 15 of 5184 points (0.29%) in 8 images; 0.9-1 rad: 480; frame-corner theta TL/TR/BL/BR = 1.1414/1.1127/1.1266/1.0901 rad
+            theta>1 rad points by image quadrant: TL 12, TR 1, BL 2, BR 0
+
+FITS (96-image). RMS = sqrt(mean |residual|^2); bins by theta of the detected corner (MATLAB model).
+model                                 np     RMS    mean     max |  th<0.5   0.5-1      >1 |      dAIC      dBIC | iter ex 1st-opt
+                                                                 |    2007    3162      15 |  <- points per bin
+equidistant r=f*th                     1  1.1426  0.9267   5.724 |  0.9755  1.2323  1.9359 |   13992.1   13976.0 |   25  3 7.6e-04
+equisolid r=2f*sin(th/2)               1  0.6343  0.5409   5.389 |  0.5755  0.6666  1.0332 |    1788.5    1772.3 |   21  3 1.1e-03
+stereographic r=2f*tan(th/2)           1  2.9682  2.3356  17.380 |  2.1806  3.3562  5.8335 |   33787.6   33771.5 |   25  3 1.2e-03
+orthographic r=f*sin(th)               1  2.3242  1.7445  11.771 |  1.7123  2.6208  5.1701 |   28716.7   28700.5 |   75  2 2.5e-03
+rectilinear r=f*tan(th)                1  4.1998  3.4111  22.668 |  3.3612  4.6014 10.9893 |   40984.8   40968.6 |   34  3 6.9e-04
+sine family r=(f/k)sin(k*th)           2  0.5979  0.5140   5.363 |  0.5817  0.6074  0.7243 |     566.4     557.5 |   29  2 7.1e-04
+tangent family r=(f/k)tan(k*th)        2  0.5932  0.5098   5.363 |  0.5777  0.6023  0.6804 |     400.0     391.1 |   23  3 1.0e-03
+equidistant+k1*th^3 (KB1)              2  0.5997  0.5154   5.363 |  0.5831  0.6092  0.7393 |     625.8     616.9 |   22  3 4.0e-04
+equisolid+d1*u^3, u=2sin(th/2)         2  0.6026  0.5178   5.365 |  0.5829  0.6138  0.7848 |     726.3     717.4 |   27  3 1.1e-03
+Scaramuzza a0,a2,a3,a4 (own refit)     4  0.5817  0.5003   5.356 |  0.5697  0.5894  0.5520 |       0.0       5.6 |   39  3 1.6e-03
+equidistant+k1*th^3+k2*th^5 (KB2)      3  0.5818  0.5006   5.361 |  0.5695  0.5896  0.5491 |       1.7       0.0 |   30  3 8.3e-04
+equisolid+d1*u^3+d2*u^5                3  0.5823  0.5012   5.366 |  0.5698  0.5902  0.5535 |      17.3      15.6 |   21  3 1.1e-03
+stereographic+d1*u^3, u=2tan(th/2)     2  0.8595  0.7276   5.429 |  0.7567  0.9058  2.4005 |    8091.1    8082.2 |   25  3 1.5e-03
+
+PARAMETERS (96-image): estimate (formal SE | cluster-robust-by-image SE)
+equidistant r=f*th                    f 1854.574 (2.031|12.257) | c (1951.97, 1100.76) (1.46|8.24, 1.62|10.01) | Sm [0.99371 0.00586; -0.00243 1]
+equisolid r=2f*sin(th/2)              f 2099.851 (1.071|3.904) | c (1955.73, 1120.10) (0.68|2.77, 0.73|2.76) | Sm [1.00026 0.00605; -0.00224 1]
+stereographic r=2f*tan(th/2)          f 2418.053 (13.618|107.861) | c (2071.04, 1174.99) (13.98|110.79, 13.97|77.56) | Sm [0.97858 0.00779; -0.00051 1]
+orthographic r=f*sin(th)              f 2997.852 (5.014|25.791) | c (1964.16, 1141.75) (2.27|13.72, 2.74|15.93) | Sm [1.00482 0.00764; -0.00065 1]
+rectilinear r=f*tan(th)               f 5125.668 (57.828|546.215) | c (1453.56, 691.60) (41.07|374.51, 45.66|219.64) | Sm [1.03102 0.01374; 0.00545 1]
+sine family r=(f/k)sin(k*th)          f 2044.969 (1.809|6.421) k 0.4481 (0.0015|0.0057) q=k^2 0.20082 (0.00136|0.00507) | c (1955.35, 1116.85) (0.65|2.09, 0.71|2.62) | Sm [0.99941 0.00598; -0.00231 1]
+tangent family r=(f/k)tan(k*th)       f 2048.466 (1.819|6.356) k -0.3252 (0.0011|0.0041) q=k^2 -0.10578 (0.00074|0.00266) | c (1955.29, 1116.75) (0.65|2.07, 0.71|2.54) | Sm [0.99950 0.00598; -0.00232 1]
+equidistant+k1*th^3 (KB1)             f 2043.766 (1.806|6.440) p2 -0.03290 (0.00022|0.00083) | c (1955.36, 1116.87) (0.65|2.09, 0.72|2.64) | Sm [0.99938 0.00598; -0.00231 1]
+equisolid+d1*u^3, u=2sin(th/2)        f 2047.022 (1.875|6.930) p2 0.00891 (0.00027|0.00107) | c (1955.43, 1117.23) (0.65|2.14, 0.72|2.64) | Sm [0.99941 0.00599; -0.00230 1]
+Scaramuzza a0,a2,a3,a4 (own refit)    f 2059.185 (1.903|6.131) a2 -1.82562e-04 a3 1.26603e-09 a4 -4.81418e-12 | c (1955.06, 1115.75) (0.66|2.12, 0.70|2.35) | Sm [0.99983 0.00595; -0.00234 1]
+equidistant+k1*th^3+k2*th^5 (KB2)     f 2059.469 (1.882|5.980) p2 -0.04284 (0.00046|0.00149) p3 0.00673 (0.00028|0.00087) | c (1954.93, 1115.73) (0.66|2.12, 0.70|2.35) | Sm [0.99982 0.00595; -0.00234 1]
+equisolid+d1*u^3+d2*u^5               f 2059.680 (1.886|6.009) p2 -0.00266 (0.00051|0.00169) p3 0.00884 (0.00034|0.00108) | c (1954.81, 1115.75) (0.66|2.14, 0.70|2.34) | Sm [0.99980 0.00595; -0.00235 1]
+stereographic+d1*u^3, u=2tan(th/2)    f 2005.072 (2.567|12.576) p2 -0.08742 (0.00025|0.00148) | c (1955.84, 1120.00) (0.84|4.07, 1.05|5.54) | Sm [0.99693 0.00608; -0.00221 1]
+
+NESTED TESTS (96-image): chi2 = (SSR_restricted - SSR_family)/sigma2_family (1 dof; iid assumption)
+  equisolid     within sine      : chi2 =     1226.3  (RMS 0.6343 -> 0.5979 px)
+  equidistant   within sine      : chi2 =    25946.5  (RMS 1.1426 -> 0.5979 px)
+  orthographic  within sine      : chi2 =   138072.2  (RMS 2.3242 -> 0.5979 px)
+  equidistant   within tangent   : chi2 =    26524.8  (RMS 1.1426 -> 0.5932 px)
+  stereographic within tangent   : chi2 =   235249.7  (RMS 2.9682 -> 0.5932 px)
+  rectilinear   within tangent   : chi2 =   480786.2  (RMS 4.1998 -> 0.5932 px)
+  equisolid     within equisolid1: chi2 =     1057.8  (RMS 0.6343 -> 0.6026 px)
+  equidistant   within kb1       : chi2 =    25742.5  (RMS 1.1426 -> 0.5997 px)
+  sine family q = k^2 = 0.20082: z vs equidistant 147.4/39.6, vs equisolid -36.1/-9.7, vs orthographic -586.7/-157.7 (formal/robust)
+  tangent family q = k^2 = -0.10578: z vs equidistant -143.6/-39.7, vs stereographic -482.9/-133.6, vs rectilinear -1500.9/-415.2 (formal/robust)
+
+MODEL FOV (96-image): back-projected through each fitted model; corners are beyond the data if theta > max detected
+model                                     thTL     thTR     thBL     thBR |     HFOV     VFOV     DFOV
+equidistant r=f*th                      69.441   67.945   69.040   67.126 |  119.383   66.732  136.566
+equisolid r=2f*sin(th/2)                64.755   63.036   63.754   61.553 |  108.794   59.610  126.301
+stereographic r=2f*tan(th/2)            53.022   48.204   51.656   46.001 |   88.261   50.339   99.022
+orthographic r=f*sin(th)                48.817   47.077   47.496   45.031 |   79.211   42.244   93.835
+rectilinear r=f*tan(th)                 16.909   25.353   21.846   27.942 |   39.685   23.674   44.782
+sine family r=(f/k)sin(k*th)            65.877   64.170   64.971   62.800 |  111.119   61.101  128.671
+tangent family r=(f/k)tan(k*th)         65.782   64.085   64.882   62.723 |  110.992   61.021  128.499
+equidistant+k1*th^3 (KB1)               65.909   64.199   65.001   62.826 |  111.164   61.129  128.730
+equisolid+d1*u^3, u=2sin(th/2)          65.853   64.137   64.933   62.749 |  111.012   61.030  128.597
+Scaramuzza a0,a2,a3,a4 (own refit)      65.397   63.754   64.549   62.456 |  110.611   60.790  127.849
+equidistant+k1*th^3+k2*th^5 (KB2)       65.419   63.777   64.568   62.476 |  110.622   60.796  127.891
+equisolid+d1*u^3+d2*u^5                 65.452   63.807   64.594   62.501 |  110.637   60.803  127.948
+stereographic+d1*u^3, u=2tan(th/2)      67.254   65.306   66.131   63.675 |  112.292   61.875  130.921
+(angles in deg; max detected corner theta 59.468 deg; 1 rad = 57.296 deg)
+fit times [1 0 0 1 1 1 0 0 0 1 1 0 0] s; cond(JtJ) range 7.4e+11..5.2e+13; elapsed 9.8 s
+
+################ 68-image: 68 images, 3672 corners used (0 NaN dropped); MATLAB MeanReprojectionError 0.4935 px
+VALIDATION  rotvec round trip max|dR| 3.33e-16 | own Scaramuzza projection vs worldToImage: max 1.44e-12 px, RMS 3.73e-13 px
+            MATLAB solution evaluated by own code: RMS 0.5806 px, mean 0.4935 px
+COVERAGE    detected-corner theta (MATLAB model): max 1.0324 rad (59.15 deg) at px (76, 275); 99th pct 0.9661 rad
+            theta > 1 rad: 7 of 3672 points (0.19%) in 3 images; 0.9-1 rad: 302; frame-corner theta TL/TR/BL/BR = 1.1356/1.1071/1.1193/1.0849 rad
+            theta>1 rad points by image quadrant: TL 5, TR 2, BL 0, BR 0
+
+FITS (68-image). RMS = sqrt(mean |residual|^2); bins by theta of the detected corner (MATLAB model).
+model                                 np     RMS    mean     max |  th<0.5   0.5-1      >1 |      dAIC      dBIC | iter ex 1st-opt
+                                                                 |    1049    2616       7 |  <- points per bin
+equidistant r=f*th                     1  1.1191  0.8680   6.421 |  0.8197  1.2163  1.8301 |    9633.7    9619.9 |   26  3 1.1e-03
+equisolid r=2f*sin(th/2)               1  0.6301  0.5272   2.333 |  0.4982  0.6748  0.9649 |    1197.7    1183.9 |   18  3 1.1e-03
+stereographic r=2f*tan(th/2)           1  3.5905  2.6369  33.378 |  2.6308  3.9025  5.8438 |   26757.2   26743.4 |   47  3 7.2e-04
+orthographic r=f*sin(th)               1  2.3763  1.6661  13.429 |  1.3495  2.6715  4.6908 |   20694.6   20680.8 |   97  3 1.0e-03
+rectilinear r=f*tan(th)                1  5.9881  4.4552  43.133 |  4.5133  6.4558 13.4833 |   34269.6   34255.8 |   51  3 8.2e-03
+sine family r=(f/k)sin(k*th)           2  0.6026  0.5103   2.566 |  0.4998  0.6390  0.6850 |     543.8     536.9 |   21  3 5.0e-04
+tangent family r=(f/k)tan(k*th)        2  0.5961  0.5050   2.549 |  0.4950  0.6320  0.6353 |     384.5     377.6 |   30  2 1.2e-03
+equidistant+k1*th^3 (KB1)              2  0.6049  0.5121   2.571 |  0.5016  0.6414  0.7015 |     600.0     593.1 |   24  3 5.8e-04
+equisolid+d1*u^3, u=2sin(th/2)         2  0.6077  0.5141   2.544 |  0.5018  0.6449  0.7506 |     668.5     661.6 |   32  2 1.1e-03
+Scaramuzza a0,a2,a3,a4 (own refit)     4  0.5806  0.4935   2.506 |  0.4874  0.6143  0.4567 |       2.3       9.2 |   21  3 1.6e-03
+equidistant+k1*th^3+k2*th^5 (KB2)      3  0.5806  0.4937   2.507 |  0.4874  0.6143  0.4561 |       0.0       0.0 |   21  3 6.6e-04
+equisolid+d1*u^3+d2*u^5                3  0.5809  0.4942   2.508 |  0.4878  0.6146  0.4669 |       8.2       8.2 |   25  3 6.7e-04
+stereographic+d1*u^3, u=2tan(th/2)     2  0.9104  0.7598   4.076 |  0.7246  0.9681  2.4155 |    6604.6    6597.7 |   27  3 2.4e-03
+
+PARAMETERS (68-image): estimate (formal SE | cluster-robust-by-image SE)
+equidistant r=f*th                    f 1873.738 (2.112|12.260) | c (1978.24, 1134.47) (1.36|8.92, 1.52|9.65) | Sm [0.99526 0.00462; -0.00441 1]
+equisolid r=2f*sin(th/2)              f 2102.531 (1.093|3.785) | c (1950.46, 1115.32) (0.64|2.58, 0.70|1.96) | Sm [0.99993 0.00611; -0.00292 1]
+sine family r=(f/k)sin(k*th)          f 2056.858 (2.020|7.789) k 0.4540 (0.0018|0.0069) q=k^2 0.20607 (0.00167|0.00623) | c (1954.14, 1117.39) (0.64|2.28, 0.70|2.43) | Sm [0.99943 0.00590; -0.00314 1]
+tangent family r=(f/k)tan(k*th)       f 2060.836 (2.029|7.950) k -0.3299 (0.0014|0.0051) q=k^2 -0.10886 (0.00090|0.00337) | c (1953.94, 1117.21) (0.63|2.26, 0.69|2.34) | Sm [0.99956 0.00590; -0.00314 1]
+Scaramuzza a0,a2,a3,a4 (own refit)    f 2071.455 (2.107|8.723) a2 -1.82780e-04 a3 1.75163e-09 a4 -4.83848e-12 | c (1954.00, 1116.84) (0.63|2.31, 0.67|2.16) | Sm [1.00005 0.00585; -0.00318 1]
+
+NESTED TESTS (68-image): chi2 = (SSR_restricted - SSR_family)/sigma2_family (1 dof; iid assumption)
+  equisolid     within sine      : chi2 =      647.3  (RMS 0.6301 -> 0.6026 px)
+  equidistant   within sine      : chi2 =    16969.7  (RMS 1.1191 -> 0.6026 px)
+  stereographic within tangent   : chi2 =   244502.7  (RMS 3.5905 -> 0.5961 px)
+  sine family q = k^2 = 0.20607: z vs equidistant 123.1/33.1, vs equisolid -26.2/-7.1, vs orthographic -474.2/-127.5 (formal/robust)
+  tangent family q = k^2 = -0.10886: z vs equidistant -120.5/-32.3, vs stereographic -397.1/-106.4, vs rectilinear -1227.0/-328.7 (formal/robust)
+
+MODEL FOV (68-image): back-projected through each fitted model; corners are beyond the data if theta > max detected
+model                                     thTL     thTR     thBL     thBR |     HFOV     VFOV     DFOV
+equidistant r=f*th                      69.954   66.909   68.391   65.246 |  117.979   66.049  135.190
+equisolid r=2f*sin(th/2)                64.477   63.011   63.586   61.720 |  108.681   59.531  126.191
+sine family r=(f/k)sin(k*th)            65.544   63.855   64.569   62.527 |  110.528   60.756  128.065
+tangent family r=(f/k)tan(k*th)         65.434   63.763   64.469   62.445 |  110.382   60.664  127.873
+equidistant+k1*th^3 (KB1)               65.582   63.886   64.604   62.555 |  110.579   60.788  128.131
+Scaramuzza a0,a2,a3,a4 (own refit)      65.065   63.430   64.131   62.159 |  109.999   60.449  127.218
+(angles in deg; max detected corner theta 59.150 deg; 1 rad = 57.296 deg)
+fit times [0 0 1 1 1 0 0 0 0 0 0 0 0] s; cond(JtJ) range 3.8e+11..4.6e+13; elapsed 15.5 s
+
+figures written; quiver panels: equisolid, equidistant, scaramuzza; magnification x50. total 29.9 s

@@ -1,0 +1,546 @@
+vehicle_id,verdict,candidate_no,truth,typed_string,same_vehicle_as,plate_state,frame_class,notes,rater,review_date,top1_at_review
+V0001,partial,,,????QJ,,cannot tell,framed,,R1,2026-11-24,LL7
+V0002,other_candidate,2,YBF5007,,,TX,framed,,R1,2026-11-24,BF5007
+V0003,top1_correct,,414HCK,,,cannot tell,framed,,R1,2026-11-24,414HCK
+V0004,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,4LRCK
+V0005,partial,,,TJ?0173,,TX,framed,,R1,2026-11-24,7JF0173
+V0006,top1_correct,,TTS2988,,,FL,framed,,R1,2026-11-24,TTS2988
+V0007,partial,,,TTS35??,,TX,framed,,R1,2026-11-24,TTS5988
+V0008,top1_correct,,2C09107,,,FL,framed,,R1,2026-11-24,2C09107
+V0009,top1_correct,,950HHG,,,cannot tell,framed,,R1,2026-11-24,950HHG
+V0010,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,FUTTF17
+V0011,other_candidate,4,MLS5981,,,TX,framed,,R1,2026-11-24,HLS59B1
+V0012,other_candidate,3,DLR00653,,,TX,framed,,R1,2026-11-24,DLR0065
+V0013,top1_correct,,SDW5014,,,TX,framed,,R1,2026-11-24,SDW5014
+V0014,partial,,,SQ?5014,,TX,framed,,R1,2026-11-24,SDV5014
+V0015,partial,,,5TM210?,,TX,framed,BENT LICENSE PLATE ON RIGHT SIDE,R1,2026-11-24,5TM210
+V0016,other_candidate,3,669BLV,,,cannot tell,framed,,R1,2026-11-24,669BL
+V0017,top1_correct,,476ESJ,,,cannot tell,framed,,R1,2026-11-24,476ESJ
+V0018,top1_correct,,XRJ6264,,,TX,unframed,,R1,2026-11-24,XRJ6264
+V0019,top1_correct,,TPP8993,,,TX,framed,,R1,2026-11-24,TPP8993
+V0020,top1_correct,,154,,,cannot tell,framed,3-CHARACTER SPECIALTY PLATE,R1,2026-11-24,154
+V0021,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,M
+V0022,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,FF072
+V0023,top1_correct,,NHB2692,,,TX,unframed,,R1,2026-11-24,NHB2692
+V0024,top1_correct,,DLR00653,,,TX,framed,,R1,2026-11-24,DLR00653
+V0025,typed_truth,,DLR00653,DLR00653,,TX,framed,,R1,2026-11-24,DLRD0653
+V0026,partial,,,?????25,,TX,unframed,,R1,2026-11-24,LU479
+V0027,partial,,,????215,,cannot tell,unframed,,R1,2026-11-24,GTTJ015
+V0028,top1_correct,,DLR00653,,,TX,framed,,R1,2026-11-24,DLR00653
+V0029,top1_correct,,XWL2804,,,TX,framed,,R1,2026-11-24,XWL2804
+V0030,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,TUMTT
+V0031,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,FXA3
+V0032,cannot_read,,,,,TX,framed,,R1,2026-11-24,F17TZ
+V0033,cannot_read,,,,,TX,framed,,R1,2026-11-24,II
+V0034,top1_correct,,DLR00653,,,TX,framed,,R1,2026-11-24,DLR00653
+V0035,top1_correct,,DLR00653,,,TX,framed,,R1,2026-11-24,DLR00653
+V0036,typed_truth,,DLR00653,DLR00653,,TX,framed,,R1,2026-11-24,DLRD0653
+V0037,top1_correct,,DLR00653,,,TX,framed,,R1,2026-11-24,DLR00653
+V0038,typed_truth,,DLR00653,DLR00653,,TX,framed,,R1,2026-11-24,DL00653
+V0039,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,BTL47
+V0040,typed_truth,,490S8760,490S8760,,TX,framed,,R1,2026-11-24,49DSB760
+V0041,other_candidate,2,NPS6988,,,TX,framed,,R1,2026-11-24,PS6988
+V0042,top1_correct,,YCS2756,,,TX,unframed,,R1,2026-11-24,YCS2756
+V0043,top1_correct,,JLZ7162,,,TX,framed,,R1,2026-11-24,JLZ7162
+V0044,top1_correct,,YRL9418,,,TX,framed,,R1,2026-11-24,YRL9418
+V0045,top1_correct,,NLJ6262,,,TX,unframed,,R1,2026-11-24,NLJ6262
+V0046,top1_correct,,918KEU,,,LA,framed,,R1,2026-11-24,918KEU
+V0047,other_candidate,3,YGP0536,,,TX,unframed,,R1,2026-11-24,YGP0538
+V0048,top1_correct,,PLV9671,,,cannot tell,framed,,R1,2026-11-24,PLV9671
+V0049,top1_correct,,SDW1253,,,TX,framed,,R1,2026-11-24,SDW1253
+V0050,top1_correct,,WDD2053,,,cannot tell,framed,,R1,2026-11-24,WDD2053
+V0051,typed_truth,,VHF7634,VHF7634,,TX,unframed,,R1,2026-11-24,VF7634
+V0052,top1_correct,,YRF7634,,,TX,framed,,R1,2026-11-24,YRF7634
+V0053,typed_truth,,VRF1634,VRF1634,,TX,framed,,R1,2026-11-24,VBFT634
+V0054,top1_correct,,938JGD,,,cannot tell,framed,,R1,2026-11-24,938JGD
+V0055,typed_truth,,NMJ1333,NMJ1333,,cannot tell,unframed,,R1,2026-11-24,WMJ1333
+V0056,partial,,,??E238?,,TX,framed,,R1,2026-11-24,PK2388
+V0057,cannot_read,,,,,TX,framed,,R1,2026-11-24,VRE2388
+V0058,top1_correct,,499JWF,,,cannot tell,unframed,,R1,2026-11-24,499JWF
+V0059,other_candidate,7,XXJ0205,,,TX,framed,,R1,2026-11-24,XJ0205
+V0060,top1_correct,,578HJX,,,LA,framed,,R1,2026-11-24,578HJX
+V0061,top1_correct,,106ES,,,cannot tell,framed,,R1,2026-11-24,106ES
+V0062,top1_correct,,SVP4004,,,TX,framed,,R1,2026-11-24,SVP4004
+V0063,top1_correct,,106ESI,,,cannot tell,framed,,R1,2026-11-24,106ESI
+V0064,typed_truth,,NMJ1333,NMJ1333,,TX,framed,,R1,2026-11-24,M11333
+V0065,typed_truth,,XXJ0205,XXJ0205,,TX,framed,,R1,2026-11-24,YJ8205
+V0066,top1_correct,,103JHD,,,LA,framed,,R1,2026-11-24,103JHD
+V0067,cannot_read,,,,,cannot tell,framed,OVER-EXPOSURE / LOW CONTRAST,R1,2026-11-24,878
+V0068,typed_truth,,XRB1884,XRB1884,,TX,framed,,R1,2026-11-24,RB1884
+V0069,top1_correct,,GX55HT,,,TX,unframed,,R1,2026-11-24,GX55HT
+V0070,top1_correct,,GX55HT,,,TX,unframed,,R1,2026-11-24,GX55HT
+V0071,cannot_read,,,,,cannot tell,framed,OVER-EXPOSURE / LOW CONTRAST,R1,2026-11-24,803
+V0072,top1_correct,,938JGD,,,LA,framed,,R1,2026-11-24,938JGD
+V0073,cannot_read,,,,,TX,unframed,,R1,2026-11-24,156
+V0074,top1_correct,,VGL8972,,,TX,unframed,,R1,2026-11-24,VGL8972
+V0075,cannot_read,,,,,TX,framed,,R1,2026-11-24,MVS
+V0076,cannot_read,,,,,TX,framed,FRONT,R1,2026-11-24,1S5T1
+V0077,cannot_read,,,,,TX,framed,,R1,2026-11-24,1101L1
+V0078,cannot_read,,,,,TX,framed,,R1,2026-11-24,4Y173
+V0079,cannot_read,,,,,TX,framed,,R1,2026-11-24,KJFETB
+V0080,cannot_read,,,,,TX,framed,,R1,2026-11-24,FVJ913
+V0081,cannot_read,,,,,TX,framed,,R1,2026-11-24,H779
+V0082,cannot_read,,,,,TX,cannot tell,,R1,2026-11-24,815
+V0083,other_candidate,4,938JG0,,,LA,framed,,R1,2026-11-24,938JG
+V0084,cannot_read,,,,,TX,framed,,R1,2026-11-24,8
+V0085,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,715
+V0086,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,7
+V0087,cannot_read,,,,,cannot tell,framed,FRONT,R1,2026-11-24,I6T
+V0088,cannot_read,,,,,TX,framed,,R1,2026-11-24,U11T1
+V0089,cannot_read,,,,,TX,framed,FRONT,R1,2026-11-24,1T2157
+V0090,cannot_read,,,,,TX,framed,,R1,2026-11-24,118789
+V0091,top1_correct,,938JGD,,,cannot tell,framed,,R1,2026-11-24,938JGD
+V0092,typed_truth,,VGL8972,VGL8972,,TX,unframed,,R1,2026-11-24,GL8972
+V0093,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,167
+V0094,top1_correct,,WDD2053,,,TX,framed,,R1,2026-11-24,WDD2053
+V0095,cannot_read,,,,,cannot tell,framed,OVER-EXPOSURE / LOW CONTRAST,R1,2026-11-24,89
+V0096,typed_truth,,VCH1568,VCH1568,,TX,unframed,,R1,2026-11-24,7CH1568
+V0097,typed_truth,,VCH1558,VCH1558,,TX,unframed,,R1,2026-11-24,YCH1568
+V0098,other_candidate,2,YKB3616,,,TX,framed,,R1,2026-11-24,KB3616
+V0099,cannot_read,,,,,cannot tell,unframed,FRONT,R1,2026-11-24,A119
+V0100,cannot_read,,,,,cannot tell,unframed,,R1,2026-11-24,7607
+V0101,top1_correct,,XPM9728,,,TX,unframed,,R1,2026-11-24,XPM9728
+V0102,top1_correct,,AJ35358,,,TX,framed,,R1,2026-11-24,AJ35358
+V0103,typed_truth,,AJ35358,AJ35358,,TX,framed,,R1,2026-11-24,IJ35358
+V0104,top1_correct,,Z454504,,,LA,framed,,R1,2026-11-24,Z454504
+V0105,top1_correct,,Z454504,,,cannot tell,unframed,,R1,2026-11-24,Z454504
+V0106,top1_correct,,LLZ7456,,,TX,framed,,R1,2026-11-24,LLZ7456
+V0107,partial,,,?WW7134,,TX,framed,FRONT,R1,2026-11-24,WW7134
+V0108,typed_truth,,THN7134,THN7134,,TX,framed,,R1,2026-11-24,XWM7134
+V0109,partial,,,??7134,,TX,framed,,R1,2026-11-24,7V7134
+V0110,top1_correct,,SDZ1206,,,TX,framed,,R1,2026-11-24,SDZ1206
+V0111,top1_correct,,MSW0742,,,TX,unframed,,R1,2026-11-24,MSW0742
+V0112,top1_correct,,XYZ8569,,,TX,framed,,R1,2026-11-24,XYZ8569
+V0113,top1_correct,,TJR8697,,,TX,framed,,R1,2026-11-24,TJR8697
+V0114,top1_correct,,Z901499,,,LA,framed,,R1,2026-11-24,Z901499
+V0115,typed_truth,,Z901499,Z901499,,LA,framed,,R1,2026-11-24,901499
+V0116,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,73
+V0117,typed_truth,,SDW1516,SDW1516,,TX,framed,,R1,2026-11-24,SDW1516
+V0118,cannot_read,,,,,FL,framed,,R1,2026-11-24,YZ563
+V0119,cannot_read,,,,,cannot tell,framed,FRONT,R1,2026-11-24,ICIY7871
+V0120,mixed,,,,,,,,R1,2026-11-24,IZT9763
+V0121,other_candidate,3,SDW1516,,,TX,framed,,R1,2026-11-24,SDV1516
+V0122,partial,,,??T??E3,,TX,framed,FRONT,R1,2026-11-24,11913
+V0123,mixed,,,,,,,,R1,2026-11-24,MC7014
+V0124,partial,,,?IT?763,,,framed,FRONT,R1,2026-11-24,VII9788
+V0125,top1_correct,,Z901499,,,,,,R1,2026-11-24,Z901499
+V0126,top1_correct,,XYJ3165,,,TX,framed,,R1,2026-11-24,XYJ3165
+V0127,cannot_read,,,,,cannot tell,framed,FRONT,R1,2026-11-24,E6TB
+V0128,typed_truth,,XFL8927,XFL8927,,TX,framed,,R1,2026-11-24,APL8927
+V0129,typed_truth,,T9717K,T9717K,,TX,unframed,FRONT,R1,2026-11-24,T97177
+V0130,top1_correct,,VRX4992,,,TX,framed,,R1,2026-11-24,VRX4992
+V0131,other_candidate,2,HWD8288,,,TX,framed,,R1,2026-11-24,HVD8288
+V0132,other_candidate,2,THB1750,,,TX,framed,,R1,2026-11-24,THB175
+V0133,top1_correct,,WGJ9752,,,TX,unframed,,R1,2026-11-24,WGJ9752
+V0134,typed_truth,,WGJ9752,WGJ9752,,TX,unframed,,R1,2026-11-24,VGJ9752
+V0135,typed_truth,,WGJ9752,WGJ9752,,TX,unframed,,R1,2026-11-24,WJ9752
+V0136,typed_truth,,WSJ9752,WSJ9752,,TX,framed,,R1,2026-11-24,WBJ9752
+V0137,top1_correct,,XRJ6264,,,TX,unframed,,R1,2026-11-24,XRJ6264
+V0138,top1_correct,,XRJ6264,,,TX,unframed,,R1,2026-11-24,XRJ6264
+V0139,typed_truth,,YWY9530,YWY9530,,TX,framed,,R1,2026-11-24,7VY9530
+V0140,typed_truth,,VZV9544,VZV9544,,TX,framed,,R1,2026-11-24,TZV9541
+V0141,typed_truth,,VCH1166,VCH1166,,TX,framed,,R1,2026-11-24,7CH1168
+V0142,typed_truth,,THB1135,THB1135,,TX,unframed,,R1,2026-11-24,TB31135
+V0143,partial,,,???0?42,,TX,unframed,UNDER-EXPOSURE / LOW-CONTRAST (DAYTIME),R1,2026-11-24,JX742
+V0144,top1_correct,,BYT0242,,,TX,framed,,R1,2026-11-24,BYT0242
+V0145,typed_truth,,BYT0242,BYT0242,,TX,framed,,R1,2026-11-24,BYTD242
+V0146,top1_correct,,XRJ6264,,,TX,framed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,XRJ6264
+V0147,typed_truth,,KRX8539,KRX8539,,TX,framed,,R1,2026-11-24,KRK8539
+V0148,cannot_read,,,,,TX,unframed,FRONT,R1,2026-11-24,1U8711
+V0149,top1_correct,,TJV5731,,,TX,framed,,R1,2026-11-24,TJV5731
+V0150,typed_truth,,YRX4592,YRX4592,,TX,framed,,R1,2026-11-24,7RX4592
+V0151,other_candidate,2,VZV9544,,,TX,framed,,R1,2026-11-24,YZV9544
+V0152,partial,,,??TEE??,,TX,framed,FRONT,R1,2026-11-24,XITE773
+V0153,cannot_read,,,,,TX,framed,FRONT,R1,2026-11-24,YH819
+V0154,partial,,,NJS5153,,TX,framed,FRONT,R1,2026-11-24,1S51E8
+V0155,top1_correct,,7ZS8700,,,TX,framed,,R1,2026-11-24,7ZS8700
+V0156,cannot_read,,,,,TX,framed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,TX779
+V0157,partial,,,T????5?,,cannot tell,framed,,R1,2026-11-24,TT178
+V0158,cannot_read,,,,,TX,framed,FRONT,R1,2026-11-24,T8H13
+V0159,top1_correct,,WDL8546,,,TX,framed,,R1,2026-11-24,WDL8546
+V0160,other_candidate,2,938JG0,,V0083,LA,framed,,R1,2026-11-24,938JGD
+V0161,top1_correct,,GX55HT,,,TX,unframed,,R1,2026-11-24,GX55HT
+V0162,cannot_read,,,,,TX,framed,,R1,2026-11-24,VT91
+V0163,other_candidate,3,LLZ7456,,,TX,framed,,R1,2026-11-24,LL7745
+V0164,typed_truth,,LLZ7456,LLZ7456,,TX,framed,,R1,2026-11-24,AK7746
+V0165,typed_truth,,LLZ7455,LLZ7455,,TX,framed,,R1,2026-11-24,1LZ7455
+V0166,typed_truth,,GI55HT,GI55HT,,TX,framed,,R1,2026-11-24,915ERT
+V0167,cannot_read,,,,,TX,framed,,R1,2026-11-24,LEGJT
+V0168,typed_truth,,WIM9122,WIM9122,,TX,framed,,R1,2026-11-24,VZW8122
+V0169,not_a_plate,,,,,,,,R1,2026-11-24,MNI
+V0170,partial,,,6????,,cannot tell,framed,,R1,2026-11-24,DLJUL
+V0171,typed_truth,,604JJL,604JJL,,cannot tell,framed,,R1,2026-11-24,6DLJJL
+V0172,typed_truth,,VZK9122,VZK9122,,TX,unframed,,R1,2026-11-24,VZM9122
+V0173,partial,,,?ZM??22,,TX,framed,,R1,2026-11-24,VBM7119
+V0174,top1_correct,,SDX0071,,,TX,framed,,R1,2026-11-24,SDX0071
+V0175,not_a_plate,,,,,,,,R1,2026-11-24,8
+V0176,other_candidate,3,NMJ1333,,,TX,framed,,R1,2026-11-24,WHJ1333
+V0177,top1_correct,,XBX1633,,,TX,framed,,R1,2026-11-24,XBX1633
+V0178,typed_truth,,KBX1633,KBX1633,,TX,framed,,R1,2026-11-24,KBT1633
+V0179,typed_truth,,KBX1633,KBX1633,,TX,framed,,R1,2026-11-24,TBK1633
+V0180,top1_correct,,C450444,,,LA,unframed,,R1,2026-11-24,C450444
+V0181,other_candidate,3,GX55HT,,,TX,unframed,,R1,2026-11-24,GX558T
+V0182,top1_correct,,TKH3323,,,TX,framed,,R1,2026-11-24,TKH3323
+V0183,top1_correct,,Y72TP1,,,FL,framed,,R1,2026-11-24,Y72TP1
+V0184,mixed,,,,,,,,R1,2026-11-24,Y185777
+V0185,typed_truth,,V185717,V185717,,cannot tell,framed,,R1,2026-11-24,Y18777
+V0186,partial,,,S?21286,,cannot tell,framed,,R1,2026-11-24,502114
+V0187,cannot_read,,,,,TX,framed,,R1,2026-11-24,DZ617
+V0188,cannot_read,,,,,TX,framed,,R1,2026-11-24,C117
+V0189,top1_correct,,SDZ1206,,,TX,framed,,R1,2026-11-24,SDZ1206
+V0190,other_candidate,7,XYJ1565,,,TX,framed,,R1,2026-11-24,AYJ1565
+V0191,top1_correct,,SDZ1206,,,TX,framed,,R1,2026-11-24,SDZ1206
+V0192,cannot_read,,,,,cannot tell,framed,OVER-EXPOSURE / LOW CONTRAST,R1,2026-11-24,F8
+V0193,top1_correct,,198HUS,,,LA,framed,,R1,2026-11-24,198HUS
+V0194,top1_correct,,913GQV,,,cannot tell,framed,TWO DIFFERENT ROIs IN FOV,R1,2026-11-24,913GQV
+V0195,not_a_plate,,,,,,,,R1,2026-11-24,068
+V0196,not_a_plate,,,,,,,TWO DIFFERENT ROIs IN FOV,R1,2026-11-24,7
+V0197,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,9
+V0198,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,3ITII
+V0199,typed_truth,,Y333162,Y333162,,cannot tell,unframed,,R1,2026-11-24,333162
+V0200,partial,,,?3331??,,cannot tell,framed,,R1,2026-11-24,3331T
+V0201,typed_truth,,Y333162,Y333162,,cannot tell,unframed,,R1,2026-11-24,333462
+V0202,typed_truth,,Y333162,Y333162,,cannot tell,framed,,R1,2026-11-24,X333762
+V0203,typed_truth,,SDZ1206,SDZ1206,,TX,framed,,R1,2026-11-24,SDZ120
+V0204,top1_correct,,MZL0298,,,TX,framed,,R1,2026-11-24,MZL0298
+V0205,top1_correct,,C769625,,,other,framed,,R1,2026-11-24,C769625
+V0206,typed_truth,,C769625,C769625,,cannot tell,,,R1,2026-11-24,CT69625
+V0207,top1_correct,,TSP2980,,,TX,framed,,R1,2026-11-24,TSP2980
+V0208,top1_correct,,YCN7407,YCN7407,,TX,framed,,R1,2026-11-24,YCN7407
+V0209,not_a_plate,,,,,,,,R1,2026-11-24,8
+V0210,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,U8
+V0211,other_candidate,2,YCT2461,,,TX,unframed,,R1,2026-11-24,VCT2461
+V0212,typed_truth,,K61244,K61244,,cannot tell,framed,,R1,2026-11-24,M61244
+V0213,top1_correct,,477HAY,,,cannot tell,framed,,R1,2026-11-24,477HAY
+V0214,other_candidate,3,846JSI,,,cannot tell,framed,,R1,2026-11-24,846J51
+V0215,top1_correct,,HNW878,,,MS,framed,,R1,2026-11-24,HNW878
+V0216,partial,,,???V768,,cannot tell,unframed,OVER-EXPOSURE / LOW CONTRAST,R1,2026-11-24,AV168
+V0217,top1_correct,,496HDB,,,cannot tell,unframed,,R1,2026-11-24,496HDB
+V0218,cannot_read,,,,,cannot tell,framed,UNDER-EXPOSURE / LOW CONTRAST,R1,2026-11-24,715
+V0219,partial,,,XBX0332,,TX,framed,,R1,2026-11-24,XBX0332
+V0220,typed_truth,,223DXP,223DXP,,cannot tell,framed,,R1,2026-11-24,223DXP
+V0221,typed_truth,,TD35326,TD35326,,cannot tell,framed,,R1,2026-11-24,D35326
+V0222,cannot_read,,,,,LA,framed,,R1,2026-11-24,R8W3
+V0223,typed_truth,,602GSD,602GSD,,cannot tell,unframed,,R1,2026-11-24,602G5D
+V0224,typed_truth,,LXR0269,LXR0269,,TX,unframed,,R1,2026-11-24,LXR0269
+V0225,typed_truth,,SLC427Q,SLC427Q,,cannot tell,cannot tell,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,SLC427
+V0226,partial,,,K?S857?,,cannot tell,unframed,,R1,2026-11-24,KVHC576
+V0227,other_candidate,3,TN35326,,,TX,unframed,,R1,2026-11-24,TL3532
+V0228,partial,,,?XE????,,TX,unframed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,TE
+V0229,top1_correct,,N712139,,,cannot tell,unframed,,R1,2026-11-24,N712139
+V0230,partial,,,500J0Y,,cannot tell,framed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,I
+V0231,cannot_read,,,,,,framed,,R1,2026-11-24,147
+V0232,typed_truth,,L903741,L903741,,cannot tell,framed,,R1,2026-11-24,L943741
+V0233,top1_correct,,223DXP,,,cannot tell,framed,,R1,2026-11-24,223DXP
+V0234,other_candidate,2,268GES,,,cannot tell,framed,,R1,2026-11-24,268GE9
+V0235,other_candidate,2,Z722871,,,cannot tell,framed,,R1,2026-11-24,Z72287
+V0236,top1_correct,,862HJL,,,cannot tell,framed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,862HJL
+V0237,top1_correct,,918FKM,,,LA,unframed,,R1,2026-11-24,918FKM
+V0238,top1_correct,,776JGZ,,,LA,framed,,R1,2026-11-24,776JGZ
+V0239,typed_truth,,918FKN,918FKN,,cannot tell,unframed,,R1,2026-11-24,918FK
+V0240,other_candidate,5,VRY034,,,cannot tell,unframed,,R1,2026-11-24,YRY03
+V0241,top1_correct,,453CKP,,,cannot tell,unframed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,453CKP
+V0242,typed_truth,,497HDT,497HDT,,cannot tell,unframed,,R1,2026-11-24,497QT
+V0243,other_candidate,3,965JIR,,,cannot tell,framed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,965JI
+V0244,partial,,,?KH8129,,TX,unframed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,KH9129
+V0245,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,08
+V0246,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,TLJPNG
+V0247,top1_correct,,678FKK,,,cannot tell,unframed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,678FKK
+V0248,top1_correct,,YBS7741,,,TX,framed,,R1,2026-11-24,YBS7741
+V0249,partial,,,ZRC???5,,cannot tell,unframed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,7PCDS5
+V0250,top1_correct,,633BCA,,,cannot tell,framed,,R1,2026-11-24,633BCA
+V0251,top1_correct,,Y487881,,,cannot tell,framed,,R1,2026-11-24,Y487881
+V0252,top1_correct,,PR21T9,,,cannot tell,unframed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,PR21T9
+V0253,typed_truth,,XMM0365,XMM0365,,TX,framed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,VM0365
+V0254,top1_correct,,Z324150,,,cannot tell,unframed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,Z324150
+V0255,typed_truth,,XBY9306,XBY9306,,cannot tell,framed,,R1,2026-11-24,XBY9305
+V0256,partial,,,?ZFS072,,cannot tell,framed,,R1,2026-11-24,ZFS072
+V0257,typed_truth,,KAN346,KAN346,,cannot tell,unframed,,R1,2026-11-24,KAN546
+V0258,top1_correct,,KAN346,,,cannot tell,unframed,LICENSE PLATE LIGHT,R1,2026-11-24,KAN346
+V0259,typed_truth,,665GUC,665GUC,,cannot tell,unframed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,655GU6
+V0260,top1_correct,,ISP6H,,,DC,framed,,R1,2026-11-24,ISP6H
+V0261,top1_correct,,UN24W,,,FL,framed,,R1,2026-11-24,UN24W
+V0262,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,A32
+V0263,top1_correct,,ISP6H,,,FL,framed,,R1,2026-11-24,ISP6H
+V0264,top1_correct,,ISP6H,,,FL,framed,,R1,2026-11-24,ISP6H
+V0265,not_a_plate,,,,,,,,R1,2026-11-24,5D2
+V0266,not_a_plate,,,,,,,,R1,2026-11-24,8D3J1
+V0267,top1_correct,,US7802,,,FL,framed,,R1,2026-11-24,US7802
+V0268,typed_truth,,ISP6H,ISP6H,,FL,framed,,R1,2026-11-24,ISF2
+V0269,top1_correct,,US7802,,V0272,FL,framed,,R1,2026-11-24,US7802
+V0270,top1_correct,,US7802,,,FL,framed,,R1,2026-11-24,US7802
+V0271,top1_correct,,US7802,,V0272,FL,framed,,R1,2026-11-24,US7802
+V0272,top1_correct,,US7802,,,FL,framed,,R1,2026-11-24,US7802
+V0273,top1_correct,,US7802,,,FL,framed,,R1,2026-11-24,US7802
+V0274,top1_correct,,US7802,,V0272,FL,framed,,R1,2026-11-24,US7802
+V0275,top1_correct,,US7802,,,FL,framed,,R1,2026-11-24,US7802
+V0276,top1_correct,,US7802,,,FL,framed,,R1,2026-11-24,US7802
+V0277,top1_correct,,US7802,,V0272,FL,framed,,R1,2026-11-24,US7802
+V0278,top1_correct,,US7802,,,FL,framed,,R1,2026-11-24,US7802
+V0279,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,A08S
+V0280,top1_correct,,521,,,other,framed,USAF LICENSE PLATE,R1,2026-11-24,521
+V0281,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,242
+V0282,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,CP8
+V0283,cannot_read,,,,,cannot tell,unframed,,R1,2026-11-24,I
+V0284,top1_correct,,18BPZM,,,FL,unframed,,R1,2026-11-24,18BPZM
+V0285,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,77G
+V0286,partial,,,P?E??E,,FL,unframed,,R1,2026-11-24,03
+V0287,cannot_read,,,,,cannot tell,unframed,,R1,2026-11-24,PGTE
+V0288,typed_truth,,RCQV31,RCQV31,,FL,unframed,,R1,2026-11-24,RC0V3T
+V0289,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,CUC05732
+V0290,other_candidate,3,CQ72WL,,,FL,unframed,,R1,2026-11-24,072WL
+V0291,cannot_read,,,,,FL,framed,,R1,2026-11-24,GAA
+V0292,other_candidate,2,78FBTB,,,FL,framed,,R1,2026-11-24,7BFBTB
+V0293,partial,,,C5????,,FL,framed,,R1,2026-11-24,T8
+V0294,partial,,,?????L,,FL,unframed,,R1,2026-11-24,L
+V0295,partial,,,QHTA54,,FL,framed,,R1,2026-11-24,HTA57
+V0296,typed_truth,,D03T128,D03T128,,cannot tell,framed,,R1,2026-11-24,DD37728
+V0297,typed_truth,,D03T128,D03T128,,cannot tell,unframed,,R1,2026-11-24,DD87728
+V0298,typed_truth,,RCXI49,RCXI49,,FL,framed,,R1,2026-11-24,RCKT49
+V0299,other_candidate,5,RCXI49,,,FL,framed,,R1,2026-11-24,CXI49
+V0300,top1_correct,,634AYI,,,FL,framed,,R1,2026-11-24,634AYI
+V0301,typed_truth,,QNGW05,QNGW05,,FL,framed,,R1,2026-11-24,HGW05
+V0302,typed_truth,,DVB8TS,DVB8TS,,cannot tell,framed,,R1,2026-11-24,DVB8TSB
+V0303,typed_truth,,CU178L,CU178L,,FL,framed,,R1,2026-11-24,CUT7BL
+V0304,typed_truth,,CU17EL,CU17EL,,FL,framed,,R1,2026-11-24,UT7EL
+V0305,cannot_read,,,,,FL,unframed,,R1,2026-11-24,B5
+V0306,cannot_read,,,,,cannot tell,framed,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,BPH76
+V0307,top1_correct,,SHXB83,,,FL,unframed,,R1,2026-11-24,SHXB83
+V0308,cannot_read,,,,,FL,unframed,,R1,2026-11-24,NG8
+V0309,typed_truth,,7BFBT3,7BFBT3,,FL,framed,,R1,2026-11-24,7BF8T
+V0310,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,TTK363
+V0311,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,FQNTAUNE
+V0312,top1_correct,,RQNN88,,,FL,framed,,R1,2026-11-24,RQNN88
+V0313,cannot_read,,,,,FL,unframed,POLICE,R1,2026-11-24,VEH07
+V0314,top1_correct,,IDKJ17,,,FL,unframed,,R1,2026-11-24,IDKJ17
+V0315,other_candidate,3,18BPZM,,,FL,unframed,,R1,2026-11-24,8BPZM
+V0316,top1_correct,,SWPI76,,,FL,unframed,,R1,2026-11-24,SWPI76
+V0317,top1_correct,,AR04FR,,,FL,unframed,,R1,2026-11-24,AR04FR
+V0318,other_candidate,1,SWPI76,,,FL,unframed,,R1,2026-11-24,SWPI76
+V0319,cannot_read,,,,,FL,framed,,R1,2026-11-24,KE8
+V0320,top1_correct,,NEVT44,,,FL,unframed,,R1,2026-11-24,NEVT44
+V0321,cannot_read,,,,,FL,unframed,,R1,2026-11-24,7
+V0322,top1_correct,,T3V962,,,FL,framed,,R1,2026-11-24,T3V962
+V0323,other_candidate,2,T3V962,,,FL,framed,,R1,2026-11-24,T3V96
+V0324,typed_truth,,18BPZA,18BPZA,,FL,unframed,,R1,2026-11-24,18BPZ
+V0325,top1_correct,,NEVT44,,,FL,unframed,,R1,2026-11-24,NEVT44
+V0326,typed_truth,,18BPZA,18BPZA,,FL,unframed,,R1,2026-11-24,1BBP22
+V0327,other_candidate,2,SHIL88,,,FL,unframed,TRAILER HITCH,R1,2026-11-24,SHEL88
+V0328,cannot_read,,,,,FL,unframed,,R1,2026-11-24,F2
+V0329,partial,,,C?7???,,FL,,,R1,2026-11-24,CB7P
+V0330,other_candidate,2,DJ28DT,,,FL,framed,,R1,2026-11-24,DJ2BDT
+V0331,partial,,,RQNN??,,FL,framed,,R1,2026-11-24,RQNN88
+V0332,top1_correct,,PVGZ72,,,FL,unframed,,R1,2026-11-24,PVGZ72
+V0333,top1_correct,,SHIL88,,,FL,unframed,TRAILER HITCH,R1,2026-11-24,SHIL88
+V0334,other_candidate,8,71F7HW,,,FL,unframed,,R1,2026-11-24,71F7H
+V0335,typed_truth,,18BPZA,18BPZA,,FL,unframed,,R1,2026-11-24,18BP2
+V0336,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,77
+V0337,top1_correct,,PVGZ72,,,FL,unframed,,R1,2026-11-24,PVGZ72
+V0338,typed_truth,,T3V962,T3V962,,cannot tell,framed,,R1,2026-11-24,T3V96
+V0339,other_candidate,5,CX5BFC,,,FL,unframed,,R1,2026-11-24,CX58F0
+V0340,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,R8
+V0341,partial,,,PVG?72,,FL,unframed,,R1,2026-11-24,PVG272
+V0342,partial,,,CX5?FC,,FL,unframed,,R1,2026-11-24,CX53FC
+V0343,top1_correct,,J5C08,,,cannot tell,framed,,R1,2026-11-24,J5C08
+V0344,other_candidate,3,PR8RT,,,FL,framed,,R1,2026-11-24,PRBHT
+V0345,other_candidate,6,Y756ZQ,,,FL,framed,,R1,2026-11-24,Y756Z
+V0346,typed_truth,,DY42U0,DY42U0,,FL,unframed,,R1,2026-11-24,DY42
+V0347,partial,,,P????1,,FL,framed,,R1,2026-11-24,PA561
+V0348,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,8
+V0349,top1_correct,,BW60DF,,,FL,unframed,,R1,2026-11-24,BW60DF
+V0350,typed_truth,,YRH8784,YRH8784,,TX,unframed,,R1,2026-11-24,YRH878
+V0351,top1_correct,,BW60DF,,,FL,unframed,,R1,2026-11-24,BW60DF
+V0352,other_candidate,5,YCH8704,,,TX,unframed,,R1,2026-11-24,PH8744
+V0353,typed_truth,,PAA261,PAA261,,FL,framed,,R1,2026-11-24,PAKD61
+V0354,partial,,,19E??A,,FL,framed,,R1,2026-11-24,19EBNA
+V0355,partial,,,LR??FR,,FL,unframed,,R1,2026-11-24,ARD4FR
+V0356,top1_correct,,BW60DF,,,FL,unframed,,R1,2026-11-24,BW60DF
+V0357,top1_correct,,AR04FR,,,FL,unframed,,R1,2026-11-24,AR04FR
+V0358,top1_correct,,BF87WB,,,FL,framed,,R1,2026-11-24,BF87WB
+V0359,other_candidate,3,BF87WB,,,FL,unframed,,R1,2026-11-24,F87VB
+V0360,typed_truth,,I5DX70,I5DX70,,FL,,,R1,2026-11-24,5YX70
+V0361,top1_correct,,79DGMF,,,FL,framed,,R1,2026-11-24,79DGMF
+V0362,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,7
+V0363,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,TRENKR
+V0364,not_a_plate,,,,,,,TWO DIFFERENT BBOXES IN ROI,R1,2026-11-24,3
+V0365,cannot_read,,,,,FL,unframed,,R1,2026-11-24,G48
+V0366,not_a_plate,,,,,,,TWO DIFFERENT ROIs IN FOV,R1,2026-11-24,77S
+V0367,top1_correct,,IG76FP,,,FL,framed,,R1,2026-11-24,IG76FP
+V0368,typed_truth,,DJ16ET,DJ16ET,,FL,unframed,,R1,2026-11-24,DJT6ET
+V0369,top1_correct,,AR04FR,,,FL,unframed,,R1,2026-11-24,AR04FR
+V0370,top1_correct,,HZTP49,,,FL,unframed,,R1,2026-11-24,HZTP49
+V0371,cannot_read,,,,,FL,framed,,R1,2026-11-24,8
+V0372,top1_correct,,SQLE97,,,FL,unframed,,R1,2026-11-24,SQLE97
+V0373,top1_correct,,LGGT61,,,FL,framed,,R1,2026-11-24,LGGT61
+V0374,typed_truth,,KK948A,KK948A,,FL,,OVER-EXPOSURE / LOW CONTRAST,R1,2026-11-24,KK94BA
+V0375,cannot_read,,,,,FL,framed,,R1,2026-11-24,KET
+V0376,top1_correct,,DV28TU,,,cannot tell,,,R1,2026-11-24,DV28TU
+V0377,other_candidate,4,935WWJ,,,FL,framed,,R1,2026-11-24,934WW
+V0378,top1_correct,,IFPN19,,,FL,framed,,R1,2026-11-24,IFPN19
+V0379,other_candidate,2,7275AK,,,FL,unframed,,R1,2026-11-24,72T5AK
+V0380,typed_truth,,92ECEI,92ECEI,,FL,framed,,R1,2026-11-24,92ECE
+V0381,not_a_plate,,,,,,,,R1,2026-11-24,8
+V0382,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,U2
+V0383,top1_correct,,NNBA19,,,FL,unframed,,R1,2026-11-24,NNBA19
+V0384,cannot_read,,,,,FL,unframed,,R1,2026-11-24,PK3
+V0385,typed_truth,,76FYZA,76FYZA,,FL,framed,,R1,2026-11-24,7GFYZA
+V0386,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,7
+V0387,typed_truth,,KK948A,KK948A,,FL,framed,OVER-EXPOSURE / LOW CONTRAST,R1,2026-11-24,6K484
+V0388,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,3550
+V0389,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,XB444
+V0390,top1_correct,,IUV25,,,FL,unframed,,R1,2026-11-24,IUV25
+V0391,mixed,,,,,,,TWO TRUCKS IN CROP; ROI BBOX IS CUT-OFF ON LEFT SIDE,R1,2026-11-24,8CICL
+V0392,other_candidate,2,TMEKA13,,,cannot tell,framed,,R1,2026-11-24,TMEH13
+V0393,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,7S
+V0394,other_candidate,8,NIS5M,,,cannot tell,framed,,R1,2026-11-24,NTS5M
+V0395,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,7075BH
+V0396,typed_truth,,2781510,2781510,,cannot tell,unframed,,R1,2026-11-24,7781510
+V0397,cannot_read,,,,,FL,framed,,R1,2026-11-24,J3
+V0398,top1_correct,,LIHH03,,,FL,framed,,R1,2026-11-24,LIHH03
+V0399,typed_truth,,TMEKA13,TMEKA13,,cannot tell,framed,,R1,2026-11-24,TMEK13
+V0400,typed_truth,,TMEKA13,TMEKA13,,cannot tell,framed,,R1,2026-11-24,TMEK13
+V0401,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,5
+V0402,partial,,,LTR?49,,FL,framed,,R1,2026-11-24,LTR49
+V0403,cannot_read,,,,,FL,framed,,R1,2026-11-24,P98
+V0404,cannot_read,,,,,cannot tell,framed,UNDER-EXPOSURE / LOW CONTRAST (DAYTIME),R1,2026-11-24,L45
+V0405,typed_truth,,KDAG58,KDAG58,,FL,framed,,R1,2026-11-24,KDAD58
+V0406,cannot_read,,,,,FL,framed,,R1,2026-11-24,K73
+V0407,other_candidate,2,CJ0RH,,,FL,framed,,R1,2026-11-24,DJ0RH
+V0408,partial,,,????FJ,,FL,unframed,,R1,2026-11-24,7
+V0409,cannot_read,,,,,FL,unframed,,R1,2026-11-24,FL57
+V0410,top1_correct,,RFFL53,,,FL,unframed,,R1,2026-11-24,RFFL53
+V0411,cannot_read,,,,,FL,framed,,R1,2026-11-24,2
+V0412,typed_truth,,TMEKA13,TMEKA13,,cannot tell,framed,,R1,2026-11-24,MEK13
+V0413,not_a_plate,,,,,,,,R1,2026-11-24,7
+V0414,other_candidate,1,SLYY47,,,FL,unframed,,R1,2026-11-24,SLYY47
+V0415,other_candidate,2,97VCTE,,,FL,unframed,,R1,2026-11-24,7VCTE
+V0416,other_candidate,3,97VCTE,,,FL,unframed,,R1,2026-11-24,7VCTE
+V0417,cannot_read,,,,,FL,framed,,R1,2026-11-24,L355
+V0418,typed_truth,,FIBU94,FIBU94,,FL,unframed,,R1,2026-11-24,IB794
+V0419,cannot_read,,,,,FL,framed,,R1,2026-11-24,CK3A
+V0420,cannot_read,,,,,,unframed,,R1,2026-11-24,LCK193
+V0421,typed_truth,,KNEF92,KNEF92,,FL,framed,,R1,2026-11-24,NL192
+V0422,other_candidate,2,KNEF92,,,FL,framed,,R1,2026-11-24,KNBF92
+V0423,cannot_read,,,,,FL,framed,OVER-EXPOSURE / LOW CONTRAST,R1,2026-11-24,144N
+V0424,partial,,,FL???,,cannot tell,framed,,R1,2026-11-24,437PCZ
+V0425,partial,,,FEC??4,,FL,unframed,,R1,2026-11-24,FEL94
+V0426,other_candidate,1,65DGYW,,,FL,framed,,R1,2026-11-24,65DGYW
+V0427,top1_correct,,65DGYW,,,FL,framed,,R1,2026-11-24,65DGYW
+V0428,top1_correct,,FECN94,,,FL,framed,,R1,2026-11-24,FECN94
+V0429,top1_correct,,17DRJ,,,FL,framed,,R1,2026-11-24,17DRJ
+V0430,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,PP95
+V0431,cannot_read,,,,,FL,framed,,R1,2026-11-24,L55
+V0432,typed_truth,,KDLG56,KDLG56,,FL,framed,,R1,2026-11-24,KDG58
+V0433,cannot_read,,,,,FL,framed,,R1,2026-11-24,DFN13
+V0434,not_a_plate,,,,,,,TWO DIFFERENT ROIs IN FOV,R1,2026-11-24,73
+V0435,cannot_read,,,,,FL,framed,,R1,2026-11-24,5ULA7
+V0436,top1_correct,,65DGYW,,,FL,framed,,R1,2026-11-24,65DGYW
+V0437,cannot_read,,,,,FL,framed,,R1,2026-11-24,P755
+V0438,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,JAWA
+V0439,partial,,,BJ78??,,FL,framed,,R1,2026-11-24,L7EU2
+V0440,partial,,,?J7???,,FL,framed,,R1,2026-11-24,J78Z
+V0441,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,CJ54
+V0442,top1_correct,,FLH0U,,,FL,framed,,R1,2026-11-24,FLH0U
+V0443,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,77
+V0444,typed_truth,,FLHOU,FLHOU,,FL,framed,,R1,2026-11-24,FLH00
+V0445,partial,,,1?????,,FL,framed,,R1,2026-11-24,E8
+V0446,top1_correct,,84AJAN,,,FL,framed,,R1,2026-11-24,84AJAN
+V0447,partial,,,J?CI?F,,FL,framed,,R1,2026-11-24,FCCF
+V0448,typed_truth,,37CIGF,37CIGF,,FL,framed,,R1,2026-11-24,37TIG
+V0449,partial,,,3X??,,FL,framed,,R1,2026-11-24,37CF8
+V0450,other_candidate,1,84AJAN,,,FL,framed,,R1,2026-11-24,84AJAN
+V0451,typed_truth,,G1AJLK,G1AJLK,,FL,framed,,R1,2026-11-24,G1LJAK
+V0452,typed_truth,,JZZ878,JZZ878,,FL,framed,,R1,2026-11-24,ZT878
+V0453,top1_correct,,LEUG42,,,FL,unframed,,R1,2026-11-24,LEUG42
+V0454,cannot_read,,,,,FL,cannot tell,,R1,2026-11-24,730SC
+V0455,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,E441
+V0456,top1_correct,,FECN94,,,FL,unframed,,R1,2026-11-24,FECN94
+V0457,partial,,,55??LR?,,FL,framed,,R1,2026-11-24,5547
+V0458,partial,,,T6?3224,,cannot tell,framed,,R1,2026-11-24,TEH3224
+V0459,partial,,,???32?4,,cannot tell,framed,,R1,2026-11-24,TEV37I4
+V0460,cannot_read,,,,,cannot tell,unframed,,R1,2026-11-24,1HQZ
+V0461,partial,,,??3?XY,,FL,unframed,,R1,2026-11-24,1L3NA
+V0462,typed_truth,,PN2351,PN2351,,FL,framed,,R1,2026-11-24,H351
+V0463,partial,,,JIC?E,,cannot tell,framed,,R1,2026-11-24,JICAE
+V0464,top1_correct,,FECN94,,,FL,unframed,,R1,2026-11-24,FECN94
+V0465,typed_truth,,FLHOU,FLHOU,,FL,unframed,,R1,2026-11-24,EDFLH0
+V0466,partial,,,DV526??,,cannot tell,framed,,R1,2026-11-24,DVD251E
+V0467,other_candidate,2,BE66BR,,,FL,framed,,R1,2026-11-24,BE6GBR
+V0468,other_candidate,2,JMH6685,,,cannot tell,framed,,R1,2026-11-24,JMHG685
+V0469,other_candidate,2,BE66BR,,,FL,framed,,R1,2026-11-24,BE6GBR
+V0470,top1_correct,,UG1VA,,,GA,framed,,R1,2026-11-24,UG1VA
+V0471,top1_correct,,Z019EH,,,FL,framed,,R1,2026-11-24,Z019EH
+V0472,typed_truth,,17DRJ,17DRJ,,FL,framed,,R1,2026-11-24,J174N
+V0473,typed_truth,,06DMPA,06DMPA,,FL,framed,,R1,2026-11-24,05DMPA
+V0474,cannot_read,,,,,FL,framed,,R1,2026-11-24,IN
+V0475,typed_truth,,65DGYW,65DGYW,,FL,framed,,R1,2026-11-24,55DGYW
+V0476,top1_correct,,65DGYW,,,FL,framed,,R1,2026-11-24,65DGYW
+V0477,not_a_plate,,,,,,,,R1,2026-11-24,SS
+V0478,cannot_read,,,,,cannot tell,unframed,,R1,2026-11-24,4PYT244
+V0479,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,T5HA1
+V0480,top1_correct,,5291237,,,cannot tell,framed,,R1,2026-11-24,5291237
+V0481,top1_correct,,5291237,,,cannot tell,unframed,,R1,2026-11-24,5291237
+V0482,top1_correct,,89BRLT,,,FL,unframed,,R1,2026-11-24,89BRLT
+V0483,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,S5
+V0484,partial,,,J?C2CL,,FL,framed,,R1,2026-11-24,JL834
+V0485,top1_correct,,KPG167,,,FL,framed,,R1,2026-11-24,KPG167
+V0486,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,9547
+V0487,other_candidate,1,65DGYW,,,FL,framed,,R1,2026-11-24,65DGYW
+V0488,typed_truth,,LIVI35,LIVI35,,FL,framed,,R1,2026-11-24,LIY135
+V0489,other_candidate,2,LIVI35,,,FL,framed,,R1,2026-11-24,LIVT35
+V0490,cannot_read,,,,,FL,unframed,,R1,2026-11-24,DRE0
+V0491,top1_correct,,LITL74,,,FL,framed,,R1,2026-11-24,LITL74
+V0492,cannot_read,,,,,FL,unframed,,R1,2026-11-24,SJ0
+V0493,typed_truth,,KZB08Q,KZB08Q,,FL,framed,,R1,2026-11-24,KZB08
+V0494,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,78
+V0495,other_candidate,4,39CACL,,,FL,framed,,R1,2026-11-24,39CACE
+V0496,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,MFERGUS0N
+V0497,top1_correct,,PJI3A,,,FL,framed,,R1,2026-11-24,PJI3A
+V0498,typed_truth,,PJI3A,PJI3A,,cannot tell,framed,,R1,2026-11-24,PJT
+V0499,typed_truth,,PJI3A,PJI3A,,cannot tell,framed,,R1,2026-11-24,PJ73A
+V0500,partial,,,153???,,FL,framed,,R1,2026-11-24,9TS
+V0501,partial,,,157???,,FL,framed,,R1,2026-11-24,LS75
+V0502,mixed,,,,,,,A SECOND VEHICLE AND ITS LICENSE PLATE WAS CAPTURED IN A FRAME,R1,2026-11-24,B50
+V0503,partial,,,15????,,FL,framed,,R1,2026-11-24,157S
+V0504,other_candidate,6,88CFCX,,,FL,framed,,R1,2026-11-24,8CFCX
+V0505,cannot_read,,,,,FL,framed,,R1,2026-11-24,G57
+V0506,partial,,,32Q?,,FL,,,R1,2026-11-24,426
+V0507,other_candidate,1,88CFCX,,,FL,framed,,R1,2026-11-24,88CFCX
+V0508,cannot_read,,,,,FL,framed,,R1,2026-11-24,U55B
+V0509,cannot_read,,,,,FL,framed,,R1,2026-11-24,7
+V0510,cannot_read,,,,,cannot tell,framed,,R1,2026-11-24,5SLM557
+V0511,partial,,,32???,,FL,framed,,R1,2026-11-24,2N1
+V0512,top1_correct,,32KNK,,,FL,framed,,R1,2026-11-24,32KNK
+V0513,other_candidate,6,LM579B,,,FL,unframed,,R1,2026-11-24,LM5798
+V0514,other_candidate,2,88CFCX,,,FL,framed,,R1,2026-11-24,B8CFCX
+V0515,top1_correct,,LM579B,,,FL,unframed,,R1,2026-11-24,LM579B
+V0516,top1_correct,,32KNK,,,FL,framed,,R1,2026-11-24,32KNK
+V0517,not_a_plate,,,,,,,,R1,2026-11-24,8
+V0518,top1_correct,,RJM143,,,cannot tell,framed,,R1,2026-11-24,RJM143
+V0519,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,72
+V0520,top1_correct,,RJM143,,,MN,framed,,R1,2026-11-24,RJM143
+V0521,top1_correct,,57AXSP,,,FL,framed,,R1,2026-11-24,57AXSP
+V0522,not_a_plate,,,,,,,,R1,2026-11-24,8
+V0523,top1_correct,,TFT3325,,,cannot tell,framed,,R1,2026-11-24,TFT3325
+V0524,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,BJP
+V0525,top1_correct,,MDN9488,,,cannot tell,framed,,R1,2026-11-24,MDN9488
+V0526,top1_correct,,RJM143,,,MN,framed,,R1,2026-11-24,RJM143
+V0527,top1_correct,,SKEY37,,,FL,unframed,,R1,2026-11-24,SKEY37
+V0528,typed_truth,,CS0BVM,CS0BVM,,FL,unframed,,R1,2026-11-24,CS0BV
+V0529,other_candidate,4,PYID34,,,FL,framed,,R1,2026-11-24,PYID3
+V0530,other_candidate,2,FREU70,,,FL,framed,,R1,2026-11-24,FREU7
+V0531,typed_truth,,29CJVS,29CJVS,,FL,framed,,R1,2026-11-24,2ECJVS
+V0532,not_a_plate,,,,,,,BBOXES FOR ROI DON'T CAPTURE LICENSE PLATE,R1,2026-11-24,74
+V0533,not_a_plate,,,,,,,,R1,2026-11-24,JN0
+V0534,top1_correct,,LM588B,,,FL,framed,,R1,2026-11-24,LM588B
+V0535,top1_correct,,LM588B,,,FL,framed,,R1,2026-11-24,LM588B
+V0536,top1_correct,,LM588B,,,FL,framed,,R1,2026-11-24,LM588B
+V0537,top1_correct,,LM588B,,,FL,framed,,R1,2026-11-24,LM588B
+V0538,typed_truth,,Y92YLE,Y92YLE,,FL,,ROLLING SHUTTER BLUR EFFECT,R1,2026-11-24,Y92YUE
+V0539,top1_correct,,92FPPR,,,FL,framed,,R1,2026-11-24,92FPPR
+V0540,top1_correct,,LM588B,,,FL,framed,,R1,2026-11-24,LM588B
+V0541,top1_correct,,LM588B,,,FL,framed,,R1,2026-11-24,LM588B
+V0542,typed_truth,,31GBRP,31GBRP,,FL,framed,LICENSE PLATE LIGHTS,R1,2026-11-24,P
+V0543,typed_truth,,22KXN,22KXN,,FL,framed,,R1,2026-11-24,22RXN
+V0544,partial,,,L?????,,FL,cannot tell,,R1,2026-11-24,LNSS
+V0545,other_candidate,4,CFT1294,,,GA,framed,,R1,2026-11-24,CFTT294

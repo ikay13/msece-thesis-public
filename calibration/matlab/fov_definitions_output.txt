@@ -1,0 +1,41 @@
+Optical centre (distortion centre) = (1955.06, 1115.74) px; image 3840x2160; wall at D = 921.23 mm
+
+HORIZONTAL: left edge to right edge, one image row at a time
+image row                v (px)  chord (deg)   wall (deg)  wall width (mm)
+top edge                    0.5       102.70       122.40             3356
+1/4 down                  540.5       108.47       113.54             2815
+through optical centre   1115.7       110.61       110.61             2664
+3/4 down                 1620.5       108.96       112.86             2780
+bottom edge              2160.5       103.65       120.84             3252
+  chord angle (deg)  min   102.70 at row     0.5 | max   110.61 at row  1115.7
+  wall angle (deg)   min   110.61 at row  1115.7 | max   122.40 at row     0.5
+  wall width (mm)    min  2664.20 at row  1114.5 | max  3355.63 at row     0.5
+
+VERTICAL: top edge to bottom edge, one image column at a time
+image column             u (px)  chord (deg)   wall (deg) wall height (mm)
+left edge                   0.5        51.97        91.98             1910
+1/4 across                960.5        58.61        66.50             1209
+through optical centre   1955.1        60.79        60.79             1081
+3/4 across               2880.5        58.91        65.67             1190
+right edge               3840.5        52.62        88.82             1807
+  chord angle (deg)  min    51.97 at column     0.5 | max    60.79 at column  1955.1
+  wall angle (deg)   min    60.79 at column  1954.5 | max    91.98 at column     0.5
+  wall height (mm)   min  1081.18 at column  1955.1 | max  1909.59 at column     0.5
+
+STANDARD (through the optical centre): HFOV 110.611, VFOV 60.790, DFOV 127.850 (TL-BR) / 128.249 (TR-BL) deg
+  check: at the centre row chord - wall angle = 1.5e-04 deg; at the centre column = 8.9e-04 deg
+ENVELOPE of the whole frame (wall angles, anywhere on the border):
+  horizontal: 62.16 left (at pixel 0,0) + 60.24 right (at 3840,0) = 122.40 deg
+  vertical:   47.42 up (at pixel 0,0) + 44.55 down (at 0,2160) = 91.98 deg
+  farthest ray from the optical axis: 65.40 deg at pixel (0, 0)
+
+WALL TEST, centre row: measured width 2640 mm at D = 921.23 mm -> HFOV 110.12 deg (model 110.61)
+  distance at which 2640 mm matches the model exactly: 912.9 mm (8.4 mm closer than 921.23)
+  sensitivity: -0.058 deg per +1 mm of distance; +0.020 deg per +1 mm of total width
+
+undistortFisheyePoints output for left-edge, right-edge, centre pixels:
+  (297.3, 1076.7)  (3420.6, 1084.0)  (1920.5, 1080.5)   virtual camera f = (1080.0, 1080.0), pp = (1920.5, 1080.5)
+  correct normalised x for the left/right edge: -1.5030 / 1.3890  -> wall X at D: -1384.6 / 1279.6 mm
+  as projectionMapOnWall uses them (pixels as normalised coords): x = 297.3 / 3420.6 -> wall X 273865 / 3151198 mm
+
+Figure: calibration\matlab\fov_definitions.png

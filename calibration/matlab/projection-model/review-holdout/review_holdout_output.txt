@@ -1,0 +1,33 @@
+
+================ 96-image | a0 2059.172 | theta_D 1.0379 rad (59.47 deg) | corners > 1 rad: 15, > 0.9 rad: 496
+[0] own LM Scaramuzza, all corners: RMS 0.5817 px, 6 it; a0 2059.188 (MATLAB 2059.172); d(thD) 13.277 px; J(thD)-1 4.564 %
+[1] synthetic exact equisolid f = a0                     -> Scaramuzza refit RMS 0.0190 px (8 it), a0 2060.806; J-1 (%) at 20/40/57.3/59.47 deg: fitted  -0.147 -0.097  0.064  0.226 | true   0.000  0.000  0.000  0.000
+    d(thD) of the fitted polynomial vs equisolid f = fitted a0: -0.900 px (true 0); max |theta_fit - theta_true| over 0..thD: 0.0230 deg
+[1] synthetic equisolid + d5 u^5, f 2053.34, d5 0.00731  -> Scaramuzza refit RMS 0.0111 px (8 it), a0 2054.269; J-1 (%) at 20/40/57.3/59.47 deg: fitted  -0.022  0.906  3.767  4.412 | true   0.064  0.962  3.727  4.271
+[2] hold-out: train on corners with MATLAB-pose theta < thr (all poses re-fitted), predict the held-out corners
+    thr    model         trainRMS      f/a0        d5 | held-out: n, RMS2D, mean radial obs-model, max | poly only: d(thD) px, J(thD)-1 %, TL-corner theta deg
+    Inf    Scaramuzza      0.5817   1.00001       NaN | >1rad n=15  0.552  -0.051  0.976 |  13.277   4.564   65.397
+    Inf    equisolid       0.6343   1.01975       NaN | >1rad n=15  1.033  +0.655  2.206 | 
+    Inf    eqs+u^5         0.5831   0.99717   0.00731 | >1rad n=15  0.561  +0.126  0.896 | 
+    1      Scaramuzza      0.5817   1.00005       NaN | >1rad n=15  0.608  -0.071  1.113 |  13.303   4.577   65.394
+    1      equisolid       0.6324   1.01956       NaN | >1rad n=15  1.204  +0.855  2.385 | 
+    1      eqs+u^5         0.5830   0.99728   0.00728 | >1rad n=15  0.637  +0.197  1.032 | 
+    0.9    Scaramuzza      0.5680   1.00273       NaN | >1rad n=15  1.153  -0.038  2.117 | >=0.9 n=496  1.042  +0.160 |  12.199   4.393   65.281
+    0.9    equisolid       0.5898   1.01686       NaN | >1rad n=15  2.524  +2.024  4.373 | >=0.9 n=496  1.584  +1.013 | 
+    0.9    eqs+u^5         0.5685   1.00049   0.00631 | >1rad n=15  1.364  +0.744  2.188 | >=0.9 n=496  1.118  +0.415 | 
+[t = 4 s]
+
+================ 68-image | a0 2071.458 | theta_D 1.0324 rad (59.15 deg) | corners > 1 rad: 7, > 0.9 rad: 307
+[0] own LM Scaramuzza, all corners: RMS 0.5806 px, 6 it; a0 2071.454 (MATLAB 2071.458); d(thD) 10.902 px; J(thD)-1 4.128 %
+[2] hold-out: train on corners with MATLAB-pose theta < thr (all poses re-fitted), predict the held-out corners
+    thr    model         trainRMS      f/a0        d5 | held-out: n, RMS2D, mean radial obs-model, max | poly only: d(thD) px, J(thD)-1 %, TL-corner theta deg
+    Inf    Scaramuzza      0.5806   1.00000       NaN | >1rad n= 7  0.457  -0.054  0.705 |  10.902   4.128   65.065
+    Inf    equisolid       0.6301   1.01500       NaN | >1rad n= 7  0.965  +0.573  2.100 | 
+    Inf    eqs+u^5         0.5830   0.99547   0.00697 | >1rad n= 7  0.485  +0.135  0.672 | 
+    1      Scaramuzza      0.5808   1.00001       NaN | >1rad n= 7  0.487  -0.065  0.769 |  10.913   4.133   65.062
+    1      equisolid       0.6291   1.01496       NaN | >1rad n= 7  1.098  +0.773  2.272 | 
+    1      eqs+u^5         0.5832   0.99556   0.00695 | >1rad n= 7  0.545  +0.225  0.803 | 
+    0.9    Scaramuzza      0.5658   1.00099       NaN | >1rad n= 7  0.999  +0.053  1.625 | >=0.9 n=307  1.020  +0.011 |  11.931   4.609   64.932
+    0.9    equisolid       0.5993   1.01465       NaN | >1rad n= 7  2.366  +2.065  3.948 | >=0.9 n=307  1.386  +0.839 | 
+    0.9    eqs+u^5         0.5683   0.99656   0.00706 | >1rad n= 7  1.377  +0.955  2.079 | >=0.9 n=307  1.078  +0.318 | 
+[t = 6 s]

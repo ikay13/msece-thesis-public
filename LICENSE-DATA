@@ -1,0 +1,46 @@
+Data license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2025-2026 James Isaac Alois Kay
+(calibration photographs taken 2025-11-10; field recordings made 2026-10-11 and 2026-10-13;
+labels, tables and analysis outputs made 2025-2026)
+
+Unless a file or folder is marked otherwise (see REUSE.toml and THIRD-PARTY-NOTICES.md), the
+data in this repository are licensed under the Creative Commons Attribution 4.0 International
+Public License. The data are:
+- everything under data/, calibration/data/, calibration/images/ and calibration/validation/;
+- the data files elsewhere under calibration/ (tables, MATLAB results, figures, reference
+  outputs);
+- the reference outputs of the 4K statistics (analysis/field-4k/reference-output/);
+- the pipeline run records: everything under pipeline/runs-2026-11-18/, and
+  pipeline/runs-2026-11-23/provenance/ and pipeline/runs-2026-11-23/batches_1123.tsv.
+This includes images, plate crops, labels, transcriptions, blind-audit readings, telemetry,
+run records and tables.
+
+  Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+  Legal code (canonical):  https://creativecommons.org/licenses/by/4.0/legalcode.en
+  Legal code (plain text): https://creativecommons.org/licenses/by/4.0/legalcode.txt
+  Full text in this repository: LICENSES/CC-BY-4.0.txt
+
+Software (code and configuration) is licensed separately under the MIT License (LICENSE),
+except for the third-party files listed in THIRD-PARTY-NOTICES.md, which keep their own
+licenses.
+
+Suggested attribution (title, creator, source, license; from CITATION.cff):
+  "Companion data and code for 'Distributed Edge ALPR System Using the Savant Framework:
+  A Low-Cost Architecture for AMBER Alert Detection via Wireless Dash Camera'"
+  (version 1.0.0) by James Isaac Alois Kay, https://doi.org/10.5281/zenodo.XXXXXXX,
+  licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  (The DOI is a placeholder until Zenodo mints it at the first release; until then the source
+  is https://github.com/ikay13/msece-thesis-public.)
+State any changes made to the data, as Section 3(a)(1)(B) of CC BY 4.0 requires.
+
+Notes:
+- Section 2(b)(1) of CC BY 4.0: moral rights and publicity, privacy and similar personality
+  rights are not licensed by it.
+- Section 2(b)(2) of CC BY 4.0: patent and trademark rights are not licensed. Logos, brand
+  names and lettering that appear in the images remain the marks of their owners, for example
+  the camera maker's overlay logos (VANTRUE, N4 PRO, PLATE PIX), the "www.calib.io" caption
+  printed on the calibration board, and lettering and liveries on vehicles.
+- The images show vehicles and license plates on public roads and in parking lots as recorded
+  by James Isaac Alois Kay; license plates are shown as recorded, not blurred (decision of
+  James Isaac Alois Kay, 2026-11-28).

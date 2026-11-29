@@ -1,0 +1,12 @@
+# Exact versions of the third-party packages that the scripts in calibration/python/ import, as installed in the
+# environment of the 2026-11-29 check (CPython 3.14.10, 64-bit Windows; read with importlib.metadata).
+#   camera_model.py, cal_numbers.py, checks/v3_mc_precision.py: numpy
+#   cal_figures.py:                                            numpy, matplotlib
+#   checks/v1_numbers.py:                                      numpy, pandas
+#   results_model.py:                                          numpy, matplotlib, opencv-python (cv2)
+# No script in calibration/python/ imports SciPy.
+# Install:  python -m pip install -r calibration/requirements.txt
+matplotlib==3.11.2
+numpy==2.5.5
+opencv-python==5.1.0.95
+pandas==3.1.1

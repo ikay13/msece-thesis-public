@@ -1,0 +1,161 @@
+{
+ "written": "2026-11-23T22:15:20-05:00",
+ "what": "The final set (results-1123/eval4k-native-1123-final, merge_runs_v2.py) takes clips 1-12 from the 41-clip folder run eval4k-native-1123, whose detections later failed silently (from clip 14). Clips 11 and 12 were reproduced exactly by the batches b4 and b1 (CHECKS.json); clips 1-10 rested on the failure being one-way. Here they are re-run fresh on the Orin in two batches (run_verify_1123.sh: v1 = the three Oct 11 time-lapse clips; v2 = 00115 and 00336-00341, each batch with a fresh module start) and compared clip by clip with (a) the main run and (b) the final set.",
+ "signature": "Signature (the same fields as merge_runs_v2.signature): per frame (frame, nv, np, src_w, src_h); every vehicle record (frame, det_box, conf); every plate record (frame, det_box, conf, lpr_all, lpr_all_score). Track ids, uids and PTS offsets depend on the run and are left out. Each list is sorted by repr so that None and strings never compare.",
+ "all_identical": true,
+ "clips": [
+  {
+   "clip_no": 1,
+   "clip": "20261011_133945_00021_T_A.MP4",
+   "fresh_run": "eval4k-native-1123-v1",
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 27000,
+    "vehicle_records": 14638,
+    "plate_records": 1128,
+    "plate_records_with_read": 1128
+   }
+  },
+  {
+   "clip_no": 2,
+   "clip": "20261011_142445_00022_T_A.MP4",
+   "fresh_run": "eval4k-native-1123-v1",
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 27000,
+    "vehicle_records": 23134,
+    "plate_records": 8947,
+    "plate_records_with_read": 8946
+   }
+  },
+  {
+   "clip_no": 3,
+   "clip": "20261011_172445_00026_T_A.MP4",
+   "fresh_run": "eval4k-native-1123-v1",
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 27000,
+    "vehicle_records": 13444,
+    "plate_records": 4126,
+    "plate_records_with_read": 4126
+   }
+  },
+  {
+   "clip_no": 4,
+   "clip": "20261013_130520_00115_N_A.MP4",
+   "fresh_run": "eval4k-native-1123-v2",
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 9677,
+    "vehicle_records": 8333,
+    "plate_records": 2520,
+    "plate_records_with_read": 2520
+   }
+  },
+  {
+   "clip_no": 5,
+   "clip": "20261013_171724_00336_N_A.MP4",
+   "fresh_run": "eval4k-native-1123-v2",
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 1800,
+    "vehicle_records": 3862,
+    "plate_records": 885,
+    "plate_records_with_read": 885
+   }
+  },
+  {
+   "clip_no": 6,
+   "clip": "20261013_171824_00337_N_A.MP4",
+   "fresh_run": "eval4k-native-1123-v2",
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 1800,
+    "vehicle_records": 3863,
+    "plate_records": 597,
+    "plate_records_with_read": 597
+   }
+  },
+  {
+   "clip_no": 7,
+   "clip": "20261013_171924_00338_N_A.MP4",
+   "fresh_run": "eval4k-native-1123-v2",
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 1800,
+    "vehicle_records": 4902,
+    "plate_records": 2414,
+    "plate_records_with_read": 2413
+   }
+  },
+  {
+   "clip_no": 8,
+   "clip": "20261013_172024_00339_N_A.MP4",
+   "fresh_run": "eval4k-native-1123-v2",
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 1800,
+    "vehicle_records": 4430,
+    "plate_records": 918,
+    "plate_records_with_read": 918
+   }
+  },
+  {
+   "clip_no": 9,
+   "clip": "20261013_172124_00340_N_A.MP4",
+   "fresh_run": "eval4k-native-1123-v2",
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 1800,
+    "vehicle_records": 4501,
+    "plate_records": 1388,
+    "plate_records_with_read": 1388
+   }
+  },
+  {
+   "clip_no": 10,
+   "clip": "20261013_172224_00341_N_A.MP4",
+   "fresh_run": "eval4k-native-1123-v2",
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 1800,
+    "vehicle_records": 4256,
+    "plate_records": 1077,
+    "plate_records_with_read": 1077
+   }
+  }
+ ],
+ "runs": {
+  "eval4k-native-1123-v1": {
+   "label": "eval4k-native-1123-v1",
+   "input": "4k_testing_v1",
+   "clips": 3,
+   "processed_frames": 81000,
+   "ok": true
+  },
+  "eval4k-native-1123-v2": {
+   "label": "eval4k-native-1123-v2",
+   "input": "4k_testing_v2",
+   "clips": 7,
+   "processed_frames": 20477,
+   "ok": true
+  }
+ },
+ "input_sha256": {
+  "eval4k-native-1123": "36e79d9e4521164eab84b2c6bb4c4cc41ae1ad22c144ef39459f4063c2a770b1",
+  "eval4k-native-1123-v1": "cc2a44e559b9c288f367875c66f878c8a9beb0916d8f2046bfd0edba874b1860",
+  "eval4k-native-1123-v2": "88e02012839a01a69b13ebb4afc75e23331d64383adec4126c3c4fd462d82e9d"
+ },
+ "final_sha256": "655d88eb477618e5abb9189591524922088c8213ac80fc9b41b6531b3f7a15fa",
+ "script_sha256": "fe63d62471660f2ebb3df5940ef7ff581e5fded2a7e7d3bd0a946aa34f412b62"
+}

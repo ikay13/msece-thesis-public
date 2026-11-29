@@ -1,0 +1,42 @@
+{
+ "written": "2026-11-23T23:01:52-05:00",
+ "what": "In eval4k-native-1123-v1 the clips 00021, 00022, 00026 ran in the same order as in the main run, so 00022 and 00026 sat at the same position (27,000-81,000 frames after the module start) in both runs: v1 showed determinism, not that their position did not matter. Here each runs alone from a fresh start (run_verify2_1123.sh: v3 = 00022, v4 = 00026) and is compared with the main run and the final set, with verify_clips_1_10's signature (imported, not copied).",
+ "all_identical": true,
+ "clips": [
+  {
+   "clip_no_in_main_run": 2,
+   "clip": "20261011_142445_00022_T_A.MP4",
+   "fresh_run": "eval4k-native-1123-v3",
+   "alone": true,
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 27000,
+    "vehicle_records": 23134,
+    "plate_records": 8947,
+    "plate_records_with_read": 8946
+   }
+  },
+  {
+   "clip_no_in_main_run": 3,
+   "clip": "20261011_172445_00026_T_A.MP4",
+   "fresh_run": "eval4k-native-1123-v4",
+   "alone": true,
+   "identical_to_main_run": true,
+   "identical_to_final_set": true,
+   "counts": {
+    "frames": 27000,
+    "vehicle_records": 13444,
+    "plate_records": 4126,
+    "plate_records_with_read": 4126
+   }
+  }
+ ],
+ "input_sha256": {
+  "eval4k-native-1123": "36e79d9e4521164eab84b2c6bb4c4cc41ae1ad22c144ef39459f4063c2a770b1",
+  "eval4k-native-1123-v3": "fd482e36700419f913408703589522c9c866b5a314722096549b82877c20c8c6",
+  "eval4k-native-1123-v4": "adf0df8a8543340fb6e18d8cfba5df0d95b1b5f55c9665d8e6749fd862c6a95b"
+ },
+ "final_sha256": "655d88eb477618e5abb9189591524922088c8213ac80fc9b41b6531b3f7a15fa",
+ "script_sha256": "e0f391b136b458d6ede23e8a1228f3a62648396e8aec9404807c74fef392024f"
+}

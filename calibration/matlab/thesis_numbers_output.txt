@@ -1,0 +1,29 @@
+== Calibration (96 images)
+patterns 96, image 3840x2160, mean reprojection error 0.5003 px
+mapping coefficients a0 a2 a3 a4 = 2059.1718  -1.82568e-04  1.27164e-09  -4.81563e-12
+  standard errors              = 1.9032  -1.247e-06  -1.169e-09  -3.060e-13
+distortion centre = (1955.0625, 1115.7445) px, SE (0.6576, 0.6959)
+stretch matrix = [0.999833 0.005955; -0.002341 1.000000]
+  stretch SE (as stored) = [0.0001011 0.000111 0.0001316]
+centre offset from image centre (1920.5, 1080.5): (+34.56, +35.24) px = (+0.96, +0.98) deg at f = a0
+paraxial focal length a0 = 2059.17 px = 4.118 mm at 2.0 um pixel pitch
+
+== FOV (rows/columns through the optical centre; diagonals corner to corner)
+HFOV 110.61 (left 56.36, right 54.25); VFOV 60.79 (up 31.41, down 29.38)
+DFOV TL-BR 127.85, TR-BL 128.25
+corner off-axis angles TL 65.40 TR 63.75 BL 64.55 BR 62.46 deg
+equisolid approx (f = a0): HFOV 111.18, VFOV 60.82 | equidistant approx: HFOV 106.86, VFOV 60.10
+edge radii rho: left 1954.9 right 1885.7 top 1115.2 bottom 1044.8 px
+
+== Coverage on a square-on plane at distance Z (per metre of Z)
+centre row X/Z = 2.8920 (left 1.5030 + right 1.3890); centre column Y/Z = 1.1737 (up 0.6106 + down 0.5630)
+top edge (corner to corner) X/Z = 3.6426
+at Z = 10 m: centre-row span 28.92 m, centre-column span 11.74 m
+a 19 m span at 10 m corresponds to HFOV 87.1 deg (if symmetric)
+
+== On-axis pixel density and US plate size (305 x 152 mm, facing the camera, on the optical axis)
+3840 px wide: f = 2059.2 px, 35.94 px/deg | plate width (px) at 2m 313.4 5m 125.6 8m 78.5 10m 62.8 12m 52.3 16m 39.3 | height at 10 m 31.3 px
+1920 px wide: f = 1029.6 px, 17.97 px/deg | plate width (px) at 2m 156.7 5m 62.8 8m 39.2 10m 31.4 12m 26.2 16m 19.6 | height at 10 m 15.6 px
+1280 px wide: f = 686.4 px, 11.98 px/deg | plate width (px) at 2m 104.5 5m 41.9 8m 26.2 10m 20.9 12m 17.4 16m 13.1 | height at 10 m 10.4 px
+ 640 px wide: f = 343.2 px, 5.99 px/deg | plate width (px) at 2m 52.2 5m 20.9 8m 13.1 10m 10.5 12m 8.7 16m 6.5 | height at 10 m 5.2 px
+max distance for p_min (on-axis, Z = w f / p_min): 3840 px: 6.3 m (p_min 100), 34.9 m (p_min 18); 1920 px: 3.1 m (p_min 100), 17.4 m (p_min 18); 1280 px: 2.1 m (p_min 100), 11.6 m (p_min 18); 640 px: 1.0 m (p_min 100), 5.8 m (p_min 18); 

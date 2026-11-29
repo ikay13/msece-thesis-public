@@ -1,0 +1,56 @@
+verify_code.m | 17-Nov-2026 04:32:37 | MATLAB 2026b
+
+################ 96-image: 96 images x 54 corners, NaN 0 | a0 2059.1718
+[0] own Sm\(p-c) vs undistortFisheyePoints: max|dtheta| 3.3e-16 rad (corners), 2.2e-16 rad (frame corners); with Sm*(p-c) instead: 3.4e-03 rad
+    max theta 1.0379 rad (59.47 deg), rho 2055.9 px, image 5, pixel (76.3, 274.9); theta > 1 rad: 15 of 5184 in 8 images
+    frame corners TL/TR/BL/BR 65.40/63.75/64.55/62.46 deg (undistortFisheyePoints 65.40/63.75/64.55/62.46); rho_TL 2247.1 px; frame area > 1 rad 3.16 %
+
+[A] polynomial r(theta): paraxial k = sqrt(-6 a0 a2 - 2) = 0.5056
+    data  range 0..59.47 deg: sine k(f=a0) 0.4730 (RMS 0.95 px); sine f free k 0.4602 f 2056.01; equisolid f=a0 RMS 3.78 max 13.28 px; uniform-theta k(f=a0) 0.4728
+    frame range 0..65.40 deg: sine k(f=a0) 0.4657 (RMS 1.63 px); sine f free k 0.4489 f 2054.25; equisolid f=a0 RMS 6.29 max 22.30 px; uniform-theta k(f=a0) 0.4656
+    equisolid f=a0 band RMS <0.5 / 0.5-1 / >1 rad (frame sampling): 0.10 / 4.43 / 16.34 px
+    secant k at 1 rad (f=a0) 0.4665, r_poly(1 rad) 1985.29 px; d = r_poly - 2a0 sin(th/2): 13.28 px at max detected, 22.30 px at TL frame corner
+
+[B] poses rigidtform3d(RotationMatrices', t): worldToImage mean reproj 0.5003 px (RotationMatrices unchanged: 159.68 px)
+    sine k f free 0.4646 (f 2056.49), f=a0 0.4765 | equisolid f free 2063.55 RMS 1.85, mean >1 rad +7.37 px | equidistant f free 2012.42 RMS 10.91 px
+
+[C] own projector at MATLAB's solution: RMS 0.5817 px, mean 0.5003 px (gauge: S21 held at -0.002341)
+    scaramuzza    RMS 0.5817 | <0.5 0.5697 0.5-1 0.5894 >1 0.5520 | f 2059.20 a = [2059.196 -1.82572e-04 1.27494e-09 -4.81630e-12]; a0 SE formal 1.903 clustered 6.132 | c (1955.07, 1115.74) s11 0.99983 s12 0.00595 | exit 2 it 28 opt 5.2e-04 1s
+    equisolid     RMS 0.6343 | <0.5 0.5755 0.5-1 0.6666 >1 1.0332 | f 2099.85 | c (1955.73, 1120.10) s11 1.00026 s12 0.00615 | exit 3 it 34 opt 2.6e-04 1s
+    equidistant   RMS 1.1426 | <0.5 0.9755 0.5-1 1.2323 >1 1.9359 | f 1854.57 | c (1951.97, 1100.76) s11 0.99371 s12 0.00577 | exit 3 it 32 opt 8.0e-04 0s
+    stereographic RMS 2.9682 | <0.5 2.1806 0.5-1 3.3562 >1 5.8335 | f 2418.05 | c (2071.04, 1174.99) s11 0.97857 s12 0.00958 | exit 3 it 31 opt 8.8e-05 0s
+    orthographic  RMS 2.3242 | <0.5 1.7123 0.5-1 2.6208 >1 5.1701 | f 2997.84 | c (1964.16, 1141.75) s11 1.00481 s12 0.00934 | exit 3 it 79 opt 2.1e-04 1s
+    rectilinear   RMS 4.1998 | <0.5 3.3612 0.5-1 4.6014 >1 10.9893 | f 5125.73 | c (1453.56, 691.60) s11 1.03087 s12 0.02177 | exit 3 it 43 opt 6.5e-05 1s
+    sine          RMS 0.5979 | <0.5 0.5817 0.5-1 0.6074 >1 0.7243 | f 2044.97 k 0.4481 (SE formal 0.0015, image-clustered 0.0057; z vs 0.5 = -9.2) | c (1955.35, 1116.85) s11 0.99941 s12 0.00601 | exit 3 it 33 opt 1.7e-04 1s
+    tangent       RMS 0.5932 | <0.5 0.5777 0.5-1 0.6023 >1 0.6804 | f 2048.46 k -0.3252 (q -0.10578) | c (1955.29, 1116.75) s11 0.99950 s12 0.00600 | exit 2 it 44 opt 4.2e-04 1s
+
+[D] d(theta) = r_poly - 2 a0 sin(theta/2) of own Scaramuzza refit: 13.27 px at 59.47 deg (max detected), 22.29 px at 65.40 deg (frame corner)
+    formal          half-width of 95% band 1.27 px at max detected, 1.64 px at frame corner; equisolid inside band for 43 % of 10 deg..max detected; band excludes equisolid from 31.5 deg to the frame corner
+    formal          sine k (f=a0) data range: 0.4730 [95% 0.4684, 0.4774]; frame range: 0.4657 [95% 0.4616, 0.4697]
+    image-clustered half-width of 95% band 4.53 px at max detected, 5.60 px at frame corner; equisolid inside band for 71 % of 10 deg..max detected; band excludes equisolid from 45.0 deg to the frame corner
+    image-clustered sine k (f=a0) data range: 0.4730 [95% 0.4560, 0.4888]; frame range: 0.4657 [95% 0.4502, 0.4800]
+
+[E] equisolid re-calibration (f 2099.85) minus polynomial, angle of the same pixel (deg): max-detected -0.802; TL -0.642 TR -0.718 BL -0.795 BR -0.904
+    radial gap 2 f_eq sin(th/2) - r_poly(th) at max detected: 27.05 px (each in its own rho units)
+
+################ 68-image: 68 images x 54 corners, NaN 0 | a0 2071.4580
+[0] own Sm\(p-c) vs undistortFisheyePoints: max|dtheta| 3.3e-16 rad (corners), 0.0e+00 rad (frame corners); with Sm*(p-c) instead: 2.4e-03 rad
+    max theta 1.0324 rad (59.15 deg), rho 2055.7 px, image 28, pixel (76.3, 274.9); theta > 1 rad: 7 of 3672 in 3 images
+    frame corners TL/TR/BL/BR 65.06/63.43/64.13/62.16 deg (undistortFisheyePoints 65.06/63.43/64.13/62.16); rho_TL 2247.3 px; frame area > 1 rad 2.84 %
+
+[C] own projector at MATLAB's solution: RMS 0.5806 px, mean 0.4935 px (gauge: S21 held at -0.003182)
+    scaramuzza    RMS 0.5806 | <0.5 0.4874 0.5-1 0.6143 >1 0.4567 | f 2071.47 a = [2071.466 -1.82771e-04 1.74318e-09 -4.83619e-12]; a0 SE formal 2.107 clustered 8.729 | c (1954.00, 1116.83) s11 1.00005 s12 0.00585 | exit 2 it 31 opt 1.3e-03 1s
+    equisolid     RMS 0.6301 | <0.5 0.4982 0.5-1 0.6748 >1 0.9649 | f 2102.53 | c (1950.46, 1115.32) s11 0.99993 s12 0.00637 | exit 2 it 32 opt 3.7e-04 0s
+    equidistant   RMS 1.1191 | <0.5 0.8197 0.5-1 1.2163 >1 1.8301 | f 1873.75 | c (1978.24, 1134.47) s11 0.99526 s12 0.00340 | exit 3 it 34 opt 4.2e-05 0s
+    sine          RMS 0.6026 | <0.5 0.4998 0.5-1 0.6390 >1 0.6850 | f 2056.86 k 0.4540 (SE formal 0.0018, image-clustered 0.0069; z vs 0.5 = -6.7) | c (1954.14, 1117.39) s11 0.99943 s12 0.00594 | exit 2 it 29 opt 9.3e-04 0s
+
+[D] d(theta) = r_poly - 2 a0 sin(theta/2) of own Scaramuzza refit: 10.90 px at 59.15 deg (max detected), 19.33 px at 65.06 deg (frame corner)
+    formal          half-width of 95% band 1.62 px at max detected, 2.07 px at frame corner; equisolid inside band for 63 % of 10 deg..max detected; band excludes equisolid from 41.0 deg to the frame corner
+    formal          sine k (f=a0) data range: 0.4801 [95% 0.4746, 0.4855]; frame range: 0.4724 [95% 0.4673, 0.4775]
+    image-clustered half-width of 95% band 5.91 px at max detected, 7.45 px at frame corner; equisolid inside band for 84 % of 10 deg..max detected; band excludes equisolid from 51.5 deg to the frame corner
+    image-clustered sine k (f=a0) data range: 0.4796 [95% 0.4588, 0.4998]; frame range: 0.4720 [95% 0.4527, 0.4908]
+
+[E] equisolid re-calibration (f 2102.53) minus polynomial, angle of the same pixel (deg): max-detected -0.744; TL -0.587 TR -0.419 BL -0.545 BR -0.439
+    radial gap 2 f_eq sin(th/2) - r_poly(th) at max detected: 19.76 px (each in its own rho units)
+
+saved verify_results.mat; total 21 s

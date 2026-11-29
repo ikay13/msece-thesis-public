@@ -1,0 +1,41 @@
+wrote refit_model_table_all.csv (28 rows)
+dataset    id                  RMS     <0.5    0.5-1       >1  heldout      dAIC      dBIC
+96-image   equidistant      1.1426   0.9755   1.2323   1.9359   1.1723   13992.1   13976.0
+96-image   equisolid        0.6343   0.5755   0.6666   1.0332   0.6401    1788.5    1772.3
+96-image   stereographic    2.9682   2.1806   3.3562   5.8335   3.9426   33787.6   33771.5
+96-image   orthographic     2.3242   1.7123   2.6208   5.1701   2.3822   28716.7   28700.5
+96-image   rectilinear      4.1998   3.3612   4.6014  10.9893   5.8745   40984.8   40968.6
+96-image   sine             0.5979   0.5817   0.6074   0.7243   0.6050     566.4     557.5
+96-image   tangent          0.5932   0.5777   0.6023   0.6804   0.5997     400.0     391.1
+96-image   kb1              0.5997   0.5831   0.6092   0.7393   0.6068     625.8     616.9
+96-image   equisolid1       0.6026   0.5829   0.6138   0.7848   0.6098     726.3     717.4
+96-image   scaramuzza       0.5817   0.5697   0.5894   0.5520   0.5884       0.0       5.6
+96-image   kb2              0.5818   0.5695   0.5896   0.5491   0.5878       1.7       0.0
+96-image   equisolid2       0.5823   0.5698   0.5902   0.5535   0.5883      17.3      15.6
+96-image   stereo1          0.8595   0.7567   0.9058   2.4005   0.8838    8091.1    8082.2
+68-image   equidistant      1.1191   0.8197   1.2163   1.8301      NaN    9633.7    9619.9
+68-image   equisolid        0.6301   0.4982   0.6748   0.9649      NaN    1197.7    1183.9
+68-image   stereographic    3.5905   2.6308   3.9025   5.8438      NaN   26757.2   26743.4
+68-image   orthographic     2.3763   1.3495   2.6715   4.6908      NaN   20694.6   20680.8
+68-image   rectilinear      5.9881   4.5133   6.4558  13.4833      NaN   34269.6   34255.8
+68-image   sine             0.6026   0.4998   0.6390   0.6850      NaN     543.8     536.9
+68-image   tangent          0.5961   0.4950   0.6320   0.6353      NaN     384.5     377.6
+68-image   kb1              0.6049   0.5016   0.6414   0.7015      NaN     600.0     593.1
+68-image   equisolid1       0.6077   0.5018   0.6449   0.7506      NaN     668.5     661.6
+68-image   scaramuzza       0.5806   0.4874   0.6143   0.4567      NaN       2.3       9.2
+68-image   kb2              0.5806   0.4874   0.6143   0.4561      NaN       0.0       0.0
+68-image   equisolid2       0.5809   0.4878   0.6146   0.4669      NaN       8.2       8.2
+68-image   stereo1          0.9104   0.7246   0.9681   2.4155      NaN    6604.6    6597.7
+96-image   equisolid5       0.5831   0.5712   0.5906   0.5614      NaN      43.7      34.8
+68-image   equisolid5       0.5830   0.4885   0.6171   0.4848      NaN      59.5      52.6
+
+equisolid+d5 u^5 (96-image): f = 2053.344 px, d5 = 0.00731. Correction term f*d5*u^5 and the equivalent angle:
+  theta 0.3000 rad (17.19 deg): f*d5*u^5 =   0.036 px  ~ 0.0010 deg
+  theta 0.5000 rad (28.65 deg): f*d5*u^5 =   0.445 px  ~ 0.0128 deg
+  theta 0.7000 rad (40.11 deg): f*d5*u^5 =   2.278 px  ~ 0.0671 deg
+  theta 0.8000 rad (45.84 deg): f*d5*u^5 =   4.303 px  ~ 0.1286 deg
+  theta 0.9000 rad (51.57 deg): f*d5*u^5 =   7.480 px  ~ 0.2270 deg
+  theta 1.0000 rad (57.30 deg): f*d5*u^5 =  12.169 px  ~ 0.3753 deg
+  theta 1.0379 rad (59.47 deg): f*d5*u^5 =  14.418 px  ~ 0.4475 deg
+  theta 1.1414 rad (65.40 deg): f*d5*u^5 =  22.105 px  ~ 0.6982 deg
+figure refit_k_vs_theta_range.png written

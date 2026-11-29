@@ -1,0 +1,72 @@
+verify_robust_mc | 17-Nov-2026 04:36:56
+
+######## 96-image: SE robust/iid per global param: cx 3.22, cy 3.38, s11 3.62, symS 3.52, b0 3.22, b1 3.60, b2 3.42, b3 3.25
+point values: kFrameA0 0.4657 kDataA0 0.4730 kFrameFree 0.4489 kDataFree 0.4602 dDataMax 13.28 d1rad 10.85 dFrame 22.29 thTL 65.397
+MC iid (formal)             1500/1500 valid draws
+   kFrameA0   mean     0.4657  sd   0.0021  95% [    0.4615,     0.4695]
+   kDataA0    mean     0.4729  sd   0.0022  95% [    0.4684,     0.4770]
+   kFrameFree mean     0.4489  sd   0.0015  95% [    0.4459,     0.4517]
+   kDataFree  mean     0.4601  sd   0.0015  95% [    0.4571,     0.4631]
+   dDataMax   mean    13.2867  sd   0.6758  95% [   12.0449,    14.6645]
+   d1rad      mean    10.8569  sd   0.5963  95% [    9.7621,    12.0540]
+   dFrame     mean    22.3057  sd   0.8631  95% [   20.6745,    24.0695]
+   thTLdeg    mean    65.3981  sd   0.0501  95% [   65.2976,    65.4971]
+   kSec20     mean     0.4961  sd   0.0072  95% [    0.4815,     0.5097]
+   kSec40     mean     0.4854  sd   0.0031  95% [    0.4795,     0.4911]
+   kSec57     mean     0.4665  sd   0.0019  95% [    0.4626,     0.4700]
+   kSec65     mean     0.4535  sd   0.0019  95% [    0.4498,     0.4570]
+   a0         mean  2059.1686  sd   1.8949  95% [ 2055.3908,  2063.0428]
+   d band half-width at 30/40/50/59 deg: 0.43 0.65 0.91 1.22 px; at data max grid point 59.0 deg: 1.22 px; at 65 deg: 1.58 px
+   95% band of d excludes 0 (equisolid) from 31.0 deg to 65 deg; fraction of 10..data-max grid inside: 42 %
+MC cluster-robust by image  1500/1500 valid draws
+   kFrameA0   mean     0.4660  sd   0.0073  95% [    0.4518,     0.4805]
+   kDataA0    mean     0.4733  sd   0.0082  95% [    0.4573,     0.4896]
+   kFrameFree mean     0.4489  sd   0.0046  95% [    0.4403,     0.4582]
+   kDataFree  mean     0.4602  sd   0.0049  95% [    0.4510,     0.4701]
+   dDataMax   mean    13.1888  sd   2.3374  95% [    8.4962,    17.7205]
+   d1rad      mean    10.7612  sd   2.1060  95% [    6.5358,    14.8748]
+   dFrame     mean    22.1930  sd   2.8741  95% [   16.2503,    27.6536]
+   thTLdeg    mean    65.3945  sd   0.1515  95% [   65.0979,    65.6980]
+   kSec20     mean     0.4968  sd   0.0267  95% [    0.4444,     0.5497]
+   kSec40     mean     0.4859  sd   0.0115  95% [    0.4632,     0.5085]
+   kSec57     mean     0.4667  sd   0.0068  95% [    0.4533,     0.4801]
+   kSec65     mean     0.4537  sd   0.0062  95% [    0.4418,     0.4665]
+   a0         mean  2059.3624  sd   6.2447  95% [ 2047.7156,  2071.8989]
+   d band half-width at 30/40/50/59 deg: 1.67 2.54 3.36 4.39 px; at data max grid point 59.0 deg: 4.39 px; at 65 deg: 5.36 px
+   95% band of d excludes 0 (equisolid) from 45.5 deg to 65 deg; fraction of 10..data-max grid inside: 72 %
+
+######## 68-image: SE robust/iid per global param: cx 3.66, cy 3.22, s11 3.56, symS 3.44, b0 4.14, b1 3.65, b2 3.58, b3 3.51
+point values: kFrameA0 0.4725 kDataA0 0.4801 kFrameFree 0.4542 kDataFree 0.4658 dDataMax 10.90 d1rad 8.97 dFrame 19.33 thTL 65.065
+MC iid (formal)             1500/1500 valid draws
+   kFrameA0   mean     0.4725  sd   0.0025  95% [    0.4677,     0.4776]
+   kDataA0    mean     0.4801  sd   0.0027  95% [    0.4749,     0.4857]
+   kFrameFree mean     0.4542  sd   0.0019  95% [    0.4505,     0.4579]
+   kDataFree  mean     0.4658  sd   0.0019  95% [    0.4620,     0.4696]
+   dDataMax   mean    10.8970  sd   0.8395  95% [    9.1692,    12.4525]
+   d1rad      mean     8.9612  sd   0.7462  95% [    7.4223,    10.3622]
+   dFrame     mean    19.3219  sd   1.0837  95% [   17.1617,    21.3556]
+   thTLdeg    mean    65.0642  sd   0.0549  95% [   64.9489,    65.1759]
+   kSec20     mean     0.5078  sd   0.0082  95% [    0.4913,     0.5236]
+   kSec40     mean     0.4936  sd   0.0035  95% [    0.4867,     0.5007]
+   kSec57     mean     0.4727  sd   0.0024  95% [    0.4682,     0.4775]
+   kSec65     mean     0.4591  sd   0.0023  95% [    0.4547,     0.4636]
+   a0         mean  2071.4466  sd   2.0973  95% [ 2067.1401,  2075.6006]
+   d band half-width at 30/40/50/59 deg: 0.51 0.80 1.14 1.57 px; at data max grid point 59.0 deg: 1.57 px; at 65 deg: 1.98 px
+   95% band of d excludes 0 (equisolid) from 41.0 deg to 65 deg; fraction of 10..data-max grid inside: 63 %
+MC cluster-robust by image  1500/1500 valid draws
+   kFrameA0   mean     0.4728  sd   0.0096  95% [    0.4535,     0.4916]
+   kDataA0    mean     0.4805  sd   0.0104  95% [    0.4597,     0.5008]
+   kFrameFree mean     0.4542  sd   0.0070  95% [    0.4410,     0.4677]
+   kDataFree  mean     0.4659  sd   0.0071  95% [    0.4522,     0.4803]
+   dDataMax   mean    10.8002  sd   3.1835  95% [    4.4975,    17.1207]
+   d1rad      mean     8.8524  sd   2.8298  95% [    3.2433,    14.3997]
+   dFrame     mean    19.2184  sd   4.0376  95% [   11.1445,    27.1053]
+   thTLdeg    mean    65.0626  sd   0.2312  95% [   64.5949,    65.5103]
+   kSec20     mean     0.5085  sd   0.0302  95% [    0.4487,     0.5663]
+   kSec40     mean     0.4942  sd   0.0136  95% [    0.4667,     0.5206]
+   kSec57     mean     0.4729  sd   0.0090  95% [    0.4549,     0.4904]
+   kSec65     mean     0.4592  sd   0.0085  95% [    0.4423,     0.4763]
+   a0         mean  2071.6928  sd   8.8860  95% [ 2055.3024,  2089.6604]
+   d band half-width at 30/40/50/59 deg: 1.96 3.09 4.37 6.01 px; at data max grid point 59.0 deg: 6.01 px; at 65 deg: 7.53 px
+   95% band of d excludes 0 (equisolid) from 52.0 deg to 65 deg; fraction of 10..data-max grid inside: 85 %
+done 41.6 s

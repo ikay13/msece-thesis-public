@@ -1,0 +1,8 @@
+=== Bundle-adjustment independence test, 96-image calibration (96 images, 5184 corners)
+    StretchMatrix fixed to MATLAB's; poses start from MATLAB's; residual = reprojected - detected (px)
+    bootstrap-only run (seed 7): full-data BA sine family k = 0.4497, f = 2044.42
+
+    bootstrap over images, BA sine family (f, k, centre, poses free): 300 resamples in 175 s
+      k = 0.4497 | bootstrap median 0.4502, SD 0.0060, 95% CI [0.4399, 0.4627]; f median 2045.27, SD 6.89
+      fraction of resamples with k >= 0.5: 0.000
+    wrote calibration\matlab\projection-model\empirical\ba_boot_96_seed7.mat

@@ -1,0 +1,23 @@
+dataset,definition,k,f_px,rms_px_or_robust_SE,class
+96-image,"curve fit to MATLAB polynomial, f = a0, data range",0.47294954012543,2059.17182465283,0.950066957870925,global
+96-image,"curve fit to MATLAB polynomial, f = a0, frame range",0.465706416777558,2059.17182465283,1.63283008048106,global
+96-image,"curve fit to MATLAB polynomial, f free, data range",0.460142301407258,2056.01043583616,0.580950427210714,global
+96-image,"curve fit to MATLAB polynomial, f free, frame range",0.448869451789339,2054.24250269978,1.00463966401406,global
+96-image,"detected corners, MATLAB pose theta, f = a0",0.476548557547391,2059.17182465283,0.881162107022129,global
+96-image,"detected corners, MATLAB pose theta, f free",0.464638689147143,2056.4946167302,0.631432007901348,global
+96-image,"bundle re-calibration (own poses), all corners",0.448131532851135,2044.96876155854,0.597945145663854,global
+96-image,"secant at 1 rad, f = a0: (a0/k) sin(k) = r(1 rad)",0.466503778840873,2059.17182465283,NaN,local
+96-image,"local slope at 1 rad: r/(dr/dtheta) = tan(k)/k",0.422284789151691,NaN,NaN,local
+96-image,"bundle re-calibration, corners with theta < 0.60 rad",0.502712742965388,NaN,0.0128748232652692,restricted
+96-image,"bundle re-calibration, corners with theta < 0.80 rad",0.480557796811734,NaN,0.00716807431557681,restricted
+96-image,"bundle re-calibration, corners with theta < 0.90 rad",0.46295713462596,NaN,0.00588426650695041,restricted
+96-image,"bundle re-calibration, corners with theta < 0.95 rad",0.454029626812882,NaN,0.00565651863257236,restricted
+68-image,"curve fit to MATLAB polynomial, f = a0, data range",0.480091530981314,2071.45803028149,1.04343434504195,global
+68-image,"curve fit to MATLAB polynomial, f = a0, frame range",0.472443473464528,2071.45803028149,1.74772410109814,global
+68-image,"curve fit to MATLAB polynomial, f free, data range",0.46579387190699,2067.897467074,0.616278213246316,global
+68-image,"curve fit to MATLAB polynomial, f free, frame range",0.454176179432791,2066.06286090196,1.04436274829932,global
+68-image,"detected corners, MATLAB pose theta, f = a0",0.484655207690164,2071.45803028149,0.962067037555445,global
+68-image,"detected corners, MATLAB pose theta, f free",0.469282382557356,2068.02380036696,0.630428895617985,global
+68-image,"bundle re-calibration (own poses), all corners",0.453952335299819,2056.85822967431,0.60259527409033,global
+68-image,"secant at 1 rad, f = a0: (a0/k) sin(k) = r(1 rad)",0.472654379087417,2071.45803028149,NaN,local
+68-image,"local slope at 1 rad: r/(dr/dtheta) = tan(k)/k",0.425649562949019,NaN,NaN,local

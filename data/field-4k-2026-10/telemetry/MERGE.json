@@ -1,0 +1,237 @@
+{
+ "why": "What happened: eval4k-native-1123 (all 41 clips in one folder run) degraded SILENTLY. Plate detections fell from clip\n13 (00344), clips 15-16 had vehicles but no plates, and clips 17-39 (00349-00424) had no detection at all although\nthey show heavy traffic; GPU load, memory and swap stayed flat and the log shows no error until an LPRNet \"Internal\ndata stream error\" stopped the run at clip 40 (00430). So only clips 1-12 of that run are usable, and only if a fresh\nrun reproduces them: the batches b1 and b4 start with 00343 and 00342 (main-run clips 12 and 11) for that check.",
+ "determinism_check": {
+  "20261013_172424_00343_N_A.MP4": {
+   "rerun": "eval4k-native-1123-b1",
+   "identical": {
+    "f": true,
+    "v": true,
+    "p": true
+   },
+   "counts_main": {
+    "f": 1379,
+    "v": 2924,
+    "p": 1022
+   },
+   "counts_rerun": {
+    "f": 1379,
+    "v": 2924,
+    "p": 1022
+   }
+  },
+  "20261013_172324_00342_N_A.MP4": {
+   "rerun": "eval4k-native-1123-b4",
+   "identical": {
+    "f": true,
+    "v": true,
+    "p": true
+   },
+   "counts_main": {
+    "f": 1800,
+    "v": 2818,
+    "p": 994
+   },
+   "counts_rerun": {
+    "f": 1800,
+    "v": 2818,
+    "p": 994
+   }
+  }
+ },
+ "per_clip": {
+  "20261011_133945_00021_T_A.MP4": {
+   "frames": 27000,
+   "from": "eval4k-native-1123"
+  },
+  "20261011_142445_00022_T_A.MP4": {
+   "frames": 27000,
+   "from": "eval4k-native-1123"
+  },
+  "20261011_172445_00026_T_A.MP4": {
+   "frames": 27000,
+   "from": "eval4k-native-1123"
+  },
+  "20261013_130520_00115_N_A.MP4": {
+   "frames": 9677,
+   "from": "eval4k-native-1123"
+  },
+  "20261013_171724_00336_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123"
+  },
+  "20261013_171824_00337_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123"
+  },
+  "20261013_171924_00338_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123"
+  },
+  "20261013_172024_00339_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123"
+  },
+  "20261013_172124_00340_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123"
+  },
+  "20261013_172224_00341_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123"
+  },
+  "20261013_172324_00342_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123"
+  },
+  "20261013_172424_00343_N_A.MP4": {
+   "frames": 1379,
+   "from": "eval4k-native-1123"
+  },
+  "20261013_172645_00344_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b1"
+  },
+  "20261013_172745_00345_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b1"
+  },
+  "20261013_172845_00346_N_A.MP4": {
+   "frames": 420,
+   "from": "eval4k-native-1123-b1"
+  },
+  "20261013_173018_00347_N_A.MP4": {
+   "frames": 1285,
+   "from": "eval4k-native-1123-b1"
+  },
+  "20261013_173213_00349_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b1"
+  },
+  "20261013_173313_00350_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b1"
+  },
+  "20261013_173413_00351_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b1"
+  },
+  "20261013_173513_00352_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b2"
+  },
+  "20261013_173613_00353_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b2"
+  },
+  "20261013_173713_00354_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b2"
+  },
+  "20261013_173813_00355_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b2"
+  },
+  "20261013_173913_00356_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b2"
+  },
+  "20261013_174013_00357_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b2"
+  },
+  "20261013_174113_00358_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b2"
+  },
+  "20261013_174213_00359_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b2"
+  },
+  "20261013_174313_00360_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b3"
+  },
+  "20261013_174413_00361_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b3"
+  },
+  "20261013_174643_00364_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b3"
+  },
+  "20261013_183918_00410_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b3"
+  },
+  "20261013_184018_00411_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b3"
+  },
+  "20261013_184218_00413_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b3"
+  },
+  "20261013_184418_00415_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b3"
+  },
+  "20261013_185516_00420_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b3"
+  },
+  "20261013_185616_00421_N_A.MP4": {
+   "frames": 1700,
+   "from": "eval4k-native-1123-b4"
+  },
+  "20261013_190159_00422_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b4"
+  },
+  "20261013_190259_00423_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-b4"
+  },
+  "20261013_190359_00424_N_A.MP4": {
+   "frames": 614,
+   "from": "eval4k-native-1123-b4"
+  },
+  "20261013_190834_00430_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-last2"
+  },
+  "20261013_190934_00431_N_A.MP4": {
+   "frames": 1800,
+   "from": "eval4k-native-1123-last2"
+  }
+ },
+ "records_written": {
+  "eval4k-native-1123:f": 104656,
+  "eval4k-native-1123:p": 26016,
+  "eval4k-native-1123:v": 91105,
+  "eval4k-native-1123-b1:f": 10705,
+  "eval4k-native-1123-b1:p": 1196,
+  "eval4k-native-1123-b1:v": 14262,
+  "eval4k-native-1123-b2:f": 14400,
+  "eval4k-native-1123-b2:p": 8418,
+  "eval4k-native-1123-b2:v": 25755,
+  "eval4k-native-1123-b3:f": 14400,
+  "eval4k-native-1123-b3:p": 5749,
+  "eval4k-native-1123-b3:v": 21143,
+  "eval4k-native-1123-b4:f": 5914,
+  "eval4k-native-1123-b4:p": 3313,
+  "eval4k-native-1123-b4:v": 5557,
+  "eval4k-native-1123-last2:f": 3600,
+  "eval4k-native-1123-last2:p": 389,
+  "eval4k-native-1123-last2:v": 2606
+ },
+ "input_sha256": {
+  "eval4k-native-1123": "36e79d9e4521164eab84b2c6bb4c4cc41ae1ad22c144ef39459f4063c2a770b1",
+  "eval4k-native-1123-last2": "68ca5b1cc697ae6dd4449978ca8d8f93b17259b917e2791730b7b60bc5e84d31",
+  "eval4k-native-1123-b1": "568da0b040c6546f30d060daaf7994202c5c640f7befa528286c0b99f72ba60a",
+  "eval4k-native-1123-b2": "5aade14f7f9d85fd14a5e7c2346e4d8fdfcd50d0ee0171f85df78207ffb872dd",
+  "eval4k-native-1123-b3": "6a6529d1b1882114375dfa950f65f937c57f127a6a0b7629555d377a789e23f4",
+  "eval4k-native-1123-b4": "8441023c608b29acefbedc008d71fab77f29e6eb85f50b623c241decafd91c95"
+ },
+ "output_sha256": "655d88eb477618e5abb9189591524922088c8213ac80fc9b41b6531b3f7a15fa",
+ "script_sha256": "02f3d8710ffaf694a7ad459c6ab8b512f6bba60a9c2712daf6f259e728c089ac"
+}

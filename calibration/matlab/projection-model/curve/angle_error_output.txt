@@ -1,0 +1,83 @@
+angle_error.m (repair 1) | 2026-11-17 05:06
+
+==================== 96-image calibration (a0 = 2059.17 px) ====================
+[B: self-calibration] bundle adjustment of 5184 corners, own centre / stretch (S21 held) / poses; SE = formal / image-clustered (CR1)
+  RMS = sqrt(mean over corners of dx^2 + dy^2); MATLAB Scaramuzza at its own solution (reference): RMS 0.5817 px
+  equisolid RMS 0.6343 px (mean 0.5409 px), 9 it., last rel. SSR change 9.1e-14: f 2099.85 px (SE 1.07 / 4.02), c (1955.73, 1120.10), S11 1.000256, S12 0.006154
+  sine      RMS 0.5979 px (mean 0.5140 px), 9 it., last rel. SSR change 2.9e-14: f 2044.97 px (SE 1.81 / 6.61), k 0.4481 (SE 0.0015 / 0.0058), c (1955.35, 1116.85), S11 0.999409, S12 0.006012
+
+[A: radial] theta_model(r_poly(theta)) - theta (deg), MATLAB's centre and stretch for all models
+  eqs a0    = equisolid f = a0 = 2059.17
+  eqs fitD  = equisolid f = 2064.42 (fit to polynomial, data range)
+  eqs fitF  = equisolid f = 2067.13 (fit to polynomial, frame range)
+  eqs self  = equisolid f = 2099.85 (self-calibrated, part B)
+  eqd a0    = equidistant f = a0
+  sin a0    = sine k = 0.4657, f = a0 (fit, frame range)
+  sin free  = sine k = 0.4489, f = 2054.25 (fit, frame range)
+  sin self  = sine k = 0.4481, f = 2044.97 (self-calibrated)
+  eqs+u5    = equisolid + u^5 (fit, data range): f 2058.73, c5 0.00661
+theta (deg)              r_poly    eqs a0  eqs fitD  eqs fitF  eqs self    eqd a0    sin a0  sin free  sin self    eqs+u5
+10                       358.94   -0.0000   -0.0255   -0.0386   -0.1942   -0.0127   -0.0017    0.0215    0.0671    0.0021
+20                       715.20    0.0016   -0.0498   -0.0762   -0.3898   -0.0998   -0.0120    0.0300    0.1213    0.0040
+30                      1066.31    0.0117   -0.0664   -0.1066   -0.5830   -0.3303   -0.0349    0.0168    0.1546    0.0037
+40                      1410.21    0.0489   -0.0572   -0.1118   -0.7591   -0.7614   -0.0637   -0.0166    0.1687   -0.0024
+50                      1745.72    0.1606    0.0243   -0.0457   -0.8761   -1.4260   -0.0663   -0.0439    0.1906   -0.0080
+57.30 (1 rad)           1985.29    0.3444    0.1842    0.1019   -0.8735   -2.0557   -0.0077   -0.0203    0.2515    0.0078
+59.47 (max detected)    2055.87    0.4260    0.2582    0.1721   -0.8488   -2.2640    0.0281    0.0015    0.2848    0.0204
+65.40 (frame corner)    2247.12    0.7388    0.5492    0.4518   -0.7007   -2.8722    0.1908    0.1167    0.4323    0.0871
+max |err| 0..theta_D               0.4253    0.2576    0.1714    0.8880    2.2623    0.0722    0.0440    0.2845    0.0203
+max |err| theta_D..theta_F         0.7388    0.5492    0.4518    0.8488    2.8722    0.1908    0.1167    0.4323    0.0871
+
+[B: per pixel] theta_variant(pixel) - theta_MATLAB(pixel), deg, over 20736 grid pixels + 4 frame corners; DFOV = angle between corner rays
+variant                                               maxIn mean@1rad       TL   maxOut DFOV TL-BR DFOV TR-BL
+polynomial (MATLAB model)                             0.000     0.000    0.000    0.000    127.850    128.249
+equisolid self-calibrated (own centre)                1.000    -0.885   -0.642    0.958    126.301    126.727
+sine self-calibrated (own centre)                     0.329     0.277    0.479    0.479    128.671    129.082
+equisolid f = 2099.85 (self-cal. f), MATLAB centre    0.888    -0.873   -0.701    0.849    126.358    126.764
+equisolid f = a0, MATLAB centre                       0.426     0.344    0.739    0.739    129.154    129.568
+equisolid f = 2067.13 (fit, frame), MATLAB centre     0.172     0.102    0.452    0.452    128.596    129.010
+equisolid f = 2064.42 (fit, data), MATLAB centre      0.258     0.184    0.549    0.549    128.785    129.199
+equisolid + u^5 (fit, data), MATLAB centre            0.020     0.008    0.087    0.087    127.984    128.385
+figure: calibration\matlab\projection-model\curve\fig_angle_error_96.png
+
+==================== 68-image calibration (a0 = 2071.46 px) ====================
+[B: self-calibration] bundle adjustment of 3672 corners, own centre / stretch (S21 held) / poses; SE = formal / image-clustered (CR1)
+  RMS = sqrt(mean over corners of dx^2 + dy^2); MATLAB Scaramuzza at its own solution (reference): RMS 0.5806 px
+  equisolid RMS 0.6301 px (mean 0.5272 px), 10 it., last rel. SSR change 5.5e-15: f 2102.53 px (SE 1.09 / 3.90), c (1950.46, 1115.32), S11 0.999925, S12 0.006374
+  sine      RMS 0.6026 px (mean 0.5103 px), 10 it., last rel. SSR change 4.4e-15: f 2056.86 px (SE 2.02 / 8.02), k 0.4540 (SE 0.0018 / 0.0071), c (1954.14, 1117.39), S11 0.999430, S12 0.005941
+
+[A: radial] theta_model(r_poly(theta)) - theta (deg), MATLAB's centre and stretch for all models
+  eqs a0    = equisolid f = a0 = 2071.46
+  eqs fitD  = equisolid f = 2075.12 (fit to polynomial, data range)
+  eqs fitF  = equisolid f = 2077.62 (fit to polynomial, frame range)
+  eqs self  = equisolid f = 2102.53 (self-calibrated, part B)
+  eqd a0    = equidistant f = a0
+  sin a0    = sine k = 0.4725, f = a0 (fit, frame range)
+  sin free  = sine k = 0.4542, f = 2066.07 (fit, frame range)
+  sin self  = sine k = 0.4540, f = 2056.86 (self-calibrated)
+  eqs+u5    = equisolid + u^5 (fit, data range): f 2070.18, c5 0.00582
+theta (deg)              r_poly    eqs a0  eqs fitD  eqs fitF  eqs self    eqd a0    sin a0  sin free  sin self    eqs+u5
+10                       361.05   -0.0007   -0.0184   -0.0305   -0.1489   -0.0134   -0.0021    0.0232    0.0682    0.0054
+20                       719.30   -0.0032   -0.0388   -0.0631   -0.3017   -0.1045   -0.0142    0.0315    0.1218    0.0076
+30                      1072.20   -0.0019   -0.0561   -0.0930   -0.4554   -0.3434   -0.0396    0.0164    0.1531    0.0042
+40                      1417.70    0.0216   -0.0520   -0.1021   -0.5945   -0.7870   -0.0694   -0.0187    0.1658   -0.0057
+50                      1754.64    0.1151    0.0207   -0.0437   -0.6753   -1.4672   -0.0683   -0.0451    0.1896   -0.0103
+57.30 (1 rad)           1995.19    0.2828    0.1718    0.0962   -0.6457   -2.1096   -0.0020   -0.0177    0.2558    0.0132
+59.15 (max detected)    2055.68    0.3470    0.2315    0.1529   -0.6185   -2.2903    0.0307    0.0020    0.2857    0.0271
+65.06 (frame corner)    2247.27    0.6352    0.5048    0.4160   -0.4549   -2.9054    0.1995    0.1189    0.4365    0.1063
+max |err| 0..theta_D               0.3452    0.2298    0.1513    0.6775    2.2854    0.0766    0.0451    0.2848    0.0266
+max |err| theta_D..theta_F         0.6352    0.5048    0.4160    0.6185    2.9054    0.1995    0.1189    0.4365    0.1063
+
+[B: per pixel] theta_variant(pixel) - theta_MATLAB(pixel), deg, over 20736 grid pixels + 4 frame corners; DFOV = angle between corner rays
+variant                                               maxIn mean@1rad       TL   maxOut DFOV TL-BR DFOV TR-BL
+polynomial (MATLAB model)                             0.000     0.000    0.000    0.000    127.218    127.506
+equisolid self-calibrated (own centre)                0.800    -0.666   -0.587    0.746    126.191    126.550
+sine self-calibrated (own centre)                     0.328     0.289    0.480    0.480    128.065    128.366
+equisolid f = 2102.53 (self-cal. f), MATLAB centre    0.677    -0.646   -0.455    0.618    126.212    126.504
+equisolid f = a0, MATLAB centre                       0.347     0.282    0.635    0.635    128.329    128.625
+equisolid f = 2077.62 (fit, frame), MATLAB centre     0.153     0.096    0.416    0.416    127.903    128.199
+equisolid f = 2075.12 (fit, data), MATLAB centre      0.231     0.171    0.505    0.505    128.076    128.371
+equisolid + u^5 (fit, data), MATLAB centre            0.027     0.013    0.106    0.106    127.384    127.673
+figure: calibration\matlab\projection-model\curve\fig_angle_error_68.png
+
+wrote angle_error.csv, ba_fits.csv, pixel_angle_error.csv; 12 s

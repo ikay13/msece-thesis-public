@@ -1,0 +1,109 @@
+=== Angle-domain check, 96-image calibration (5184 corners, 96 images); max theta_true 59.466 deg
+    reference = MATLAB's Scaramuzza polynomial: a0 = 2059.1718 px, centre (1955.0625, 1115.7445)
+    frame: 82944 grid pixels, 1.41 % beyond the detected range (theta_poly > 59.466 deg); TL corner 65.40 deg
+
+[A] self-calibrated bundle adjustments (f, d5, centre, 6 poses/image; Sm fixed); |reprojection error| px, bins from MATLAB poses
+    model                                 f (px)          d5 or k          centre (px)     RMS     <.5    .5-1      >1 dth mrad
+    Scaramuzza poly (MATLAB, fixed)          NaN                -   1955.06,  1115.74   0.582   0.570   0.589   0.552    0.00
+    equisolid, centre free [earlier]     2101.97                -   1955.38,  1120.11   0.635   0.576   0.667   1.024   12.14
+    equisolid, centre free [re-run]      2101.97                -   1955.38,  1120.11   0.635   0.576   0.667   1.024   12.14
+    equisolid, centre fixed [earlier]    2101.64                -   1955.06,  1115.74   0.636   0.576   0.669   1.048   12.16
+    equisolid+d5u^5, centre free         2052.80 d5 0.00726+-0.00016   1955.01,  1115.70   0.583   0.571   0.591   0.563    1.73
+    equisolid+d5u^5, centre fixed        2052.83 d5 0.00726+-0.00016   1955.06,  1115.74   0.583   0.571   0.591   0.562    1.72
+    sine family, centre free [earlier]   2044.42         k 0.4497   1955.56,  1116.63   0.598   0.581   0.609   0.733    3.07
+    equidistant, centre fixed [earlier]   1825.87                -   1955.06,  1115.74   1.208   0.981   1.327   1.967   65.48
+    f along the BA sine-family profile (k fixed; f, centre, poses re-fitted): k=0.00:1824.2 k=0.10:1833.6 k=0.20:1863.0 k=0.30:1915.6 k=0.40:1994.6 k=0.45:2044.7 k=0.50:2102.0 k=0.55:2166.3 k=0.60:2237.8 k=0.70:2401.2 k=0.80:2589.5 k=0.90:2798.9
+
+[B] empirical fits on MATLAB's poses (rho_meas vs theta_true, centre fixed)
+    equisolid + d5 u^5: f = 2058.84 px, d5 = 0.00632; radial RMS 0.455 px, max 5.11, RMS > 1 rad 0.854
+    odd polynomial f*t + b3 t^3 + b5 t^5 + b7 t^7: f = 2059.13 px, b = [-84.969 7.963 3.178]; radial RMS 0.438 px, max 5.03, RMS > 1 rad 0.397
+    equisolid f fitted in the ANGLE domain to the corners: 2063.72 px (radial-domain fit gave 2063.55 px)
+
+[C] ray-angle error = theta_model(pixel) - theta_polynomial(pixel), deg.  At theta = X: the pixel radius the polynomial maps to X
+    (radial; a model's own centre shift is ignored there). maxIn/maxAll/TL: over all frame pixels with each model's own centre.
+    drho = model radius - polynomial radius at theta = 59.47 deg (px). FOV through MATLAB's centre row/column (deg).
+    model                                            f (px)      param reprRMS |  10.00  20.00  30.00  40.00  50.00  57.30  59.47 |  maxIn maxAll  TLcor |   drho |   HFOV   VFOV D-TLBR D-TRBL
+    Scaramuzza polynomial (reference)               2059.17          -   0.582 | +0.000 +0.000 -0.000 +0.000 -0.000 +0.000 +0.000 |  0.000  0.000 +0.000 |  +0.00 | 110.61  60.79 127.85 128.25
+    equisolid f = a0 (paraxial)                     2059.17          -       - | -0.000 +0.002 +0.012 +0.049 +0.161 +0.344 +0.426 |  0.426  0.739 +0.739 | -13.28 | 111.18  60.82 129.15 129.57
+    equisolid f LS-fit to poly angles, data range   2064.82          -       - | -0.027 -0.054 -0.072 -0.065 +0.014 +0.172 +0.245 |  0.245  0.535 +0.535 |  -7.68 | 110.85  60.64 128.76 129.17
+    equisolid f minimax vs poly, data range         2068.26          -       - | -0.044 -0.087 -0.123 -0.135 -0.075 +0.067 +0.136 |  0.136  0.411 +0.411 |  -4.26 | 110.65  60.54 128.52 128.93
+    equisolid f radial fit, corners, MATLAB poses   2063.55          -       - | -0.021 -0.041 -0.053 -0.040 +0.047 +0.211 +0.286 |  0.286  0.581 +0.581 |  -8.94 | 110.92  60.68 128.85 129.26
+    equisolid f angle fit, corners, MATLAB poses    2063.72          -       - | -0.022 -0.043 -0.056 -0.043 +0.042 +0.205 +0.280 |  0.280  0.574 +0.574 |  -8.76 | 110.91  60.68 128.83 129.25
+    equisolid self-calibrated (BA, c fixed)         2101.64          -   0.636 | -0.203 -0.407 -0.609 -0.794 -0.921 -0.926 -0.904 |  0.937  0.937 -0.763 | +28.85 | 108.74  59.56 126.24 126.64
+    equisolid self-calibrated (BA, c free)          2101.97          -   0.635 | -0.204 -0.410 -0.613 -0.800 -0.929 -0.936 -0.914 |  1.027  1.027 -0.696 | +29.18 | 108.72  59.55 126.22 126.62
+    sine f free, corners, MATLAB poses              2056.49   k=0.4646       - | +0.011 +0.014 +0.004 -0.013 -0.004 +0.062 +0.100 |  0.100  0.269 +0.269 |  -3.19 | 110.69  60.80 128.29 128.70
+    sine f = a0, corners, MATLAB poses              2059.17   k=0.4765       - | -0.001 -0.008 -0.021 -0.029 +0.003 +0.100 +0.149 |  0.149  0.357 +0.357 |  -4.72 | 110.74  60.75 128.45 128.85
+    sine self-calibrated (BA, c free)               2044.42   k=0.4497   0.598 | +0.070 +0.127 +0.165 +0.185 +0.214 +0.283 +0.319 |  0.346  0.503 +0.503 | -10.15 | 111.13  61.12 128.71 129.11
+    equisolid+d5u^5 fit, corners, MATLAB poses      2058.84 d5=0.00632       - | +0.002 +0.003 +0.003 -0.002 -0.003 +0.019 +0.035 |  0.035  0.111 +0.111 |  -1.11 | 110.63  60.80 128.03 128.43
+    equisolid+d5u^5 self-calibrated (BA, c free)    2052.80 d5=0.00726   0.583 | +0.031 +0.062 +0.091 +0.111 +0.127 +0.151 +0.164 |  0.166  0.226 +0.226 |  -5.29 | 110.89  60.97 128.27 128.67
+    odd poly t..t^7 fit, corners, MATLAB poses      2059.13   flexible       - | +0.000 -0.000 +0.000 -0.000 +0.000 -0.000 -0.001 |  0.001  0.009 -0.009 |  +0.03 | 110.61  60.79 127.84 128.24
+    equidistant f = a0                              2059.17          -       - | -0.013 -0.100 -0.330 -0.761 -1.426 -2.056 -2.264 |  2.264  2.872 -2.872 | +81.36 | 106.86  60.10 122.41 122.77
+    equidistant self-calibrated (BA, c fixed)       1825.87          -   1.208 | +1.263 +2.443 +3.461 +4.252 +4.781 +5.003 +5.045 |  5.045  5.117 +5.117 | -160.78 | 120.52  67.78 138.05 138.45
+
+[D] per-corner angle residual theta_model(rho_meas) - theta_true, deg (rho_meas from each model's own centre)
+    vs MATLAB's poses, and vs the model's OWN poses for self-calibrated models (the own-pose residual is what reprojection sees)
+    model                                          |     RMS     <.5    .5-1      >1   mean>1 |  ownRMS own.5-1   own>1 ownMean>1
+    Scaramuzza polynomial (reference)              |  0.0128  0.0114  0.0136  0.0122  -0.0016 |  0.0128  0.0136  0.0122  -0.0016
+    equisolid f = a0 (paraxial)                    |  0.1018  0.0121  0.1274  0.3712  +0.3701 |       -       -       -        -
+    equisolid f LS-fit to poly angles, data range  |  0.0593  0.0524  0.0619  0.1967  +0.1949 |       -       -       -        -
+    equisolid f minimax vs poly, data range        |  0.1012  0.0851  0.1103  0.0921  +0.0886 |       -       -       -        -
+    equisolid f radial fit, corners, MATLAB poses  |  0.0557  0.0405  0.0615  0.2358  +0.2343 |       -       -       -        -
+    equisolid f angle fit, corners, MATLAB poses   |  0.0556  0.0421  0.0608  0.2304  +0.2288 |       -       -       -        -
+    equisolid self-calibrated (BA, c fixed)        |  0.6967  0.4004  0.8306  0.9208  -0.9207 |  0.0142  0.0156  0.0297  +0.0206
+    equisolid self-calibrated (BA, c free)         |  0.6956  0.3915  0.8321  0.8840  -0.8831 |  0.0142  0.0156  0.0291  +0.0199
+    sine f free, corners, MATLAB poses             |  0.0186  0.0161  0.0195  0.0753  +0.0732 |       -       -       -        -
+    sine f = a0, corners, MATLAB poses             |  0.0263  0.0148  0.0305  0.1162  +0.1144 |       -       -       -        -
+    sine self-calibrated (BA, c free)              |  0.1767  0.1273  0.2011  0.3145  +0.3137 |  0.0134  0.0144  0.0198  +0.0136
+    equisolid+d5u^5 fit, corners, MATLAB poses     |  0.0133  0.0118  0.0141  0.0265  +0.0227 |       -       -       -        -
+    equisolid+d5u^5 self-calibrated (BA, c free)   |  0.0999  0.0621  0.1176  0.1523  +0.1518 |  0.0129  0.0137  0.0131  +0.0041
+    odd poly t..t^7 fit, corners, MATLAB poses     |  0.0128  0.0114  0.0136  0.0122  -0.0020 |       -       -       -        -
+    equidistant f = a0                             |  0.8841  0.1405  1.1168  2.1297  -2.1289 |       -       -       -        -
+    equidistant self-calibrated (BA, c fixed)      |  3.7518  2.3688  4.4041  5.0166  +5.0165 |  0.0290  0.0324  0.0593  -0.0104
+
+[E] definition-free shape measures (no fitted k):
+    equal-area index J = r r'/(f0^2 sin theta), f0 = paraxial focal length; printed as (J - 1) in %: 0 = equisolid (equal-area) exactly,
+    theta/sin(theta) - 1 for equidistant. q = (f0 theta - r)/(f0 theta - 2 f0 sin(theta/2)) = fraction of equisolid's compression (1 = equisolid, 0 = equidistant)
+    last column (65.40 deg = TL frame corner) is EXTRAPOLATED for every model
+    (J - 1) %   theta (deg) ->                     10.00   20.00   30.00   40.00   50.00   57.30   59.47   65.40
+    Scaramuzza polynomial (f0 = a0)                +0.00   +0.05   +0.22   +0.73   +2.01   +3.82   +4.56   +7.22
+    odd-poly fit to corners (MATLAB poses)         +0.01   +0.05   +0.23   +0.74   +2.01   +3.85   +4.62   +7.49
+       bootstrap 2.5 % (500 resamples)             -0.00   +0.03   +0.20   +0.73   +1.98   +3.70   +4.40   +6.88
+       bootstrap 97.5 %                            +0.01   +0.08   +0.25   +0.75   +2.03   +3.99   +4.84   +8.07
+    equisolid+d5u^5 BA (d5 = 0.00726)              +0.00   +0.06   +0.31   +0.96   +2.23   +3.70   +4.24   +5.99
+    sine k = 0.4497 (BA, own poses)                +0.10   +0.39   +0.89   +1.61   +2.58   +3.45   +3.75   +4.62
+    sine k = 0.4646 (MATLAB poses, f free)         +0.07   +0.28   +0.64   +1.15   +1.84   +2.46   +2.67   +3.29
+    sine k = 0.4765 (MATLAB poses, f = a0)         +0.05   +0.19   +0.43   +0.77   +1.23   +1.65   +1.79   +2.20
+    equidistant                                    +0.51   +2.06   +4.72   +8.61  +13.92  +18.84  +20.50  +25.54
+    equisolid                                      +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00
+    q (fraction of equisolid compression)          10.00   20.00   30.00   40.00   50.00   57.30   59.47   65.40
+    Scaramuzza polynomial (f0 = a0)                  NaN   0.985   0.967   0.943   0.907   0.872   0.860   0.822
+    odd-poly fit to corners (MATLAB poses)           NaN   0.980   0.965   0.942   0.907   0.871   0.859   0.820
+       bootstrap 2.5 %                               NaN   0.967   0.957   0.937   0.904   0.868   0.855   0.812
+       bootstrap 97.5 %                              NaN   0.993   0.974   0.947   0.909   0.875   0.863   0.828
+    equisolid+d5u^5 BA (d5 = 0.00726)                NaN   0.979   0.955   0.923   0.886   0.857   0.848   0.825
+    sine k = 0.4497 (BA, own poses)                  NaN   0.809   0.809   0.810   0.810   0.811   0.811   0.811
+    sine k = 0.4765 (MATLAB poses, f = a0)           NaN   0.909   0.909   0.909   0.909   0.909   0.910   0.910
+
+[F] sine-family k under each definition (k is definition-dependent; a constant-k sine curve does not match the lens shape)
+    polynomial curve, data range, f = a0                       k = 0.4728  (f = 2059.17 px)
+    polynomial curve, data range, f free                       k = 0.4598  (f = 2055.95 px)
+    polynomial curve, frame range (to TL corner, extrapolated), f = a0 k = 0.4655  (f = 2059.17 px)
+    polynomial curve, frame range (to TL corner, extrapolated), f free k = 0.4484  (f = 2054.13 px)
+    corners, MATLAB poses, f = a0                              k = 0.4765  (f = 2059.17 px)
+    corners, MATLAB poses, f free                              k = 0.4646  (f = 2056.49 px)
+    self-calibrated BA (own poses), centre free                k = 0.4497  (f = 2044.42 px)
+    self-calibrated BA (own poses), centre fixed               k = 0.4494  (f = 2043.96 px)
+    range over these 8 definitions: k = 0.4484 to 0.4765; all below 0.5: 1
+    local k per 5-deg bin (corners, MATLAB poses, f = a0): 0.468 to 0.496 (bins 15-60 deg)
+
+[G] bootstrap over images of the self-calibrated BA (centre and poses free), 215 resamples in 396 s
+    pure equisolid f (px)                        full data  2101.9736 | bootstrap median  2101.7540, SD   3.1699, 95% CI [2095.7479, 2108.4288]
+    pure equisolid angle error at 59.47 deg      full data    -0.9138 | bootstrap median    -0.9071, SD   0.0969, 95% CI [-1.1104, -0.7229]
+    pure equisolid DFOV TL-BR (deg)              full data   126.2161 | bootstrap median   126.2291, SD   0.2123, 95% CI [125.7838, 126.6351]
+    equisolid+d5u^5 f (px)                       full data  2052.8000 | bootstrap median  2052.9514, SD   4.2591, 95% CI [2044.1385, 2060.6602]
+    equisolid+d5u^5 d5                           full data     0.0073 | bootstrap median     0.0073, SD   0.0004, 95% CI [0.0064, 0.0081]
+    equisolid+d5u^5 angle error at 59.47 deg     full data     0.1642 | bootstrap median     0.1645, SD   0.1109, 95% CI [-0.0374, 0.3921]
+    equisolid+d5u^5 DFOV TL-BR (deg)             full data   128.2689 | bootstrap median   128.2685, SD   0.2274, 95% CI [127.8467, 128.7382]
+    fraction of resamples with d5 > 0 (edge less compressed than equisolid): 1.000
+
+    wrote angle_domain_96.png and angle_domain_96.mat (433 s total)

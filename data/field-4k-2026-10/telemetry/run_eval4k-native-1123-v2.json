@@ -1,0 +1,17 @@
+{
+ "label": "eval4k-native-1123-v2",
+ "input": "4k_testing_v2",
+ "native_w": 3840,
+ "native_h": 2160,
+ "proc_w": 3840,
+ "proc_h": 2160,
+ "clips": 7,
+ "processing_s": 269.61,
+ "processed_frames": 20477,
+ "fps": 76.0,
+ "mean_power_W": 16.38,
+ "energy_J": 4415.5,
+ "mean_gpu_pct": 56.6,
+ "max_ram_MB": 4885,
+ "ok": true
+}

@@ -1,0 +1,30 @@
+# Python and MATLAB caches / autosaves (a .pyc embeds the absolute path of its source)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.asv
+*.autosave
+slprj/
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+# Never publish working copies, backups, raw videos or spreadsheets of the private label review
+# (the label review workbook is over GitHub's 100 MiB file limit)
+backups/
+*.bak
+*.MP4
+*.mp4
+*.xlsx
+# Outputs of local re-runs that the folder READMEs describe (analysis/README.md, calibration/README.md);
+# rr-out/clip_tracks.json holds the absolute local path of the telemetry file
+/clip.jsonl
+/rr-out/
+calibration/python/*.png
+calibration/python/out_results_model/
+calibration/python/cal-*.pdf
+calibration/python/cal_numbers.json
+calibration/python/cal_numbers_output.txt
+calibration/python/checks/*_output.txt
+calibration/matlab/**/*.png
+calibration/matlab/projection-model/**/*.mat

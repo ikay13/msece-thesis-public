@@ -1,0 +1,191 @@
+# THESIS VEHICLE SET (audit B1; James 2026-11-18): COCO car (2) + truck (7) + bus (5) feed LPDNet,
+# all relabelled "Car" (Savant takes one input label). Motorcycles (3) are excluded on purpose.
+# LPR cascade, "within its means" version for the Jetson Orin Nano (Savant 0.5.15 / DeepStream 7.0).
+# Written and audited 2026-11-18 (CC-DESK e1aa642e).
+#
+# Models, thresholds and tracker are IDENTICAL to the Orin's module_batch_1080p.yml (2026-05-02,
+# md5 bbffb6de) so runs are comparable. What changed:
+#   - no draw_func and no output_frame: no annotated video, so no per-frame CPU x264 encode
+#     (the Orin Nano has no NVENC); thesis data is the telemetry, not a video;
+#   - frame scheduling (frame_scheduler.py): keyframe-only ingress and/or detector cascade on a
+#     stride / PlateGuard-style back-off instead of every frame;
+#   - logger_11 replaced by plate_telemetry.py (measurement only, video PTS, source-pixel boxes,
+#     track ids; distance is computed offline with the calibrated lens model).
+# Knobs (env): FRAME_WIDTH/FRAME_HEIGHT (set to the source size; boxes are rescaled to source
+# pixels anyway), SCHED_MODE all|stride|backoff, PLATE_GAP, VEHICLE_GAP, IDLE_MAX_GAP,
+# BACKOFF_FACTOR, KEYFRAMES_ONLY 0|1, TELEMETRY_DIR, RUN_TAG.
+name: lpr_eff_allveh
+
+parameters:
+  frame:
+    width: ${oc.decode:${oc.env:FRAME_WIDTH, 1920}}
+    height: ${oc.decode:${oc.env:FRAME_HEIGHT, 1080}}
+  detected_object:
+    id: 2
+    label: Car
+  batch_size: 1
+
+pipeline:
+  # A module-level `source` replaces Savant's default one (no merge), so the full default
+  # zeromq_source_bin block from savant/config/default.yml (v0.5.15) is repeated here.
+  source:
+    element: zeromq_source_bin
+    properties:
+      socket: ${oc.env:ZMQ_SRC_ENDPOINT}
+      source_id: ${oc.decode:${oc.env:SOURCE_ID, null}}
+      source_id_prefix: ${oc.decode:${oc.env:SOURCE_ID_PREFIX, null}}
+      source_timeout: ${oc.decode:${oc.env:SOURCE_TIMEOUT, 10}}
+      source_eviction_interval: ${oc.decode:${oc.env:SOURCE_EVICTION_INTERVAL, 1}}
+      blacklist_size: ${oc.decode:${oc.env:SOURCE_BLACKLIST_SIZE, 1024}}
+      blacklist_ttl: ${oc.decode:${oc.env:SOURCE_BLACKLIST_TTL, 10}}
+      ingress_queue_length: ${oc.decode:${oc.env:INGRESS_QUEUE_LENGTH, null}}
+      ingress_queue_byte_size: ${oc.decode:${oc.env:INGRESS_QUEUE_BYTE_SIZE, null}}
+      decoder_queue_length: ${oc.decode:${oc.env:DECODER_QUEUE_LENGTH, null}}
+      decoder_queue_byte_size: ${oc.decode:${oc.env:DECODER_QUEUE_BYTE_SIZE, null}}
+      eos_on_frame_resolution_change: ${oc.decode:${oc.env:EOS_ON_FRAME_RESOLUTION_CHANGE, null}}
+      low_latency_decoding: ${oc.decode:${oc.env:LOW_LATENCY_DECODING, null}}
+    ingress_frame_filter:
+      module: samples.lpr_eff.frame_scheduler
+      class_name: EnvIngressFilter
+
+  elements:
+    - element: pyfunc
+      module: samples.lpr_eff.frame_scheduler
+      class_name: DetectionScheduler
+      kwargs:
+        mode: ${oc.env:SCHED_MODE, all}
+        plate_gap: ${oc.decode:${oc.env:PLATE_GAP, 3}}
+        vehicle_gap: ${oc.decode:${oc.env:VEHICLE_GAP, 6}}
+        idle_max_gap: ${oc.decode:${oc.env:IDLE_MAX_GAP, 15}}
+        factor: ${oc.decode:${oc.env:BACKOFF_FACTOR, 3}}
+
+    # STEP 1: vehicle detection, YOLOv8n (as module_batch_1080p.yml)
+    - element: nvinfer@detector
+      name: yolov8n
+      model:
+        remote:
+          url: s3://savant-data/models/yolov8n/yolov8n_000bcd6.zip
+          checksum_url: s3://savant-data/models/yolov8n/yolov8n_000bcd6.md5
+          parameters:
+            endpoint: https://eu-central-1.linodeobjects.com
+        format: onnx
+        model_file: yolov8n.onnx
+        batch_size: ${parameters.batch_size}
+        input:
+          shape: [3, 640, 640]
+          maintain_aspect_ratio: true
+          scale_factor: 0.0039215697906911373
+        output:
+          layer_names: [boxes, scores, classes]
+          converter:
+            module: savant.converter.yolo
+            class_name: TensorToBBoxConverter
+            kwargs:
+              confidence_threshold: 0.5
+              top_k: 100
+          objects:
+            - class_id: 2   # COCO car
+              label: Car
+              selector:
+                kwargs:
+                  confidence_threshold: 0.5
+                  nms_iou_threshold: 0.5
+                  min_width: 64
+                  min_height: 64
+            - class_id: 7   # COCO truck (incl. many pickups/SUVs)
+              label: Car
+              selector:
+                kwargs:
+                  confidence_threshold: 0.5
+                  nms_iou_threshold: 0.5
+                  min_width: 64
+                  min_height: 64
+            - class_id: 5   # COCO bus
+              label: Car
+              selector:
+                kwargs:
+                  confidence_threshold: 0.5
+                  nms_iou_threshold: 0.5
+                  min_width: 64
+                  min_height: 64
+            # COCO 3 (motorcycle) deliberately NOT included (James, 2026-11-18): LPDNet/LPRNet
+            # are not built for motorcycle plates, so including them would skew detection and
+            # read rates. Bicycle/airplane/train/boat are excluded too (no road plates).
+
+    # STEP 2: plate detection on vehicle crops, LPDNet (as module_batch_1080p.yml)
+    - element: nvinfer@detector
+      name: LPDNet
+      model:
+        remote:
+          url: s3://savant-data/models/lpdnet/lpdnet_v2.2.zip
+          checksum_url: s3://savant-data/models/lpdnet/lpdnet_v2.2.md5
+          parameters:
+            endpoint: https://eu-central-1.linodeobjects.com
+        format: onnx
+        model_file: LPDNet_usa_pruned_tao5.onnx
+        batch_size: 16
+        input:
+          object: yolov8n.Car
+          layer_name: input_1
+          shape: [3, 480, 640]
+          scale_factor: 0.0039215697906911373
+        output:
+          num_detected_classes: 1
+          layer_names: [output_cov/Sigmoid:0, output_bbox/BiasAdd:0]
+          objects:
+            - class_id: 0
+              label: lpd
+              selector:
+                kwargs:
+                  confidence_threshold: 0.6
+                  nms_iou_threshold: 0.5
+                  min_width: 25
+                  min_height: 18
+
+    # STEP 3: tracker; runs on every decoded frame. Default config is tracker_sparse.yml (NvDCF perf
+    # config with probationAge 0, earlyTerminationAge 30, maxShadowTrackingAge 60) so tracks survive
+    # frames on which the detectors were skipped; TRACKER_CFG=assets/tracker/config_tracker_NvDCF_perf.yml
+    # restores the Orin pipeline's tracker.
+    - element: nvtracker
+      properties:
+        ll-lib-file: /opt/nvidia/deepstream/deepstream/lib/libnvds_nvmultiobjecttracker.so
+        ll-config-file: ${oc.env:PROJECT_PATH}/samples/${oc.env:TRACKER_CFG, lpr_eff/tracker_sparse.yml}
+        tracker-width: 640
+        tracker-height: 384
+        display-tracking-id: 0
+
+    # STEP 4: plate OCR, LPRNet (as module_batch_1080p.yml)
+    - element: nvinfer@classifier
+      name: LPRNet
+      model:
+        remote:
+          url: s3://savant-data/models/nvidia_license_plate_recognition/lpr_usa.zip
+          checksum_url: s3://savant-data/models/nvidia_license_plate_recognition/lpr_usa.md5
+          parameters:
+            endpoint: https://eu-central-1.linodeobjects.com
+        format: etlt
+        model_file: us_lprnet_baseline18_deployable.etlt
+        tlt_model_key: nvidia_tlt
+        precision: fp16
+        batch_size: 16
+        input:
+          object: LPDNet.lpd
+          layer_name: input_1
+          shape: [3, 48, 96]
+          scale_factor: 0.00392156862745098
+        output:
+          layer_names: [tf_op_layer_ArgMax, tf_op_layer_Max]
+          converter:
+            module: samples.lpr_eff.lprnet_converter
+            class_name: LPRNetOutputConverter
+          attributes:
+            - name: lpr
+              threshold: 0.1
+
+    - element: pyfunc
+      module: samples.lpr_eff.plate_telemetry
+      class_name: PlateTelemetry
+      kwargs:
+        out_dir: ${oc.env:TELEMETRY_DIR, /data/telemetry}
+        proc_width: ${parameters.frame.width}
+        proc_height: ${parameters.frame.height}

@@ -1,0 +1,105 @@
+verify_stats | 17-Nov-2026 04:29:05 | MATLAB 26.2.0.3433840 (R2026b) Update 1
+
+[1] vars matlab_workspace.mat: calibrationSession, cameraParams, checkerSize, detector, estimationErrors, fit, h1, h2, imageFileNames, imagePoints, imagesUsed, markerFamily, markerSize, minMarkerID, mrows, ncols, normresid, originCheckerColor, originalImage, patternDims, resids, undistortedImage, worldPoints, xstats, ystats
+    vars N4Pro_charuco_fisheye.mat: cameraParams, checkerSize, detector, estimationErrors, fit, h1, h2, imageFileNames, imageFileSamples, imagePoints, imagesUsed, markerFamily, markerSize, minMarkerID, mrows, ncols, normresid, originCheckerColor, originalImage, patternDims, resids, undistortedImage, worldPoints, xstats, ystats
+    96: 96 images; 68: 68 of 68 detected images used; NaN corners 96/68: 0/0
+    file-name overlap: 45 of the 68 images are also among the 96
+    numerical overlap: 45 of 68 images have a 96-image twin with max |d imagePoints| < 0.05 px (median min-diff 0 px)
+
+[2] 96-image coverage (back-projected through MATLAB's model, no poses): N = 5184, max theta 1.0379 rad (59.47 deg)
+    theta > 1 rad: 15 (0.29 %) in 8 images; by quadrant TL/TR/BL/BR 12/1/2/0; 0.9-1 rad: 480; theta > 1.04 rad: 0
+    frame-corner theta TL/TR/BL/BR (deg) 65.40/63.75/64.55/62.46
+    quadrant 1: max detected theta 1.0379 rad vs frame corner 1.1414 rad; corners > 0.9 rad: 170
+    quadrant 2: max detected theta 1.0015 rad vs frame corner 1.1127 rad; corners > 0.9 rad: 131
+    quadrant 3: max detected theta 1.0080 rad vs frame corner 1.1266 rad; corners > 0.9 rad: 95
+    quadrant 4: max detected theta 0.9878 rad vs frame corner 1.0901 rad; corners > 0.9 rad: 99
+
+[2] 68-image coverage (back-projected through MATLAB's model, no poses): N = 3672, max theta 1.0324 rad (59.15 deg)
+    theta > 1 rad: 7 (0.19 %) in 3 images; by quadrant TL/TR/BL/BR 5/2/0/0; 0.9-1 rad: 302; theta > 1.04 rad: 0
+    frame-corner theta TL/TR/BL/BR (deg) 65.06/63.43/64.13/62.16
+    quadrant 1: max detected theta 1.0324 rad vs frame corner 1.1356 rad; corners > 0.9 rad: 94
+    quadrant 2: max detected theta 1.0193 rad vs frame corner 1.1071 rad; corners > 0.9 rad: 114
+    quadrant 3: max detected theta 0.9825 rad vs frame corner 1.1193 rad; corners > 0.9 rad: 39
+    quadrant 4: max detected theta 0.9658 rad vs frame corner 1.0849 rad; corners > 0.9 rad: 62
+
+[3] 96-image: per-image SSR difference A - B (px^2), model's own poses; positive = A worse
+    A vs B                     A worse      mean   SE(img)        t     sign p   top5 share
+    equisolid vs sine           53/96      2.419     0.744     3.25   3.58e-01         0.55
+    equisolid vs tangent        54/96      2.727     0.741     3.68   2.61e-01         0.49
+    equisolid vs scaramuzza     55/96      3.453     0.804     4.30   1.84e-01         0.43
+    equisolid vs equidistant     7/96    -48.771     6.228    -7.83   3.26e-19        -0.01
+    sine vs scaramuzza          55/96      1.034     0.276     3.75   1.84e-01         0.37
+    equidistant vs sine         92/96     51.191     6.641     7.71   8.76e-23         0.25
+    equisolid vs kb2            55/96      3.446     0.808     4.27   1.84e-01         0.43
+    stereographic vs equisolid  96/96    454.012    46.473     9.77   2.52e-29         0.21
+
+[3] 68-image: per-image SSR difference A - B (px^2), model's own poses; positive = A worse
+    A vs B                     A worse      mean   SE(img)        t     sign p   top5 share
+    equisolid vs sine           31/68      1.832     0.805     2.28   5.45e-01         0.90
+    equisolid vs tangent        35/68      2.252     0.796     2.83   9.04e-01         0.73
+    equisolid vs scaramuzza     39/68      3.235     0.916     3.53   2.75e-01         0.54
+    equisolid vs equidistant     5/68    -46.184     9.336    -4.95   7.65e-14        -0.01
+    sine vs scaramuzza          41/68      1.404     0.432     3.25   1.14e-01         0.49
+    equidistant vs sine         65/68     48.016     9.836     4.88   3.56e-16         0.46
+    equisolid vs kb2            39/68      3.236     0.918     3.52   2.75e-01         0.54
+    stereographic vs equisolid  68/68    674.727   137.018     4.92   6.78e-21         0.41
+
+[4] cross-validation held-out RMS per fold (96-image, folds sizes [20 19 19 19 19])
+    scaramuzza     0.6244  0.5613  0.6104  0.5870  0.5537
+    kb2            0.6212  0.5622  0.6101  0.5872  0.5536
+    equisolid2     0.6207  0.5639  0.6101  0.5885  0.5538
+    tangent        0.6402  0.5744  0.6200  0.6001  0.5582
+    sine           0.6460  0.5802  0.6242  0.6062  0.5622
+    equisolid      0.6837  0.5598  0.6570  0.6772  0.6121
+    equidistant    1.1017  1.1844  1.0535  1.1820  1.3253
+    equisolid   - sine        per fold  +0.0377 -0.0204 +0.0328 +0.0710 +0.0499 | worse in 4/5 folds
+    equisolid   - scaramuzza  per fold  +0.0593 -0.0014 +0.0466 +0.0903 +0.0584 | worse in 4/5 folds
+    sine        - scaramuzza  per fold  +0.0216 +0.0190 +0.0138 +0.0192 +0.0086 | worse in 5/5 folds
+    equidistant - equisolid   per fold  +0.4180 +0.6246 +0.3966 +0.5047 +0.7132 | worse in 5/5 folds
+
+[5] 96-image: mean radial residual (px; + = model puts the point farther out than detected), model's own poses and centre
+    scaramuzza   theta bins (rad)  0.0-0.5     0.5-0.7     0.7-0.8     0.8-0.9     0.9-1.0     1.0-Inf 
+      Q1  -0.02( 632)  +0.02( 286)  -0.02( 200)  +0.05( 225)  -0.06( 158)  +0.02(  12) 
+      Q2  -0.05( 609)  +0.06( 322)  -0.05( 212)  +0.02( 235)  +0.01( 130)      -(   1) 
+      Q3  +0.04( 412)  +0.02( 220)  -0.08( 140)  +0.17( 135)  -0.13(  93)      -(   2) 
+      Q4  +0.04( 354)  -0.00( 208)  -0.00( 248)  -0.04( 251)  +0.08(  99)      -(   0) 
+    equisolid    theta bins (rad)  0.0-0.5     0.5-0.7     0.7-0.8     0.8-0.9     0.9-1.0     1.0-Inf 
+      Q1  -0.04( 635)  +0.01( 286)  -0.04( 202)  +0.21( 226)  -0.19( 158)  -0.54(  12) 
+      Q2  -0.06( 614)  +0.04( 322)  -0.00( 214)  +0.13( 236)  -0.15( 131)      -(   1) 
+      Q3  +0.02( 410)  +0.03( 220)  -0.08( 138)  +0.36( 134)  -0.31(  93)      -(   2) 
+      Q4  +0.04( 348)  -0.08( 208)  +0.05( 246)  +0.07( 250)  -0.18(  98)      -(   0) 
+    sine         theta bins (rad)  0.0-0.5     0.5-0.7     0.7-0.8     0.8-0.9     0.9-1.0     1.0-Inf 
+      Q1  -0.03( 632)  +0.01( 286)  -0.05( 200)  +0.16( 225)  -0.11( 158)  -0.40(  12) 
+      Q2  -0.06( 611)  +0.05( 322)  -0.06( 213)  +0.12( 235)  -0.09( 131)      -(   1) 
+      Q3  +0.01( 412)  +0.02( 220)  -0.09( 140)  +0.31( 135)  -0.22(  93)      -(   2) 
+      Q4  +0.04( 352)  -0.03( 208)  -0.00( 247)  +0.04( 251)  -0.05(  98)      -(   0) 
+    equidistant  theta bins (rad)  0.0-0.5     0.5-0.7     0.7-0.8     0.8-0.9     0.9-1.0     1.0-Inf 
+      Q1  -0.03( 609)  +0.02( 284)  -0.10( 195)  -0.01( 225)  +0.23( 158)  +0.03(  12) 
+      Q2  -0.09( 602)  +0.05( 317)  -0.36( 209)  +0.15( 234)  +0.19( 130)      -(   1) 
+      Q3  -0.04( 432)  -0.05( 222)  -0.15( 145)  +0.16( 135)  +0.08(  93)      -(   2) 
+      Q4  -0.01( 364)  +0.18( 213)  -0.27( 251)  -0.10( 252)  +0.66(  99)      -(   0) 
+
+[6] curve quantities from the saved 96-image calibration (my re-implementation):
+      a0            2059.17182
+      kFrameA0         0.46572
+      kDataA0          0.47296
+      kFrameFree       0.44889
+      fFrameFree    2054.24558
+      kDataFree        0.46016
+      thTLdeg         65.39750
+      dDataMax        13.28060
+      d1rad           10.85306
+      dFrame          22.29638
+      kSec20           0.49616
+      kSec40           0.48547
+      kSec57           0.46650
+      kSec65           0.45351
+      kParax           0.50561
+      thD 1.0379 rad, thF 1.1414 rad, rhoD 2055.9, rhoF 2247.1
+      d(theta) px at 10:5:65 deg: -0.00 0.01 0.06 0.17 0.40 0.85 1.65 3.01 5.23 8.70 13.94 21.57 
+    re-run estimateFisheyeParameters (96 images): 319.0 s, 96 used, a0 2059.1781 (saved 2059.1718), a2 -1.825736e-04 (saved -1.825684e-04), c (1955.0624, 1115.7445) (saved 1955.0625, 1115.7445), mean err 0.5003 (saved 0.5003)
+    reproduced calibration: kFrameA0 0.4657 kDataA0 0.4730 kFrameFree 0.4489 d@dataMax 13.28 px
+    one calibration takes 319.0 s: jackknife skipped (G would be 1)
+
+[7] a0 difference 68 - 96: 12.286 px; iid SEs 1.903/2.107 -> z 4.33; refit robust SEs 6.131/8.723 -> z 1.15
+done 322.3 s

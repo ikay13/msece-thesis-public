@@ -1,0 +1,139 @@
+vehicle_id,other_id,reasons,gap_s
+V0024,V0012,top accepted reads differ by one character,251.96666666666667
+V0025,V0024,top accepted reads differ by one character; seen together in 1 frames (median IoU 0.95),-1.0666666666666667
+V0028,V0012,top accepted reads differ by one character,331.46666666666664
+V0028,V0024,identical top accepted read,77.8
+V0028,V0025,top accepted reads differ by one character,78.86666666666666
+V0034,V0012,top accepted reads differ by one character,409.5
+V0034,V0024,identical top accepted read,155.83333333333334
+V0034,V0025,top accepted reads differ by one character,156.9
+V0034,V0028,identical top accepted read,76.73333333333333
+V0036,V0024,top accepted reads differ by one character,156.0
+V0036,V0025,identical top accepted read,157.06666666666666
+V0036,V0028,top accepted reads differ by one character,76.9
+V0036,V0034,top accepted reads differ by one character,-0.5
+V0037,V0012,top accepted reads differ by one character,409.73333333333335
+V0037,V0024,identical top accepted read,156.06666666666666
+V0037,V0025,top accepted reads differ by one character,157.13333333333333
+V0037,V0028,identical top accepted read,76.96666666666667
+V0037,V0034,identical top accepted read,-0.43333333333333335
+V0037,V0036,top accepted reads differ by one character,0.06666666666666667
+V0038,V0024,top accepted reads differ by one character,156.23333333333332
+V0038,V0028,top accepted reads differ by one character,77.13333333333334
+V0038,V0034,top accepted reads differ by one character,-0.26666666666666666
+V0038,V0037,top accepted reads differ by one character,0.16666666666666666
+V0063,V0061,top accepted reads differ by one character,38.53333333333333
+V0070,V0069,identical top accepted read,-0.6333333333333333
+V0072,V0054,identical top accepted read,134.56666666666666
+V0083,V0054,top accepted reads differ by one character,155.53333333333333
+V0083,V0072,top accepted reads differ by one character,17.233333333333334
+V0091,V0054,identical top accepted read,164.53333333333333
+V0091,V0072,identical top accepted read,26.233333333333334
+V0091,V0083,top accepted reads differ by one character,6.4
+V0092,V0074,top accepted reads differ by one character,12.333333333333334
+V0097,V0096,identical top accepted read,-0.43333333333333335
+V0105,V0104,identical top accepted read; share vehicle track 1951,-1.0
+V0115,V0114,top accepted reads differ by one character; seen together in 1 frames (median IoU 0.72),-31.533333333333335
+V0132,V0131,share vehicle track 2327; but their top accepted reads differ in 7 characters (more likely two vehicles on one vehicle track: compare the vehicle strips),-0.5
+V0135,V0133,top accepted reads differ by one character,-0.06666666666666667
+V0138,V0137,identical top accepted read,6.766666666666667
+V0145,V0144,top accepted reads differ by one character,-0.16666666666666666
+V0146,V0137,identical top accepted read,79.93333333333334
+V0146,V0138,identical top accepted read,40.733333333333334
+V0160,V0054,identical top accepted read,392.8666666666667
+V0160,V0072,identical top accepted read,254.56666666666666
+V0160,V0083,top accepted reads differ by one character,234.73333333333332
+V0160,V0091,identical top accepted read,227.86666666666667
+V0161,V0069,identical top accepted read,260.6666666666667
+V0161,V0070,identical top accepted read,261.3
+V0176,V0055,top accepted reads differ by one character,465.43333333333334
+V0181,V0069,top accepted reads differ by one character,404.06666666666666
+V0181,V0070,top accepted reads differ by one character,404.7
+V0181,V0161,top accepted reads differ by one character,136.46666666666667
+V0185,V0184,top accepted reads differ by one character; share vehicle track 3363,-0.1
+V0189,V0110,identical top accepted read,450.6666666666667
+V0191,V0110,identical top accepted read,466.1
+V0191,V0189,identical top accepted read,13.9
+V0201,V0199,top accepted reads differ by one character; seen together in 1 frames (median IoU 0.93),-0.4666666666666667
+V0203,V0110,top accepted reads differ by one character,565.1666666666666
+V0203,V0189,top accepted reads differ by one character,112.96666666666667
+V0203,V0191,top accepted reads differ by one character,93.33333333333333
+V0206,V0205,top accepted reads differ by one character,-0.5666666666666667
+V0233,V0220,identical top accepted read,225.0
+V0239,V0237,top accepted reads differ by one character,12.433333333333334
+V0258,V0257,top accepted reads differ by one character,0.9333333333333333
+V0263,V0260,identical top accepted read,10.166666666666666
+V0264,V0260,identical top accepted read,16.033333333333335
+V0264,V0263,identical top accepted read,3.8
+V0269,V0267,identical top accepted read,2.566666666666667
+V0270,V0267,identical top accepted read,5.333333333333333
+V0270,V0269,identical top accepted read,2.7666666666666666
+V0271,V0267,identical top accepted read,17.133333333333333
+V0271,V0269,identical top accepted read,14.566666666666666
+V0271,V0270,identical top accepted read,4.3
+V0272,V0267,identical top accepted read,20.966666666666665
+V0272,V0269,identical top accepted read,18.4
+V0272,V0270,identical top accepted read,8.133333333333333
+V0272,V0271,identical top accepted read,3.8333333333333335
+V0273,V0267,identical top accepted read,30.666666666666668
+V0273,V0269,identical top accepted read,28.1
+V0273,V0270,identical top accepted read,17.833333333333332
+V0273,V0271,identical top accepted read,13.533333333333333
+V0273,V0272,identical top accepted read,3.2666666666666666
+V0274,V0267,identical top accepted read,41.2
+V0274,V0269,identical top accepted read,38.63333333333333
+V0274,V0270,identical top accepted read,28.366666666666667
+V0274,V0271,identical top accepted read,24.066666666666666
+V0274,V0272,identical top accepted read,13.8
+V0274,V0273,identical top accepted read,3.2
+V0275,V0267,identical top accepted read,43.3
+V0275,V0269,identical top accepted read,40.733333333333334
+V0275,V0270,identical top accepted read,30.466666666666665
+V0275,V0271,identical top accepted read,26.166666666666668
+V0275,V0272,identical top accepted read,15.9
+V0275,V0273,identical top accepted read,5.3
+V0275,V0274,identical top accepted read,2.066666666666667
+V0276,V0267,identical top accepted read,58.3
+V0276,V0269,identical top accepted read,55.733333333333334
+V0276,V0270,identical top accepted read,45.46666666666667
+V0276,V0271,identical top accepted read,41.166666666666664
+V0276,V0272,identical top accepted read,30.9
+V0276,V0273,identical top accepted read,20.3
+V0276,V0274,identical top accepted read,17.066666666666666
+V0276,V0275,identical top accepted read,6.6
+V0277,V0267,identical top accepted read,74.86666666666666
+V0277,V0269,identical top accepted read,72.3
+V0277,V0270,identical top accepted read,62.03333333333333
+V0277,V0271,identical top accepted read,57.733333333333334
+V0277,V0272,identical top accepted read,47.46666666666667
+V0277,V0273,identical top accepted read,36.86666666666667
+V0277,V0274,identical top accepted read,33.63333333333333
+V0277,V0275,identical top accepted read,23.166666666666668
+V0277,V0276,identical top accepted read,2.566666666666667
+V0278,V0267,identical top accepted read,78.2
+V0278,V0269,identical top accepted read,75.63333333333334
+V0278,V0270,identical top accepted read,65.36666666666666
+V0278,V0271,identical top accepted read,61.06666666666667
+V0278,V0272,identical top accepted read,50.8
+V0278,V0273,identical top accepted read,40.2
+V0278,V0274,identical top accepted read,36.96666666666667
+V0278,V0275,identical top accepted read,26.5
+V0278,V0276,identical top accepted read,5.9
+V0278,V0277,identical top accepted read,2.3
+V0297,V0296,top accepted reads differ by one character,-0.3
+V0318,V0316,"identical top accepted read; share vehicle track 5964,5989; seen together in 14 frames (median IoU 0.92)",-8.666666666666666
+V0323,V0322,top accepted reads differ by one character; seen together in 32 frames (median IoU 0.49),-2.7
+V0337,V0332,identical top accepted read,21.533333333333335
+V0356,V0351,identical top accepted read,41.9
+V0416,V0415,"identical top accepted read; share vehicle track 423,428; seen together in 4 frames (median IoU 0.70)",-0.8
+V0427,V0426,identical top accepted read,2.466666666666667
+V0444,V0442,top accepted reads differ by one character; share vehicle track 728; seen together in 2 frames (median IoU 0.72),-3.3333333333333335
+V0450,V0446,identical top accepted read; seen together in 4 frames (median IoU 0.73),-0.26666666666666666
+V0480,V0477,top accepted reads differ by one character,4.466666666666667
+V0481,V0477,top accepted reads differ by one character,5.3
+V0481,V0480,identical top accepted read; share vehicle track 88,0.7666666666666667
+V0499,V0497,top accepted reads differ by one character,-10.533333333333333
+V0504,V0502,share vehicle track 644; but their top accepted reads differ in 5 characters (more likely two vehicles on one vehicle track: compare the vehicle strips); seen together in 2 frames (median IoU 0.00),-0.4
+V0507,V0504,top accepted reads differ by one character,7.466666666666667
+V0526,V0520,identical top accepted read,27.266666666666666
+V0536,V0535,identical top accepted read,3.933333333333333

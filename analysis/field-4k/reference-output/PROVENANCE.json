@@ -1,0 +1,118 @@
+{
+ "provenance": {
+  "generated": "2026-11-29T13:58:30",
+  "started": "2026-11-29T13:57:38",
+  "code": "analysis/field-4k/eval4k_stats.py",
+  "code_sha256": "384c2571a91ebdc26520865cd0074aa3d8bb56fd6f4eb031f57c174f65aee027",
+  "port_of_code_sha256": "d5057cb25fed816bacb57c4a34c878a582db55e66b9466dcd39c1736c88e5b9a",
+  "inputs": {
+   "cards_csv": {
+    "path": "data/field-4k-2026-10/cards.csv",
+    "sha256": "becf546e97c198c7e76f04361ee03dc458f6962325d68b82175ec1b06159a120"
+   },
+   "labels_csv": {
+    "path": "data/field-4k-2026-10/labels.csv",
+    "sha256": "79c68d7a1f313b1fe32db5a6668e76099689d1e8af5edab016e187842458c8dc"
+   },
+   "blind_audit_csv": {
+    "path": "data/field-4k-2026-10/blind_audit.csv",
+    "sha256": "bca88d11130bf52f80a987840c961f24803fcc45bbc093b65d1005dfdbd2c338"
+   },
+   "tracks_csv": {
+    "path": "data/field-4k-2026-10/tracks.csv",
+    "sha256": "a4be9c58d990de65fb6c685686a081381098cdcb17cfc05e510f51b7e57bf619"
+   },
+   "candidates_csv": {
+    "path": "data/field-4k-2026-10/candidates.csv",
+    "sha256": "0068f98c9d3b8be9674b6393c8e20c1f4725aa749cac84a0767adf873125bba0"
+   },
+   "sightings_csv": {
+    "path": "data/field-4k-2026-10/sightings.csv",
+    "sha256": "64c7e6ddf46b6072ff2b605e4d38105e7c52ca0be2c93d60b886e540cad493e2"
+   },
+   "clips_csv": {
+    "path": "data/field-4k-2026-10/clips.csv",
+    "sha256": "764f33c4def9fb3f6c6ce35e97bc3735c99a55bdb3529755e3a6470cf39e5445"
+   },
+   "provenance_json": {
+    "path": "data/field-4k-2026-10/sightings_provenance.json",
+    "sha256": "d1eca60ad159144e9e9cad5be5b0e2473fc8b3fc148f06c19f6c31832633a22f"
+   },
+   "telemetry_jsonl_gz": {
+    "path": "data/field-4k-2026-10/telemetry/clip.jsonl.gz",
+    "sha256": "6931a64fdcf9bb21375091846f61f82f7b7646efdda6c0e078a010cf6f822484"
+   },
+   "clip_tracks_json": {
+    "path": "data/field-4k-2026-10/telemetry/clip_tracks.json",
+    "sha256": "e426f7fecd70ca95b7abc0ec2e44c9062c215d122a079888e476244df03bbe98"
+   },
+   "run_json": {
+    "path": "data/field-4k-2026-10/telemetry/run.json",
+    "sha256": "f966fe1f64175d1f46a1b498f469528c830797691c85af382c49cbc21c718c46"
+   },
+   "camera_model_py": {
+    "path": "calibration/python/camera_model.py",
+    "sha256": "59132f230140ff1e67a2d7990b641521aa37d36b63ea9059f305edf9d695b8d0"
+   },
+   "calib_json": {
+    "path": "calibration/data/n4pro_scaramuzza_96img.json",
+    "sha256": "57d60e77dd5820617a877ca565264f7c97e0f0139d23360806e4587c6a3ac287"
+   },
+   "rp_common_py": {
+    "path": "analysis/field-4k/rp_common.py",
+    "sha256": "fdbd49bdbb23fabee53dafea597535cb4ee7a383693929339f1ddff3a165bb49"
+   },
+   "read_rules_py": {
+    "path": "analysis/read_rules.py",
+    "sha256": "b9c6c5f7ce438c68b89674402a9d3d6f38b8403b69c908eaf43d27a63729a575"
+   },
+   "read_rules_yml": {
+    "path": "analysis/config/read_rules.yml",
+    "sha256": "f384c31df709334f8caeab68d454ed80559b528ec588e0b0673a2b4795e766a2"
+   }
+  },
+  "python": "3.14.10 (main, Oct 26 2026, 14:10:46) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "seed": 20261124,
+  "B_main": 10000,
+  "B_logit": 2000,
+  "inputs_unchanged_after_run": true,
+  "telemetry_decompressed_sha256": "655d88eb477618e5abb9189591524922088c8213ac80fc9b41b6531b3f7a15fa"
+ },
+ "outputs": {
+  "headline.json": "6efeaa0f216dbdb0ec93db4cf1d2fb18fb7cf148f440562dfa8036e6d56536e6",
+  "track_outcomes.csv": "fd2c2e2018cbbbb092b6a2558e23619e558f04aaffe3af2948d942f7b6a88010",
+  "track_pose_extra.csv": "4bd760c9ef76d8e310e77156f3b916c29b0796f7b523e8cf921ec94bd74ca1ef",
+  "sighting_outcomes.csv": "0fa8657c13bc60fd7bfed096afab3efd3c441a3c14fd3ccd6f928f49dd7ae3fa",
+  "tables/by_range_bin.csv": "590a1eb020573bdcee27da50405a21f6e83df682c58d7adee108f1125f117b58",
+  "tables/by_theta_bin.csv": "57bdcfef7f7a68d04355a4e174a6a3d95a88f9634523807f204c5abf63ebad00",
+  "tables/by_width_bin.csv": "db3aca079fd9b3e5759514ed4ce39181b544cb55fef2198d5f70d32159fad55d",
+  "tables/by_plan_bin.csv": "c542aaa2934de6dfe3badab7369f2d93e21dbe0b6f99ad2ad9595377ec5ba063",
+  "tables/overall.csv": "0aa42c4b35301c09881837f51dc4b79f7223915d0557a73cd6fdbfe33cd3e575",
+  "tables/plan_bin_migration.csv": "abab05373ca81ffb9d46988b8087a60f4cb337b02b6bba27368064727df023b6",
+  "tables/by_clip.csv": "545cb85802a18ad8e0584b6dc5177764ee978f41b0d52af83a7d6e3b159a7053",
+  "tables/clustering_icc.csv": "84b7ced23381749c99068612e4f14f465f07d967f955d3e746ecf3e47754b7d7",
+  "tables/icc_simulation_test.csv": "31a6df2082a661dc063cb02d4d9e0ea00a259977feb67e30ebebb3c35575df2f",
+  "tables/interval_coverage_real_sizes.csv": "f3e0f78e9b9615daa188091afd1f5ba46cd3198c409dfdd0a41efb6c18fb6a66",
+  "tables/sensitivity_widths_and_intervals.csv": "242e942c85978044ad6fc63a077235fb64456d7c091b53631a7ed03aaf51275d",
+  "tables/sensitivity.csv": "3c4e18cefd9eec86a9e6308daa97a601d36dff6cac5c23c4f94f9ccaf2846400",
+  "tables/blind_confusion.csv": "40a5db14a65930248df2e44471c9ce6c834d5eae219d3ea09b5ae863bcc6e256",
+  "tables/error_anatomy_tracks.csv": "eeb50b9af4fd3499536ea5af34e9a3157640e965b0e83b019e139b5ee0ed3f05",
+  "tables/error_substitution_pairs.csv": "0521f9fb0078669bc00ae1b249be5bd3ad32acef6c13eb048fae82fcb8998402",
+  "tables/binned_legibility_by_width.csv": "0c77a23b17653be2b448b3fdc4d26d37dae63df67ef2d703b6e020a9d28fdc45",
+  "tables/binned_legibility_by_range.csv": "6d271266007f4a2ee1139ed98bc7e6ebeb4b24e1a210d43fe91e48b03fe1a0f4",
+  "tables/binned_system_by_width.csv": "829485e637ac18f73921016ef11440f75ebb20dfa4cdbd95e6042ebc1b1d581a",
+  "tables/binned_system_by_range.csv": "ac944d718529c5ec562a89d6500cfc2218cc1aee63a1fd5cf7d92f943392a3ee",
+  "tables/logistic_fits.csv": "20e8960209a27b1ba3636b12bb996b7ee815caed9ff2ca3198eebda78b011bdb",
+  "tables/fov_bins_raw.csv": "62832389ab46660dd37e4edff9a8e176866099756aeb8345a5016ec7fbd1ccad",
+  "tables/fov_bins_rectified.csv": "f5956afc08127e9777196de4adc320ebd0f57af23f68881f43791458c02e558b",
+  "tables/categories.csv": "82b6a35314c0d4ad76a52ec0a120166e17a2ac3c67166ea85d88f24ab48848db",
+  "figures/legibility_system_vs_width_range.png": "507e30524975b428f180079b78961bbe50d6b2dfb8f3a43e98263cd88ebe565f",
+  "figures/fov_per_sighting_rate_raw_rectified.png": "e9fa7411a6645057b3b323d188149608e966d1b2f7293d975c7f569fdfcddaec",
+  "stats_full.json": "5e5b95a30239cb27158ed8d6cfa420277510447951952dcc15ed2dc13946a6cc",
+  "STATS-RESULTS.md": "93ae0ba6e99f2ba875bbc95ecc8e1cad7ab81fffe54e77c2c87b33f9049588e2",
+  "run_log.txt": "c09f6c16db06ee5a918ff9e9353fd2aa36528309a931a4877f9aa6dd22da8c5b"
+ }
+}

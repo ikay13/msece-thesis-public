@@ -1,0 +1,74 @@
+# Models used by module_thesis.yml for every thesis run (2026-11-18 validation runs and the 2026-11-23
+# native 3840x2160 runs). The weights are NOT in this repository: fetch them from the official sources
+# below (or let Savant fetch its sample packages, as the runs did) and check them against these hashes.
+# Hashes of the files as loaded on the Jetson (md5 also in every telemetry header, "t":"run" -> "models").
+# TensorRT engines (*.engine) are built on the device at first start and are not portable.
+
+yolov8n:
+  role: vehicle detector (primary GIE), COCO classes car 2, truck 7, bus 5
+  file: yolov8n/yolov8n.onnx
+  bytes: 12679760
+  md5: 592e1fff16e7e03e86d7d9d526298075
+  sha256: 5965fbfcef3a8b49f19b0eb7fcbfd0568efe42adf4fc6f3bd760b1a4fe7345c1
+  as_used:
+    package: s3://savant-data/models/yolov8n/yolov8n_000bcd6.zip   # endpoint https://eu-central-1.linodeobjects.com
+    package_md5: 1fc444e6590240db33efcb0c138e09fd
+    package_bytes: 11061501
+    contents: [yolov8n.onnx, labels.txt, config_infer_primary_yoloV8.txt, model_b1_gpu0_fp16_config_savant.txt]
+  upstream:
+    weights: https://github.com/ultralytics/assets/releases/download/v8.2.0/yolov8n.pt   # 6549796 bytes
+    code: https://github.com/ultralytics/ultralytics
+    note: >-
+      ONNX export with output layers boxes/scores/classes (the package's nvinfer config names the
+      DeepStream-Yolo parser libnvdsinfer_custom_impl_Yolo.so, MIT); a fresh export is not expected to be
+      byte-identical to the file above.
+  license: AGPL-3.0 (Ultralytics; trained models are AGPL-3.0 by default, Enterprise license otherwise)
+
+lpdnet:
+  role: plate detector (secondary GIE on vehicle boxes)
+  file: LPDNet/LPDNet_usa_pruned_tao5.onnx
+  bytes: 936569
+  md5: f75127c9249972e3914ae78bb31f8465
+  sha256: 8174ff09e316ec9fcc74ff0947bc73536a6f25a33aae1c52e9effab8a91c7930
+  as_used:
+    package: s3://savant-data/models/lpdnet/lpdnet_v2.2.zip
+    package_md5: 91b388aba6ecd8d4da4895697d8adc70
+    package_bytes: 882927
+  upstream:
+    ngc: nvidia/tao/lpdnet:pruned_v2.2   # version created 2023-11-07; matches the Savant package name lpdnet_v2.2
+    ngc_file_sha256: 8174ff09e316ec9fcc74ff0947bc73536a6f25a33aae1c52e9effab8a91c7930   # NGC file list, = sha256 above
+    ngc_same_file_in: [pruned_v2.2.1, pruned_v2.3.1]   # same name, 936569 bytes and sha256 in both NGC file lists
+    card: https://catalog.ngc.nvidia.com/orgs/nvidia/teams/tao/models/lpdnet
+    cli: ngc registry model download-version "nvidia/tao/lpdnet:pruned_v2.2"
+    guest_download: true   # NGC card: canGuestDownload true (no NGC account needed)
+  license: >-
+    NVIDIA NGC model terms: card lists licensing as the NVIDIA AI Enterprise EULA
+    (https://www.nvidia.com/en-us/data-center/products/nvidia-ai-enterprise/eula/); "ready for commercial use";
+    to be used only with TAO Toolkit, DeepStream SDK or TensorRT; not in Critical Applications. Not redistributed here.
+
+lprnet:
+  role: plate reader (secondary classifier on plate boxes), FP16
+  file: LPRNet/us_lprnet_baseline18_deployable.etlt
+  bytes: 57687957
+  md5: 072a36142d535d8936b17b77b39d93d6
+  sha256: e690eff8636b0e6a7249a201221c8a1ddbf42e10451b952970bd633de1c7f711
+  model_load_key: nvidia_tlt   # NVIDIA's published key for this model, not a secret
+  as_used:
+    package: s3://savant-data/models/nvidia_license_plate_recognition/lpr_usa.zip
+    package_md5: 2aa7f089c7e154f0e40fe1dc20feb540
+    package_bytes: 57705807
+  upstream:
+    ngc: nvidia/tao/lprnet:deployable_v1.0   # NGC file list: us_lprnet_baseline18_deployable.etlt, 57687957 bytes
+    ngc_match: size only   # the NGC file list of deployable_v1.0 gives no sha256 for its files
+    not_the_same_file: deployable_onnx_v1.1   # us_lprnet_baseline18_deployable.onnx, 57687934 bytes: a different file
+    card: https://catalog.ngc.nvidia.com/orgs/nvidia/teams/tao/models/lprnet
+    cli: ngc registry model download-version "nvidia/tao/lprnet:deployable_v1.0"
+    guest_download: true   # NGC card: canGuestDownload true
+    dictionary: us_lp_characters.txt (70 bytes in NGC; samples/lpr_eff/dict_us.txt is 70 bytes)
+  license: >-
+    Same NGC terms as LPDNet (card: "can only be used with Transfer Learning Toolkit (TLT), DeepStream SDK or
+    TensorRT"; licensing: NVIDIA AI Enterprise EULA). Not redistributed here.
+
+images:   # container images, by digest (recorded in every run's provenance.json)
+  module: ghcr.io/insight-platform/savant-deepstream-l4t@sha256:a8541290e085782c94f6b83ae0f1f5b2709c6f6f6ffc459bbd256d553d3b6f77   # tag 0.5.15-7.0
+  source_adapter: ghcr.io/insight-platform/savant-adapters-gstreamer-l4t@sha256:9e88140d4e89e4d68d8ed522a86bef0b52156de82fcdcd3483fa05c9ee7d6422   # tag 0.5.15

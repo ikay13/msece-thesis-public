@@ -1,0 +1,6 @@
+10 batches x 20,000 draws; value = pooled (200,000 draws); spread = SD between batches
+E-1 at 59.47 deg: 95 % [3.800, 5.336] %; batch SD of bounds 0.004 / 0.006
+d at 59.47 deg: 95 % [8.70, 17.87] px (half-width 4.58); batch SD 0.032 / 0.045
+SD HFOV: 0.2728 deg (batch SD 0.0015)
+SD VFOV: 0.1693 deg (batch SD 0.0009)
+SD DFOV TL-BR: 0.3056 deg (batch SD 0.0016)

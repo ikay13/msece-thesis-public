@@ -1,0 +1,31 @@
+{
+ "telemetry": "clip.jsonl (gzip: clip.jsonl.gz)",
+ "telemetry_sha256": "655d88eb477618e5abb9189591524922088c8213ac80fc9b41b6531b3f7a15fa",
+ "config": {
+  "read": {
+   "min_chars": 1,
+   "max_chars": 8,
+   "min_score": 0.5,
+   "min_char_conf": 0.0
+  },
+  "track": {
+   "consensus": "position_vote",
+   "min_share": 0.5,
+   "min_position_agreement": 1.0,
+   "max_gap_s": 0.5,
+   "min_contiguous_s": 0.5,
+   "min_cumulative_s": 1.0,
+   "require": "any"
+  },
+  "partial": {
+   "char_conf_floor": 0.5
+  }
+ },
+ "summary": {
+  "read": 133,
+  "partial": 1298,
+  "no_read": 1747,
+  "not_attempted": 0,
+  "tracks": 3178
+ }
+}

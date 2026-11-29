@@ -1,0 +1,6 @@
+# Written when EFF_ROOT points at this folder: model weights and TensorRT engines (cache/; the weights
+# are listed in models/models.lock.yml and are not part of this repository) and the outputs of new runs.
+cache/
+results/
+results2/
+results2-scan/

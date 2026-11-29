@@ -1,0 +1,155 @@
+refit_stage5_repair | 17-Nov-2026 04:49:44
+
+######## 96-image | a0 2059.172 px | data max theta 1.0379 rad (rho 2055.9 px) | frame max theta 1.1414 rad (rho 2247.1 px)
+grid 10 px: 82944 pixels, 81777 within the detected range, 1167 beyond (1.41 %), 854 in the 1 rad ring | MATLAB DFOV(TL-BR) 127.850 deg
+checks: fast vs fzero inverse max 3.1e-13 deg | fast inverse of MATLAB polynomial vs closed form max 3.8e-13 deg | Scaramuzza refit vs MATLAB max 4.9e-04 deg
+
+(1) ANGULAR ERROR theta_model(pixel) - theta_MATLAB(pixel), deg. at1 = exact value at theta_MATLAB = 1 rad on the +x axis;
+    ring = mean (min..max) over the 854 pixels with |theta_MATLAB - 1 rad| < 0.5 deg; maxIn/rmsIn over pixels within the detected range;
+    beyond = max |err| beyond the detected range; TL = top-left frame corner; DFOV = TL-BR angle (MATLAB 127.850 deg)
+model       how f (and k/d5) were obtained                   at1 |             ring 1 rad |  maxIn  rmsIn | beyond      TL |     DFOV
+equisolid   curve: f = a0 = 2059.17                        0.344 |   0.344 ( 0.328.. 0.362) |  0.426  0.109 |  0.726   0.739 |  129.154
+equisolid   curve: f = 2064.42 (LS in r, data range)       0.184 |   0.184 ( 0.169.. 0.200) |  0.258  0.066 |  0.537   0.549 |  128.785
+equisolid   curve: f = 2067.13 (LS in r, frame range)      0.102 |   0.101 ( 0.088.. 0.116) |  0.172  0.088 |  0.440   0.452 |  128.596
+equisolid   curve: f = 2068.26 (minimax angle, data range)   0.067 |   0.067 ( 0.054.. 0.082) |  0.136  0.103 |  0.400   0.411 |  128.517
+equisolid   bundle f = 2099.85 on MATLAB centre           -0.873 |  -0.874 (-0.877..-0.869) |  0.888  0.647 |  0.849  -0.701 |  126.358
+sine        curve: f = a0, k = 0.4657 (frame range)       -0.008 |  -0.008 (-0.015..-0.001) |  0.072  0.044 |  0.184   0.191 |  128.137
+sine        curve: f = 2054.24, k = 0.4489 (frame)        -0.020 |  -0.021 (-0.024..-0.016) |  0.044  0.027 |  0.111   0.117 |  128.014
+equisolid5  curve: f = a0, d5 = 0.00626 (data range)       0.013 |   0.013 ( 0.010.. 0.016) |  0.028  0.006 |  0.102   0.105 |  128.015
+equisolid5  curve: f = 2058.73, d5 = 0.00661 (data)        0.008 |   0.008 ( 0.006.. 0.010) |  0.020  0.005 |  0.084   0.087 |  127.984
+scaramuzza  bundle (self-calibrated), f = 2059.18         -0.000 |  -0.000 (-0.000..-0.000) |  0.000  0.000 |  0.000  -0.000 |  127.849
+kb2         bundle (self-calibrated), f = 2059.47          0.011 |   0.006 ( 0.002.. 0.011) |  0.013  0.005 |  0.022   0.022 |  127.891
+equisolid2  bundle (self-calibrated), f = 2059.68          0.024 |   0.014 ( 0.007.. 0.024) |  0.029  0.010 |  0.052   0.054 |  127.948
+equisolid5  bundle (self-calibrated), f = 2053.34          0.147 |   0.139 ( 0.132.. 0.148) |  0.157  0.092 |  0.207   0.210 |  128.241
+tangent     bundle (self-calibrated), f = 2048.47          0.204 |   0.209 ( 0.176.. 0.232) |  0.255  0.129 |  0.379   0.384 |  128.499
+sine        bundle (self-calibrated), f = 2044.97          0.269 |   0.276 ( 0.238.. 0.301) |  0.329  0.173 |  0.473   0.479 |  128.671
+kb1         bundle (self-calibrated), f = 2043.77          0.292 |   0.299 ( 0.259.. 0.325) |  0.354  0.189 |  0.505   0.511 |  128.730
+equisolid1  bundle (self-calibrated), f = 2047.02          0.215 |   0.226 ( 0.177.. 0.258) |  0.288  0.136 |  0.448   0.455 |  128.597
+equisolid   bundle (self-calibrated), f = 2099.85         -0.919 |  -0.886 (-0.988..-0.803) |  1.000  0.659 |  0.960  -0.642 |  126.301
+equidistant bundle (self-calibrated), f = 1854.57          4.511 |   4.320 ( 3.959.. 4.645) |  4.658  3.259 |  4.669   4.043 |  136.566
+stereo1     bundle (self-calibrated), f = 2005.07          0.907 |   0.910 ( 0.758.. 1.003) |  1.118  0.602 |  1.821   1.857 |  130.921
+
+(4) f / f_Scaramuzza vs board distance / distance_Scaramuzza (mean over images, min..max):
+  equisolid   f/fS 1.0197 | distance ratio 1.0159 (1.0051..1.0207)
+  equidistant f/fS 0.9006 | distance ratio 0.9313 (0.8999..0.9669)
+  sine        f/fS 0.9931 | distance ratio 0.9960 (0.9931..0.9983)
+  tangent     f/fS 0.9948 | distance ratio 0.9970 (0.9948..0.9989)
+  kb2         f/fS 1.0001 | distance ratio 0.9999 (0.9997..1.0001)
+  equisolid2  f/fS 1.0002 | distance ratio 0.9998 (0.9993..1.0002)
+  equisolid5  f/fS 0.9972 | distance ratio 0.9978 (0.9971..0.9986)
+
+(2) SINE-FAMILY k BY DEFINITION (96-image); check: MATLAB poses + polynomial reproduce RMS 0.5817 px
+definition                                                            k    f (px)     rms/SE  class
+curve fit to MATLAB polynomial, f = a0, data range               0.4729   2059.17     0.9501  global
+curve fit to MATLAB polynomial, f = a0, frame range              0.4657   2059.17     1.6328  global
+curve fit to MATLAB polynomial, f free, data range               0.4601   2056.01     0.5810  global
+curve fit to MATLAB polynomial, f free, frame range              0.4489   2054.24     1.0046  global
+detected corners, MATLAB pose theta, f = a0                      0.4765   2059.17     0.8812  global
+detected corners, MATLAB pose theta, f free                      0.4646   2056.49     0.6314  global
+bundle re-calibration (own poses), all corners                   0.4481   2044.97     0.5979  global
+secant at 1 rad, f = a0: (a0/k) sin(k) = r(1 rad)                0.4665   2059.17        NaN  local
+local slope at 1 rad: r/(dr/dtheta) = tan(k)/k                   0.4223       NaN        NaN  local
+bundle re-calibration, corners with theta < 0.60 rad             0.5027       NaN     0.0129  restricted
+bundle re-calibration, corners with theta < 0.80 rad             0.4806       NaN     0.0072  restricted
+bundle re-calibration, corners with theta < 0.90 rad             0.4630       NaN     0.0059  restricted
+bundle re-calibration, corners with theta < 0.95 rad             0.4540       NaN     0.0057  restricted
+global definitions: k = 0.4481 .. 0.4765 (all < 0.5: 1); all definitions: 0.4223 .. 0.5027
+
+(3) EQUAL-AREA INDEX J - 1 and RADIUS RATIO R - 1 (%) at theta (deg) = 20 / 30 / 40 / 50 / 57.30 / 59.47 / 65.40 (last two: data max, frame corner = extrapolated)
+model                           20     30     40     50  57.30  59.47  65.40 |      20     30     40     50  57.30  59.47  65.40
+MATLAB polynomial            0.048  0.225  0.733  2.006  3.819  4.565  7.220 |   0.008  0.038  0.117  0.300  0.550  0.650  1.002   (f_p check -4e-10)
+bundle scaramuzza            0.049  0.225  0.733  2.006  3.819  4.565  7.220 |   0.008  0.038  0.117  0.300  0.550  0.650  1.002   (f_p check -4e-10)
+bundle kb2                  -0.002  0.156  0.695  1.976  3.681  4.360  6.729 |  -0.005  0.015  0.092  0.280  0.525  0.622  0.952   (f_p check -4e-10)
+bundle equisolid2           -0.051  0.095  0.663  1.949  3.517  4.106  6.027 |  -0.019 -0.008  0.069  0.261  0.502  0.593  0.893   (f_p check -4e-10)
+bundle equisolid5            0.064  0.315  0.962  2.246  3.727  4.273  6.028 |   0.011  0.052  0.160  0.373  0.618  0.708  0.996   (f_p check -4e-10)
+bundle tangent               0.325  0.768  1.460  2.476  3.481  3.833  4.933 |   0.080  0.185  0.342  0.559  0.763  0.832  1.042   (f_p check -4e-10)
+bundle sine                  0.403  0.918  1.660  2.654  3.556  3.857  4.758 |   0.100  0.226  0.403  0.633  0.836  0.902  1.095   (f_p check -3e-10)
+bundle kb1                   0.428  0.967  1.727  2.716  3.586  3.870  4.705 |   0.107  0.239  0.423  0.658  0.860  0.925  1.114   (f_p check -3e-10)
+bundle equisolid            -0.000 -0.000 -0.000 -0.000 -0.000  0.000  0.000 |   0.000  0.000  0.000  0.000  0.000  0.000  0.000   (f_p check -4e-10)
+bundle equidistant           2.060  4.720  8.610 13.918 18.840 20.499 25.537 |   0.510  1.152  2.060  3.245  4.291  4.634  5.642   (f_p check 0e+00)
+sine curve f=a0 k=0.4657     0.271  0.618  1.116  1.783  2.387  2.588  3.190 |   0.067  0.152  0.271  0.426  0.562  0.607  0.737   (f_p check -4e-10)
+sine curve f free k=0.4489   0.398  0.906  1.638  2.618  3.508  3.804  4.693 |   0.099  0.223  0.398  0.625  0.824  0.889  1.080   (f_p check -3e-10)
+
+######## 68-image | a0 2071.458 px | data max theta 1.0324 rad (rho 2055.7 px) | frame max theta 1.1356 rad (rho 2247.3 px)
+grid 10 px: 82944 pixels, 81782 within the detected range, 1162 beyond (1.40 %), 801 in the 1 rad ring | MATLAB DFOV(TL-BR) 127.218 deg
+checks: fast vs fzero inverse max 3.7e-13 deg | fast inverse of MATLAB polynomial vs closed form max 3.7e-13 deg | Scaramuzza refit vs MATLAB max 4.1e-04 deg
+
+(1) ANGULAR ERROR theta_model(pixel) - theta_MATLAB(pixel), deg. at1 = exact value at theta_MATLAB = 1 rad on the +x axis;
+    ring = mean (min..max) over the 801 pixels with |theta_MATLAB - 1 rad| < 0.5 deg; maxIn/rmsIn over pixels within the detected range;
+    beyond = max |err| beyond the detected range; TL = top-left frame corner; DFOV = TL-BR angle (MATLAB 127.218 deg)
+model       how f (and k/d5) were obtained                   at1 |             ring 1 rad |  maxIn  rmsIn | beyond      TL |     DFOV
+equisolid   curve: f = a0 = 2071.46                        0.283 |   0.282 ( 0.267.. 0.299) |  0.347  0.081 |  0.624   0.635 |  128.329
+equisolid   curve: f = 2075.12 (LS in r, data range)       0.172 |   0.171 ( 0.157.. 0.187) |  0.231  0.057 |  0.494   0.505 |  128.076
+equisolid   curve: f = 2077.62 (LS in r, frame range)      0.096 |   0.096 ( 0.082.. 0.110) |  0.153  0.078 |  0.405   0.416 |  127.903
+equisolid   curve: f = 2078.60 (minimax angle, data range)   0.067 |   0.066 ( 0.053.. 0.081) |  0.122  0.091 |  0.371   0.381 |  127.836
+equisolid   bundle f = 2102.53 on MATLAB centre           -0.646 |  -0.646 (-0.651..-0.639) |  0.678  0.499 |  0.618  -0.455 |  126.212
+sine        curve: f = a0, k = 0.4724 (frame range)       -0.002 |  -0.002 (-0.010.. 0.006) |  0.077  0.047 |  0.192   0.199 |  127.520
+sine        curve: f = 2066.06, k = 0.4542 (frame)        -0.018 |  -0.018 (-0.022..-0.013) |  0.045  0.028 |  0.113   0.119 |  127.386
+equisolid5  curve: f = a0, d5 = 0.00480 (data range)       0.028 |   0.028 ( 0.023.. 0.033) |  0.049  0.015 |  0.155   0.160 |  127.474
+equisolid5  curve: f = 2070.18, d5 = 0.00582 (data)        0.013 |   0.013 ( 0.010.. 0.016) |  0.027  0.007 |  0.103   0.106 |  127.384
+scaramuzza  bundle (self-calibrated), f = 2071.45          0.000 |   0.000 (-0.000.. 0.000) |  0.000  0.000 |  0.000   0.000 |  127.218
+kb2         bundle (self-calibrated), f = 2071.62          0.006 |   0.004 ( 0.002.. 0.007) |  0.009  0.002 |  0.018   0.019 |  127.252
+equisolid2  bundle (self-calibrated), f = 2072.03          0.015 |   0.009 ( 0.004.. 0.018) |  0.023  0.005 |  0.048   0.050 |  127.306
+equisolid5  bundle (self-calibrated), f = 2062.08          0.194 |   0.208 ( 0.185.. 0.226) |  0.236  0.137 |  0.302   0.305 |  127.753
+tangent     bundle (self-calibrated), f = 2060.84          0.218 |   0.211 ( 0.195.. 0.226) |  0.246  0.124 |  0.364   0.370 |  127.873
+sine        bundle (self-calibrated), f = 2056.86          0.290 |   0.289 ( 0.262.. 0.306) |  0.328  0.175 |  0.474   0.480 |  128.065
+kb1         bundle (self-calibrated), f = 2055.48          0.314 |   0.316 ( 0.285.. 0.336) |  0.360  0.194 |  0.511   0.518 |  128.131
+equisolid1  bundle (self-calibrated), f = 2060.13          0.231 |   0.216 ( 0.198.. 0.241) |  0.266  0.122 |  0.406   0.413 |  127.949
+equisolid   bundle (self-calibrated), f = 2102.53         -0.529 |  -0.664 (-0.777..-0.526) |  0.800  0.506 |  0.746  -0.587 |  126.191
+equidistant bundle (self-calibrated), f = 1873.74          3.266 |   4.134 ( 3.075.. 4.918) |  4.921  3.125 |  4.921   4.890 |  135.190
+stereo1     bundle (self-calibrated), f = 2012.86          0.983 |   1.069 ( 0.862.. 1.221) |  1.310  0.684 |  2.007   2.043 |  130.572
+
+(4) f / f_Scaramuzza vs board distance / distance_Scaramuzza (mean over images, min..max):
+  equisolid   f/fS 1.0150 | distance ratio 1.0123 (1.0024..1.0154)
+  equidistant f/fS 0.9046 | distance ratio 0.9356 (0.9038..0.9735)
+  sine        f/fS 0.9930 | distance ratio 0.9962 (0.9926..0.9986)
+  tangent     f/fS 0.9949 | distance ratio 0.9974 (0.9946..0.9992)
+  kb2         f/fS 1.0001 | distance ratio 1.0000 (0.9998..1.0001)
+  equisolid2  f/fS 1.0003 | distance ratio 0.9999 (0.9996..1.0003)
+  equisolid5  f/fS 0.9955 | distance ratio 0.9969 (0.9954..0.9979)
+
+(2) SINE-FAMILY k BY DEFINITION (68-image); check: MATLAB poses + polynomial reproduce RMS 0.5806 px
+definition                                                            k    f (px)     rms/SE  class
+curve fit to MATLAB polynomial, f = a0, data range               0.4801   2071.46     1.0434  global
+curve fit to MATLAB polynomial, f = a0, frame range              0.4724   2071.46     1.7477  global
+curve fit to MATLAB polynomial, f free, data range               0.4658   2067.90     0.6163  global
+curve fit to MATLAB polynomial, f free, frame range              0.4542   2066.06     1.0444  global
+detected corners, MATLAB pose theta, f = a0                      0.4847   2071.46     0.9621  global
+detected corners, MATLAB pose theta, f free                      0.4693   2068.02     0.6304  global
+bundle re-calibration (own poses), all corners                   0.4540   2056.86     0.6026  global
+secant at 1 rad, f = a0: (a0/k) sin(k) = r(1 rad)                0.4727   2071.46        NaN  local
+local slope at 1 rad: r/(dr/dtheta) = tan(k)/k                   0.4256       NaN        NaN  local
+global definitions: k = 0.4540 .. 0.4847 (all < 0.5: 1); all definitions: 0.4256 .. 0.4847
+
+(3) EQUAL-AREA INDEX J - 1 and RADIUS RATIO R - 1 (%) at theta (deg) = 20 / 30 / 40 / 50 / 57.30 / 59.15 / 65.06 (last two: data max, frame corner = extrapolated)
+model                           20     30     40     50  57.30  59.15  65.06 |      20     30     40     50  57.30  59.15  65.06
+MATLAB polynomial           -0.038  0.070  0.516  1.734  3.509  4.129  6.690 |  -0.016 -0.006  0.052  0.215  0.451  0.533  0.868   (f_p check -5e-10)
+bundle scaramuzza           -0.038  0.070  0.516  1.735  3.509  4.128  6.688 |  -0.016 -0.006  0.052  0.215  0.451  0.533  0.867   (f_p check -5e-10)
+bundle kb2                  -0.060  0.034  0.497  1.709  3.382  3.952  6.274 |  -0.020 -0.017  0.040  0.205  0.436  0.514  0.829   (f_p check -4e-10)
+bundle equisolid2           -0.111 -0.032  0.455  1.657  3.167  3.652  5.503 |  -0.034 -0.041  0.014  0.182  0.405  0.478  0.759   (f_p check -5e-10)
+bundle equisolid5            0.061  0.300  0.917  2.142  3.554  3.994  5.642 |   0.010  0.050  0.153  0.356  0.589  0.662  0.933   (f_p check -4e-10)
+bundle tangent               0.275  0.656  1.261  2.165  3.073  3.344  4.338 |   0.067  0.157  0.292  0.483  0.665  0.717  0.904   (f_p check -4e-10)
+bundle sine                  0.360  0.820  1.482  2.368  3.173  3.401  4.196 |   0.089  0.202  0.360  0.566  0.746  0.796  0.968   (f_p check -3e-10)
+bundle kb1                   0.388  0.874  1.557  2.440  3.213  3.427  4.157 |   0.096  0.216  0.382  0.593  0.774  0.824  0.990   (f_p check -3e-10)
+bundle equisolid            -0.000 -0.000 -0.000 -0.000 -0.000 -0.000  0.000 |   0.000  0.000  0.000  0.000  0.000  0.000  0.000   (f_p check -4e-10)
+bundle equidistant           2.060  4.720  8.610 13.918 18.840 20.250 25.232 |   0.510  1.152  2.060  3.245  4.291  4.583  5.582   (f_p check 0e+00)
+sine curve f=a0 k=0.4724     0.220  0.500  0.903  1.441  1.929  2.067  2.548 |   0.055  0.123  0.220  0.345  0.455  0.485  0.590   (f_p check -4e-10)
+sine curve f free k=0.4542   0.358  0.816  1.475  2.357  3.158  3.385  4.176 |   0.089  0.201  0.358  0.563  0.743  0.793  0.963   (f_p check -3e-10)
+
+(3b) DELETE-ONE-IMAGE JACKKNIFE (96 images) of J - 1 and R - 1 (%) at theta (deg) = 20 / 30 / 40 / 50 / 57.30 / 59.47 / 65.40
+scaramuzza  J-1:   0.049  0.225  0.733  2.006  3.819  4.565  7.220
+            SE :   0.192  0.240  0.252  0.281  0.358  0.401  0.588
+            R-1:   0.008  0.038  0.117  0.300  0.550  0.650  1.002
+            SE :   0.060  0.088  0.101  0.108  0.116  0.120  0.134   | f_p 2059.18 (SE_jk 6.35) | 315 s
+kb2         J-1:  -0.002  0.156  0.695  1.976  3.681  4.360  6.729
+            SE :   0.070  0.139  0.203  0.245  0.284  0.309  0.444
+            R-1:  -0.005  0.015  0.092  0.280  0.525  0.622  0.952
+            SE :   0.018  0.037  0.058  0.076  0.085  0.087  0.093   | f_p 2059.47 (SE_jk 6.16) | 243 s
+equisolid5  J-1:   0.064  0.315  0.962  2.246  3.727  4.273  6.028
+            SE :   0.004  0.021  0.066  0.154  0.255  0.293  0.414
+            R-1:   0.011  0.052  0.160  0.373  0.618  0.708  0.996
+            SE :   0.001  0.004  0.011  0.025  0.042  0.048  0.068   | f_p 2053.34 (SE_jk 4.76) | 100 s
+reference: equidistant J-1 =   2.060  4.720  8.610 13.918 18.840 20.499 25.537 %; equisolid J-1 = 0
+
+CSV columns q1..q7 = theta 20/30/40/50/57.30 deg, data max, frame corner (per dataset; 96: 20/30/40/50/57.30/59.47/65.40)
+figures refit_angle_error_vs_theta.png, refit_equal_area_index.png written | done 670.0 s

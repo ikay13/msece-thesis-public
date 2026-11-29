@@ -1,0 +1,55 @@
+=== 68-image calibration | cameraParams.mat
+a = [2071.4580 -0.000182766 1.73796e-09 -4.83486e-12] | c = (1953.9934, 1116.8289) | Sm = [1.000046 0.005854; -0.003182 1.000000] | 68 images x 54 corners
+
+[1] extrinsics: P_cam = rotvec2mat3d(RotationVectors(i,:)) * [X;Y;0] + TranslationVectors(i,:)'  (rigidtform3d(R,t))
+    detected corners used: 3672 of 3672 (NaN-free)
+    worldToImage reprojection vs detected: mean 0.4935 px, RMS 0.5806, max 2.5063 | MATLAB MeanReprojectionError 0.4935
+    vs stored cameraParams.ReprojectionErrors: max |difference of norms| 0.00e+00 px; P_cam z range 261..832 mm
+    azimuth check (rho > 200 px, n=3544): |dphi| median 0.0108 deg, 99th pct 0.0891, max 0.2110; tangential offset RMS 0.390 px, max 1.707 px
+    radial check: rho_meas - rho_poly(theta_true) RMS 0.430 px, mean -0.003, max |.| 2.485 px; theta_true - theta_poly(pixel) RMS 0.220 mrad
+
+[2] coverage: max theta_true 59.147 deg = 1.0323 rad (image 28, 20251110_115918_00006_N_A.JPG, corner 1); max rho_meas 2055.7 px
+    frame corners (Scaramuzza model): TL 65.06, TR 63.43, BL 64.13, BR 62.16 deg; frame area beyond 1 rad: 2.93 % of pixels
+    points per 5-deg bin: 0-5:102 5-10:183 10-15:127 15-20:178 20-25:270 25-30:258 30-35:314 35-40:465 40-45:643 45-50:647 50-55:437 55-60:48
+    theta > 1 rad: 7 of 3672 points (0.19 %), from 3 of 68 images; theta > 60 deg: 0 points
+    > 1 rad points by frame quadrant: TL 5, TR 2, BL 0, BR 0
+    images with > 1 rad points [index: file (count, max theta deg)]:
+       28:20251110_115918_00006 (4, 59.15)   5:20251112_034303_00007 (2, 58.40)  67:20251110_120247_00076 (1, 57.31)
+
+[3] least-squares fits of rho_meas(theta_true)  [residual = rho_meas - model, px; bins in rad]
+    model           f           f (px)                k     RMS   max|r|  RMS<.5  RMS.5-1   RMS>1    mean>1
+    rectilinear     free       1567.74                -  132.59   568.75  129.78   131.45  490.71   -488.95
+    rectilinear     =a0        2071.46                -  451.86  1411.99   47.06   530.30 1295.46  -1293.99
+    stereographic   free       1917.90                -   34.64   121.03   36.95    33.26  107.90   -107.68
+    stereographic   =a0        2071.46                -  113.54   295.31   14.82   133.42  277.91   -277.76
+    equidistant     free       2022.48                -   10.23    32.15   11.40     9.62   29.13    -29.09
+    equidistant     =a0        2071.46                -   34.28    82.72    4.94    40.29   78.66    -78.63
+    equisolid       free       2074.27                -    1.53     8.20    1.06     1.65    6.91     +6.86
+    equisolid       =a0        2071.46                -    2.39    10.98    0.37     2.77    9.62     +9.58
+    orthographic    free       2238.54                -   37.89   133.92   39.75    36.65  119.56   +119.31
+    orthographic    =a0        2071.46                -  107.68   277.36   14.29   126.53  261.07   +260.92
+    sine family     free       2068.02           0.4693    0.63     3.36    0.63     0.62    2.61     +2.54
+    sine family     =a0        2071.46           0.4847    0.96     5.38    0.52     1.07    4.37     +4.32
+    tangent family  free       2068.72          -0.3382    0.57     2.82    0.55     0.57    2.18     +2.11
+    tangent family  =a0        2071.46          -0.3471    0.80     4.35    0.46     0.89    3.51     +3.46
+    Scaramuzza poly MATLAB     2071.46                -    0.43     2.48    0.36     0.46    0.36     -0.05
+    points per bin: <0.5 rad 1049 | 0.5-1 rad 2616 | >1 rad 7
+
+    bootstrap over images: 500 resamples of 68 images (5.8 s); points > 1 rad per resample: median 7, range 0-24
+      sine family, f free:  k = 0.4693 | bootstrap median 0.4692, SD 0.0011, 95% CI [0.4669, 0.4714]
+      sine family, f free:  f = 2068.0238 | bootstrap median 2068.0084, SD 0.2376, 95% CI [2067.5155, 2068.4278]
+      corr(k, f) over resamples (sine family, f free) = 0.986
+      sine family, f = a0:  k = 0.4847 | bootstrap median 0.4846, SD 0.0004, 95% CI [0.4838, 0.4856]
+      tangent fam, f free:  k = -0.3382 | bootstrap median -0.3381, SD 0.0007, 95% CI [-0.3394, -0.3367]
+      tangent fam, f = a0:  k = -0.3471 | bootstrap median -0.3471, SD 0.0003, 95% CI [-0.3477, -0.3467]
+      equisolid f (free)      = 2074.2680 | bootstrap median 2074.2786, SD 0.1807, 95% CI [2073.9187, 2074.5943]
+      equidistant f (free)    = 2022.4756 | bootstrap median 2022.3850, SD 1.2789, 95% CI [2020.0962, 2025.1017]
+      (k < 0 printed for the tangent family means k^2 < 0: the tanh continuation, i.e. compressing faster than equidistant;
+       the best physical member k >= 0 of the tangent family is then k = 0 = equidistant.)
+    fraction of resamples with sine-family k (f free) >= 0.5: 0.000; with k (f = a0) >= 0.5: 0.000
+
+    local sine-family k per theta bin (f = a0 = 2071.46 px): estimate [bootstrap SD]
+      15-20:0.499[0.005] 20-25:0.507[0.002] 25-30:0.504[0.001] 30-35:0.499[0.001] 35-40:0.495[0.000] 40-45:0.491[0.000]
+      45-50:0.486[0.000] 50-55:0.480[0.000] 55-60:0.474[0.000]
+
+    wrote rtheta_scatter_68.png, residuals_vs_theta_68.png, coverage_68.png, k_bootstrap_68.png, rtheta_points_68.csv, results_68.mat

@@ -1,0 +1,14 @@
+{
+ "label": "1080-baseline",
+ "input": "20251103_152221_00611_N_A.MP4",
+ "wall_s": 86.8,
+ "processing_s": 46.56,
+ "init": "0:00:00.001274",
+ "decoded_frames": null,
+ "cascade_frames": null,
+ "mean_power_W": 14.05,
+ "energy_J": 654.1,
+ "mean_gpu_pct": 24.3,
+ "max_ram_MB": 6484,
+ "errors": 0
+}

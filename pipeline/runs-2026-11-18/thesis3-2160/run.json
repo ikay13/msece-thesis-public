@@ -1,0 +1,15 @@
+{
+ "label": "thesis3-2160",
+ "input": "20241125_113610_3097_N_A.MP4",
+ "proc_w": 3840,
+ "proc_h": 2160,
+ "clips": 1,
+ "processing_s": 124.68,
+ "processed_frames": 9000,
+ "fps": 72.2,
+ "mean_power_W": 16.79,
+ "energy_J": 2093.2,
+ "mean_gpu_pct": 59.4,
+ "max_ram_MB": 5708,
+ "ok": true
+}

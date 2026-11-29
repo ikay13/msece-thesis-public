@@ -1,0 +1,93 @@
+# Batch LPR on local files, Orin-first (Jetson Orin Nano, L4T images) but also runs on x86 by
+# overriding the image variables. Written 2026-11-18 (CC-DESK e1aa642e). See ../README.md.
+#
+# Efficient pipeline (default):   module_eff.yml, metadata/telemetry only, no sinks.
+# Orin's current pipeline (baseline, `--profile baseline`, MODULE_YML=license_plate_recognition/module_batch_1080p.yml):
+#   adds the JSON metadata sink and the annotated-video sink it ran with (the always-on RTSP
+#   sink and OpenTelemetry tracing from docker-compose-batch-organized.yml are left out).
+services:
+  module:
+    image: ${MODULE_IMAGE:-ghcr.io/insight-platform/savant-deepstream-l4t:0.5.15-7.0}
+    privileged: true
+    runtime: nvidia
+    volumes:
+      - zmq_sockets:/tmp/zmq-sockets
+      - ${EFF_ROOT:?set EFF_ROOT}/cache:/cache
+      - ${EFF_ROOT}/samples:/opt/savant/samples
+      - ${RUN_DIR:?set RUN_DIR}/telemetry:/data/telemetry
+      - ${RUN_DIR}/bolo_hits:/data/bolo_hits
+    command: samples/${MODULE_YML:-lpr_eff/module_eff.yml}
+    environment:
+      - MODEL_PATH=/cache/models/license_plate_recognition
+      - DOWNLOAD_PATH=/cache/downloads/license_plate_recognition
+      - ZMQ_SRC_ENDPOINT=router+bind:ipc:///tmp/zmq-sockets/input-video.ipc
+      - ZMQ_SINK_ENDPOINT=pub+bind:ipc:///tmp/zmq-sockets/output-video.ipc
+      - FRAME_WIDTH=${FRAME_WIDTH:-1920}
+      - FRAME_HEIGHT=${FRAME_HEIGHT:-1080}
+      - CODEC=${CODEC:-h264}
+      - METRICS_FRAME_PERIOD=300
+      - INGRESS_QUEUE_LENGTH=8          # so "EOS received" marks the end of processing
+      - SCHED_MODE=${SCHED_MODE:-all}
+      - PLATE_GAP=${PLATE_GAP:-3}
+      - VEHICLE_GAP=${VEHICLE_GAP:-6}
+      - IDLE_MAX_GAP=${IDLE_MAX_GAP:-15}
+      - BACKOFF_FACTOR=${BACKOFF_FACTOR:-3}
+      - KEYFRAMES_ONLY=${KEYFRAMES_ONLY:-0}
+      - TELEMETRY_DIR=/data/telemetry
+      - RUN_TAG=${RUN_TAG:-}
+      - SAVANT_NVBUF_MEMORY_TYPE=${SAVANT_NVBUF_MEMORY_TYPE:-unified}
+
+  video-source:
+    image: ${GST_IMAGE:-ghcr.io/insight-platform/savant-adapters-gstreamer-l4t:0.5.15}
+    volumes:
+      - zmq_sockets:/tmp/zmq-sockets
+      - ${VIDEO_ROOT:?set VIDEO_ROOT}:/videos:ro
+    environment:
+      - LOCATION=/videos/${INPUT:?set INPUT}
+      - FILE_TYPE=video
+      - SOURCE_ID=${SOURCE_ID:-clip}
+      - ZMQ_ENDPOINT=dealer+connect:ipc:///tmp/zmq-sockets/input-video.ipc
+      - SYNC_OUTPUT=False
+      - EOS_ON_FILE_END=True
+      - SORT_BY_TIME=True
+      - FPS_PERIOD_FRAMES=300
+      - FPS_OUTPUT=stdout
+    entrypoint: /opt/savant/adapters/gst/sources/media_files.sh
+    depends_on:
+      module:
+        condition: service_healthy
+
+  json-sink:
+    profiles: [baseline]
+    image: ${PY_IMAGE:-ghcr.io/insight-platform/savant-adapters-py:0.5.15}
+    volumes:
+      - zmq_sockets:/tmp/zmq-sockets
+      - ${RUN_DIR}:/results
+    environment:
+      - ZMQ_ENDPOINT=sub+connect:ipc:///tmp/zmq-sockets/output-video.ipc
+      - SOURCE_ID=${SOURCE_ID:-clip}
+      - FILENAME_PATTERN=/results/metadata/%source_id/%src_filename.json
+      - SKIP_FRAMES_WITHOUT_OBJECTS=True
+    command: python -m adapters.python.sinks.metadata_json
+    depends_on:
+      module:
+        condition: service_healthy
+
+  video-sink:
+    profiles: [baseline]
+    image: ${GST_IMAGE:-ghcr.io/insight-platform/savant-adapters-gstreamer-l4t:0.5.15}
+    volumes:
+      - zmq_sockets:/tmp/zmq-sockets
+      - ${RUN_DIR}:/results
+    environment:
+      - ZMQ_ENDPOINT=sub+connect:ipc:///tmp/zmq-sockets/output-video.ipc
+      - SOURCE_ID=${SOURCE_ID:-clip}
+      - CHUNK_SIZE=0
+      - DIR_LOCATION=/results/video
+    entrypoint: /opt/savant/adapters/gst/sinks/video_files.py
+    depends_on:
+      module:
+        condition: service_healthy
+
+volumes:
+  zmq_sockets:

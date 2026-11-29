@@ -1,0 +1,35 @@
+refit_stage3_followup | 17-Nov-2026 04:15:04
+
+######## 96-image
+KB2 r = f(th + k1 th^3 + k2 th^5): k1 -0.04284 (rob SE 0.00149) vs equisolid -1/24 = -0.04167 -> z -0.8; vs equidistant 0 -> z -28.7
+                                    k2 0.00673 (rob SE 0.00087) vs equisolid 1/1920 = 0.00052 -> z 7.2
+equisolid2 r = f(u + d1 u^3 + d2 u^5): d1 -0.00266 (rob SE 0.00169) z vs 0 -1.6 | d2 0.00884 (rob SE 0.00108) z vs 0 8.2
+equisolid+d5*u^5, u=2sin(th/2): RMS 0.5831, mean 0.5015, max 5.364 | bins 0.5712 0.5906 0.5614 | f 2053.344 (1.435|4.627) d5 0.00731 (0.00016|0.00048) | dAIC 43.7 dBIC 34.8 | iter 19 ex 3
+  vs pure equisolid: chi2(1) = 1795.7 (RMS 0.6343 -> 0.5831); vs equisolid2 (adds d1 u^3): chi2(1) = 26.9
+  frame-corner theta TL/TR/BL/BR 65.607/63.951/64.746/62.639 deg | HFOV 110.879 VFOV 60.957 DFOV(TL-BR) 128.241 deg
+model-error component sqrt(RMS^2 - RMS_Scaramuzza^2), px (all | theta>1 rad bin):
+  equidistant 0.983|1.856  equisolid 0.253|0.873  stereographic 2.911|5.807  orthographic 2.250|5.140  rectilinear 4.159|10.975
+  sine 0.138|0.469  tangent 0.116|0.398  kb1 0.146|0.492  equisolid1 0.157|0.558  scaramuzza 0.000|0.000
+  kb2 0.011|0.000  equisolid2 0.025|0.041  stereo1 0.633|2.336  equisolid5 0.040|0.102
+frame area with theta > 1 rad: 3.16%; beyond max detected theta (1.0379 rad): 1.41%; > 0.9 rad: 12.40%
+per quadrant max detected theta vs frame-corner theta (rad): TL 1.0379/1.1414 TR 1.0015/1.1127 BL 1.0080/1.1266 BR 0.9878/1.0901
+theta at left/right frame edge on the centre row: 0.9829 / 0.9455 rad (all below 1 rad)
+
+######## 68-image
+KB2 r = f(th + k1 th^3 + k2 th^5): k1 -0.04409 (rob SE 0.00189) vs equisolid -1/24 = -0.04167 -> z -1.3; vs equidistant 0 -> z -23.3
+                                    k2 0.00712 (rob SE 0.00105) vs equisolid 1/1920 = 0.00052 -> z 6.3
+equisolid2 r = f(u + d1 u^3 + d2 u^5): d1 -0.00395 (rob SE 0.00208) z vs 0 -1.9 | d2 0.00908 (rob SE 0.00127) z vs 0 7.2
+equisolid+d5*u^5, u=2sin(th/2): RMS 0.5830, mean 0.4951, max 2.556 | bins 0.4885 0.6171 0.4848 | f 2062.083 (1.519|5.405) d5 0.00697 (0.00019|0.00067) | dAIC 59.5 dBIC 52.6 | iter 25 ex 3
+  vs pure equisolid: chi2(1) = 1164.0 (RMS 0.6301 -> 0.5830); vs equisolid2 (adds d1 u^3): chi2(1) = 50.5
+  frame-corner theta TL/TR/BL/BR 65.369/63.685/64.409/62.390 deg | HFOV 110.390 VFOV 60.694 DFOV(TL-BR) 127.753 deg
+model-error component sqrt(RMS^2 - RMS_Scaramuzza^2), px (all | theta>1 rad bin):
+  equidistant 0.957|1.772  equisolid 0.245|0.850  stereographic 3.543|5.826  orthographic 2.304|4.669  rectilinear 5.960|13.476
+  sine 0.161|0.511  tangent 0.135|0.442  kb1 0.170|0.533  equisolid1 0.179|0.596  scaramuzza 0.000|0.000
+  kb2 0.000|0.000  equisolid2 0.019|0.097  stereo1 0.701|2.372  equisolid5 0.053|0.163
+frame area with theta > 1 rad: 2.84%; beyond max detected theta (1.0324 rad): 1.40%; > 0.9 rad: 11.88%
+per quadrant max detected theta vs frame-corner theta (rad): TL 1.0324/1.1356 TR 1.0193/1.1071 BL 0.9825/1.1193 BR 0.9658/1.0849
+theta at left/right frame edge on the centre row: 0.9769 / 0.9408 rad (all below 1 rad)
+
+CV (96, same folds) equisolid+d5*u^5, u=2sin(th/2): held-out RMS 0.5887 | th<0.5 0.5765 | 0.5-1 0.5964 | th>1 0.5704 | per-fold d5 [0.0068642 0.0079096 0.0070935 0.0071225 0.007596]
+JACKKNIFE d5 = 0.00731, SE_jk 0.00050 (formal 0.00016, robust 0.00048); range 0.00713..0.00746
+done 35.3 s

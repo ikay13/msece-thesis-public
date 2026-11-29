@@ -1,0 +1,20 @@
+verify_angles | 17-Nov-2026 04:30:58
+Scaramuzza refit vs MATLAB model: max |dtheta| 4.93e-04 deg over 2308 pixels; data max theta 1.0379 rad
+pixels: 2272 inside detected range, 36 beyond (1.39 %)
+
+theta_model(pixel) - theta_MATLAB(pixel), deg; "near X" = mean over pixels with MATLAB theta within 0.5 deg of X
+model               f |    maxIn    rmsIn |   maxOut TLcorner | near 10.0 near 20.0 near 30.0 near 40.0 near 50.0 near 57.3 near 59.5 | DFOV-change
+kb2           2059.47 |    0.012    0.005 |    0.022    0.022 |    -0.001    -0.000     0.003     0.005     0.004     0.005     0.009  |  127.891
+equisolid2    2059.68 |    0.027    0.010 |    0.054    0.054 |    -0.001     0.001     0.007     0.011     0.009     0.013     0.021  |  127.948
+equisolid5    2053.34 |    0.155    0.092 |    0.210    0.210 |     0.030     0.059     0.086     0.105     0.119     0.139     0.152  |  128.241
+tangent       2048.47 |    0.253    0.129 |    0.384    0.384 |     0.049     0.094     0.121     0.136     0.155     0.212     0.240  |  128.499
+sine          2044.97 |    0.328    0.173 |    0.479    0.479 |     0.066     0.125     0.162     0.184     0.211     0.279     0.312  |  128.671
+kb1           2043.77 |    0.353    0.189 |    0.511    0.511 |     0.072     0.136     0.177     0.201     0.231     0.302     0.336  |  128.730
+equisolid1    2047.02 |    0.286    0.136 |    0.455    0.455 |     0.054     0.103     0.128     0.138     0.156     0.229     0.265  |  128.597
+equisolid     2099.85 |    0.999    0.659 |    0.958   -0.642 |    -0.211    -0.399    -0.587    -0.762    -0.894    -0.880    -0.851  |  126.301
+equidistant   1854.57 |    4.652    3.259 |    4.669    4.043 |     1.186     2.187     3.045     3.738     4.222     4.298     4.291  |  136.566
+MATLAB DFOV(TL-BR) 127.850 deg
+equisolid f=2059.17 on MATLAB centre: maxIn 0.425 |    -0.000     0.002     0.012     0.049     0.161     0.346     0.425  | TL corner 0.739
+equisolid f=2067.13 on MATLAB centre: maxIn 0.171 |    -0.039    -0.077    -0.107    -0.112    -0.045     0.103     0.171  | TL corner 0.452
+equisolid f=2099.85 on MATLAB centre: maxIn 0.888 |    -0.195    -0.392    -0.583    -0.758    -0.876    -0.873    -0.849  | TL corner -0.701
+done 1.3 s

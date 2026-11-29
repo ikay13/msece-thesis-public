@@ -1,0 +1,14 @@
+{
+ "label": "2160-baseline",
+ "input": "20241125_113610_3097_N_A.MP4",
+ "wall_s": 572.7,
+ "processing_s": 539.35,
+ "init": "0:00:00.001329",
+ "decoded_frames": null,
+ "cascade_frames": null,
+ "mean_power_W": 14.47,
+ "energy_J": 7801.9,
+ "mean_gpu_pct": 19.3,
+ "max_ram_MB": 6926,
+ "errors": 0
+}

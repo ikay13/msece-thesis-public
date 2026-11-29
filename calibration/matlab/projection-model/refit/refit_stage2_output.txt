@@ -1,0 +1,57 @@
+refit_stage2_cv | 17-Nov-2026 04:09:01
+5 folds of images, sizes [20 19 19 19 19]
+
+CROSS-VALIDATION (image-wise 5-fold; held-out poses re-estimated with frozen intrinsics)
+model                                  fullRMS trainRMS |  heldRMS   th<0.5    0.5-1     th>1 |  fold-sd | sec
+equidistant+k1*th^3+k2*th^5 (KB2)       0.5818   0.5811 |   0.5878   0.5755   0.5956   0.5592 |   0.0293 | 2
+equisolid+d1*u^3+d2*u^5                 0.5823   0.5815 |   0.5883   0.5759   0.5962   0.5618 |   0.0287 | 2
+Scaramuzza a0,a2,a3,a4 (own refit)      0.5817   0.5809 |   0.5884   0.5768   0.5957   0.5617 |   0.0305 | 3
+tangent family r=(f/k)tan(k*th)         0.5932   0.5924 |   0.5997   0.5835   0.6093   0.7068 |   0.0332 | 2
+sine family r=(f/k)sin(k*th)            0.5979   0.5971 |   0.6050   0.5877   0.6149   0.7558 |   0.0335 | 2
+equidistant+k1*th^3 (KB1)               0.5997   0.5988 |   0.6068   0.5892   0.6169   0.7725 |   0.0335 | 2
+equisolid+d1*u^3, u=2sin(th/2)          0.6026   0.6017 |   0.6098   0.5890   0.6216   0.8169 |   0.0348 | 2
+equisolid r=2f*sin(th/2)                0.6343   0.6335 |   0.6401   0.5791   0.6736   1.0476 |   0.0519 | 9
+stereographic+d1*u^3, u=2tan(th/2)      0.8595   0.8567 |   0.8838   0.7700   0.9345   2.5555 |   0.0704 | 2
+equidistant r=f*th                      1.1426   1.1392 |   1.1723   0.9969   1.2665   1.9605 |   0.1033 | 15
+orthographic r=f*sin(th)                2.3242   2.3173 |   2.3822   1.7291   2.6946   5.5408 |   0.2480 | 24
+stereographic r=2f*tan(th/2)            2.9682   2.9576 |   3.9426   2.2448   4.6452  12.2099 |   1.2349 | 11
+rectilinear r=f*tan(th)                 4.1998   4.1842 |   5.8745   3.9910   6.7441  14.4087 |   0.5766 | 4
+(held-out theta>1 rad corners pooled over folds: n = 15)
+top 4 by held-out RMS: kb2, equisolid2, scaramuzza, tangent
+sine family per-fold q = [0.20228 0.19435 0.20107 0.20603 0.20074] ; k = [0.4498 0.4409 0.4484 0.4539 0.448] ; delete-a-fold jackknife SE: q 0.00754, k 0.0084
+tangent family per-fold q = [-0.10657 -0.10234 -0.10609 -0.10831 -0.1057] ; k = [-0.3265 -0.3199 -0.3257 -0.3291 -0.3251] ; delete-a-fold jackknife SE: q 0.00389, k 0.0060
+kb1 per-fold extra coefficient = [-0.033136 -0.031845 -0.032924 -0.033774 -0.03289] ; delete-a-fold jackknife SE 0.00124
+equisolid1 per-fold extra coefficient = [0.0087038 0.010207 0.0089261 0.0078445 0.0088059] ; delete-a-fold jackknife SE 0.00152
+elapsed 81.1 s
+JACKKNIFE sine     q = 0.20082, SE_jk 0.00532 (formal 0.00136, robust 0.00507) | k = 0.4481, SE_jk 0.0059 | f SE_jk 6.640 px | range k 0.4469..0.4506 | 68 s
+JACKKNIFE tangent  q = -0.10578, SE_jk 0.00280 (formal 0.00074, robust 0.00266) | k = -0.3252, SE_jk 0.0043 | f SE_jk 6.580 px | range k -0.3269..-0.3243 | 33 s
+JACKKNIFE kb1        extra coef = -0.032901, SE_jk 0.000870 (formal 0.000221, robust 0.000830) | f SE_jk 6.654 px | 30 s
+JACKKNIFE equisolid1 extra coef = 0.008910, SE_jk 0.001116 (formal 0.000270, robust 0.001074) | f SE_jk 7.093 px | 31 s
+
+MULTI-START: refit from the sine-family and the tangent-family solutions (model params re-seeded)
+  equidistant r=f*th                    stage-1 RMS 1.14259 | from sine sol. 1.14259 | from tangent sol. 1.14259
+  equisolid r=2f*sin(th/2)              stage-1 RMS 0.63430 | from sine sol. 0.63430 | from tangent sol. 0.63430
+  stereographic r=2f*tan(th/2)          stage-1 RMS 2.96816 | from sine sol. 2.96816 | from tangent sol. 2.96816
+  orthographic r=f*sin(th)              stage-1 RMS 2.32424 | from sine sol. 2.32424 | from tangent sol. 2.32424
+  rectilinear r=f*tan(th)               stage-1 RMS 4.19976 | from sine sol. 4.19976 | from tangent sol. 4.19976
+  sine family r=(f/k)sin(k*th)          stage-1 RMS 0.59795 | from sine sol. 0.59795 | from tangent sol. 0.59795
+  tangent family r=(f/k)tan(k*th)       stage-1 RMS 0.59316 | from sine sol. 0.59316 | from tangent sol. 0.59316
+  equidistant+k1*th^3 (KB1)             stage-1 RMS 0.59966 | from sine sol. 0.59966 | from tangent sol. 0.59966
+  equisolid+d1*u^3, u=2sin(th/2)        stage-1 RMS 0.60257 | from sine sol. 0.60257 | from tangent sol. 0.60257
+  Scaramuzza a0,a2,a3,a4 (own refit)    stage-1 RMS 0.58172 | from sine sol. 0.58172 | from tangent sol. 0.58172
+  equidistant+k1*th^3+k2*th^5 (KB2)     stage-1 RMS 0.58182 | from sine sol. 0.58182 | from tangent sol. 0.58182
+  equisolid+d1*u^3+d2*u^5               stage-1 RMS 0.58226 | from sine sol. 0.58226 | from tangent sol. 0.58226
+  stereographic+d1*u^3, u=2tan(th/2)    stage-1 RMS 0.85952 | from sine sol. 0.85952 | from tangent sol. 0.85952
+
+THETA-RANGE CHECK: family fits using only corners with theta_ref < limit (images with < 8 such corners dropped)
+  sine     theta < 0.60 : 2537 corners, 53 images | k 0.5027 (robust SE 0.0129), q 0.25272 | f 2072.06 | RMS 0.5724
+  sine     theta < 0.80 : 3836 corners, 95 images | k 0.4806 (robust SE 0.0072), q 0.23094 | f 2069.97 | RMS 0.5565
+  sine     theta < 0.90 : 4689 corners, 96 images | k 0.4630 (robust SE 0.0059), q 0.21433 | f 2056.28 | RMS 0.5749
+  sine     theta < 0.95 : 5033 corners, 96 images | k 0.4540 (robust SE 0.0057), q 0.20614 | f 2049.58 | RMS 0.5905
+  sine     theta < Inf  : 5184 corners, 96 images | k 0.4481 (robust SE 0.0057), q 0.20082 | f 2044.97 | RMS 0.5979
+  tangent  theta < 0.60 : 2537 corners, 53 images | k -0.3587 (robust SE 0.0093), q -0.12870 | f 2072.62 | RMS 0.5723
+  tangent  theta < 0.80 : 3836 corners, 95 images | k -0.3453 (robust SE 0.0053), q -0.11924 | f 2071.04 | RMS 0.5555
+  tangent  theta < 0.90 : 4689 corners, 96 images | k -0.3345 (robust SE 0.0043), q -0.11191 | f 2058.56 | RMS 0.5725
+  tangent  theta < 0.95 : 5033 corners, 96 images | k -0.3289 (robust SE 0.0041), q -0.10816 | f 2052.46 | RMS 0.5867
+  tangent  theta < Inf  : 5184 corners, 96 images | k -0.3252 (robust SE 0.0041), q -0.10578 | f 2048.47 | RMS 0.5932
+done, total 264.5 s

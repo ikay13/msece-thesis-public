@@ -1,0 +1,245 @@
+curve_rtheta.m (repair 1) | 2026-11-17 05:02 | MATLAB 2026b | NMC = 2000
+
+==================== 96-image calibration ====================
+a = [2059.1718 -1.825684e-04 1.271640e-09 -4.815628e-12]; centre = (1955.0625, 1115.7445); S11 S12 S21 = 0.999833 0.005955 -0.002341
+images 96, corners/image 54, NaN corners 0, MATLAB mean reproj. error 0.5003 px
+extrinsics: mean reproj. error with R' (camera = world*R + t) 0.5003 px, with R 159.6844 px -> using R'; own projector vs worldToImage max 1.27e-12 px
+
+[coverage]
+rho_data_max = 2055.9 px at theta_D = 1.0379 rad (59.47 deg): image 5, pixel (76.3, 274.9); max pose theta 1.0379 rad
+detected corners with theta > 1 rad: 15 of 5184 (0.29 %) in 8 of 96 images; theta median 35.1, 90th pct 51.4, 99th pct 56.0 deg
+frame: rho_frame_max = 2247.1 px at pixel (0.5, 0.5), theta_F = 1.1414 rad (65.40 deg); corners TL 65.40 TR 63.75 BL 64.55 BR 62.46 deg
+rho at 1 rad: 1985.3 px; frame pixels beyond 1 rad: 3.16 %; interpolated for theta <= 59.47 deg, extrapolated 59.47-65.40 deg
+
+[fits] least squares in r, rho uniform (4001 pts); fit = over the fit range; band RMS over the full frame 0..65.40 deg (band max in fit_table.csv)
+model         range f       f(px)       k |  fitRMS  fitMax |  <.5RMS .5-1RMS   >1RMS
+rectilinear   data  a0    2059.17     NaN |  465.53 1435.43 |   38.88  574.69 1704.39
+stereographic data  a0    2059.17     NaN |  108.75  296.43 |   12.14  138.71  329.64
+equidistant   data  a0    2059.17     NaN |   31.42   81.37 |    3.92   40.52   88.62
+equisolid     data  a0    2059.17     NaN |    3.78   13.28 |    0.10    4.43   16.34
+orthographic  data  a0    2059.17     NaN |  104.51  282.21 |   12.03  133.59  312.90
+sine          data  a0    2059.17  0.4730 |    0.95    3.44 |    0.33    1.12    5.58
+tangent       data  a0    2059.17 -0.3392 |    0.75    2.79 |    0.25    0.87    4.55
+rectilinear   data  free  1503.14     NaN |  166.42  492.68 |  133.61  164.01  682.45
+stereographic data  free  1898.65     NaN |   42.05  113.05 |   35.93   40.61  140.03
+equidistant   data  free  2010.02     NaN |   12.02   30.35 |   10.65   11.49   36.17
+equisolid     data  free  2064.42     NaN |    2.27    8.07 |    1.42    2.30   11.09
+orthographic  data  free  2235.23     NaN |   46.85  130.56 |   38.72   45.55  159.76
+sine          data  free  2056.01  0.4602 |    0.58    2.12 |    0.46    0.55    3.87
+tangent       data  free  2056.69 -0.3318 |    0.47    1.78 |    0.37    0.45    3.27
+rectilinear   frame a0    2059.17     NaN |  694.01 2249.99 |   38.88  574.69 1704.39
+stereographic frame a0    2059.17     NaN |  144.97  396.69 |   12.14  138.71  329.64
+equidistant   frame a0    2059.17     NaN |   40.36  103.23 |    3.92   40.52   88.62
+equisolid     frame a0    2059.17     NaN |    6.29   22.30 |    0.10    4.43   16.34
+orthographic  frame a0    2059.17     NaN |  138.42  374.88 |   12.03  133.59  312.90
+sine          frame a0    2059.17  0.4657 |    1.63    5.91 |    0.44    1.90    2.97
+tangent       frame a0    2059.17 -0.3349 |    1.33    4.94 |    0.34    1.52    2.47
+rectilinear   frame free  1362.70     NaN |  238.20  728.94 |  175.96  221.60  430.14
+stereographic frame free  1866.34     NaN |   55.49  149.11 |   45.27   46.44  102.36
+equidistant   frame free  2001.47     NaN |   15.17   37.37 |   13.08   12.45   27.14
+equisolid     frame free  2067.13     NaN |    3.83   13.70 |    2.19    3.11    8.45
+orthographic  frame free  2275.09     NaN |   63.52  178.56 |   49.83   49.91  125.52
+sine          frame free  2054.25  0.4489 |    1.00    3.65 |    0.82    0.95    1.65
+tangent       frame free  2055.16 -0.3247 |    0.85    3.17 |    0.67    0.80    1.44
+detected corners (r measured, theta from pose): sine k (f=a0) = 0.4765, (f free) k = 0.4646, f = 2056.49; RMS r_obs - r_poly(theta_pose) = 0.438 px
+equisolid+u^5 r = f u + g u^5, u = 2 sin(theta/2), data  range: f 2058.73 px, c5 = g/f 0.00661, RMS 0.159 px, max 0.658 px, max |theta_model - theta| 0.0204 deg
+equisolid+u^5 r = f u + g u^5, u = 2 sin(theta/2), frame range: f 2058.31 px, c5 = g/f 0.00724, RMS 0.319 px, max 1.283 px, max |theta_model - theta| 0.0404 deg
+
+[k(theta)] secant (f = a0): (a0/k) sin(k theta) = r_poly(theta); local slope: r/(dr/dtheta) = tan(k theta)/k; paraxial k from a2: 0.5056
+theta deg  r_poly px   k secant    k local   f_loc px note
+   20.000     715.20     0.4962     0.4920    2059.00 -
+   40.000    1410.21     0.4855     0.4702    2056.72 -
+   57.296    1985.29     0.4665     0.4223    2045.55 -
+   65.000    2234.35     0.4535     0.3882    2034.67 beyond the detected corners (extrapolated)
+
+[t = 4 s] fits, bundle Jacobian and jackknife refits done
+[uncertainty] own bundle Jacobian at MATLAB's solution: N = 10368 residuals, P = 584, sigma = 0.4234 px; 1-D gauge (smallest scaled eigenvalues [-4.33e-16 3.72e-06 1.83e-05]) fixed by holding S21
+full-data refit (fixed-Jacobian Gauss-Newton, 4 it.) moves the intrinsics by <= 0.009 formal SE (last step 7.4e-13 SE)
+formal = sigma^2 (J'J)^-1 (independent residuals); clustered = (J'J)^-1 [sum over images of s_i s_i'] (J'J)^-1 x 1.0707 (CR1, 96 image clusters);
+jackknife = 96 delete-one-image refits of all intrinsics and remaining poses (4 it., last step <= 1.6e-08 SE), SE = sqrt((G-1)/G sum (x_i - mean)^2)
+par            value   SE MATLAB   SE formal   SE clust.  SE jackkn.  cl/fo  jk/fo
+a0          2059.172       1.903       1.903       6.311       6.331   3.32   3.33
+a2     -0.0001825684   1.247e-06   1.247e-06   4.619e-06   4.768e-06   3.71   3.82
+a3       1.27164e-09   1.169e-09   1.169e-09   4.114e-09   4.225e-09   3.52   3.61
+a4     -4.815628e-12    3.06e-13   3.059e-13   1.024e-12   1.046e-12   3.35   3.42
+cx          1955.062      0.6576      0.6575       2.177       2.256   3.31   3.43
+cy          1115.745      0.6959      0.6958       2.424       2.483   3.48   3.57
+S11        0.9998326   0.0001011   0.0001012    0.000377    0.000386   3.73   3.82
+S12      0.005954502    0.000111   9.266e-05   0.0003361   0.0003434   3.63   3.71
+S21     -0.002341423   0.0001316           0           0   8.454e-18    NaN    Inf
+correlations a2-a3 / a3-a4 / a2-a4: formal -0.982 / -0.988 / 0.946, clustered -0.985 / -0.989 / 0.952
+[t = 41 s] MC indepSE done
+[t = 75 s] MC formal done
+[t = 109 s] MC clustered done
+
+[curve quantities] theta_D = 59.47 deg (largest detected corner), theta_F = 65.40 deg (frame corner); valid draws indepSE 2000, formal 2000, clustered 2000 of 2000; jackknife 96
+quantity                  value | formal MC 95%         | image-clustered MC: mean, sd, 95%          | jackknife SE (x formal sd)
+k sine a0 data           0.4730 |     0.4684     0.4773 |     0.4729   0.0086 [    0.4561     0.4896] |   0.0088 (x3.81)
+k sine a0 frame          0.4657 |     0.4615     0.4697 |     0.4657   0.0077 [    0.4507     0.4806] |   0.0078 (x3.71)
+k sine free data         0.4602 |     0.4570     0.4631 |     0.4600   0.0050 [    0.4502     0.4697] |   0.0051 (x3.27)
+k sine free frame        0.4489 |     0.4459     0.4517 |     0.4487   0.0046 [    0.4396     0.4578] |   0.0047 (x3.14)
+f sine free frame     2054.2456 |  2050.7502  2057.7176 |  2054.0402   5.8312 [ 2042.8294  2065.3836] |   5.9261 (x3.28)
+k sine a0 <0.6rad        0.4915 |     0.4818     0.5005 |     0.4916   0.0189 [    0.4528     0.5280] |   0.0195 (x4.05)
+k sine free <0.6rad      0.4880 |     0.4817     0.4938 |     0.4880   0.0123 [    0.4640     0.5117] |   0.0126 (x4.01)
+k sine a0 <0.8rad        0.4851 |     0.4787     0.4911 |     0.4851   0.0126 [    0.4601     0.5097] |   0.0129 (x4.00)
+k sine free <0.8rad      0.4787 |     0.4745     0.4823 |     0.4786   0.0072 [    0.4649     0.4926] |   0.0073 (x3.64)
+k paraxial (a2)          0.5056 |     0.4733     0.5352 |     0.5041   0.0598 [    0.3764     0.6106] |   0.0604 (x3.87)
+k secant 20deg           0.4962 |     0.4810     0.5101 |     0.4961   0.0288 [    0.4364     0.5511] |   0.0297 (x4.01)
+k secant 40deg           0.4855 |     0.4792     0.4914 |     0.4855   0.0123 [    0.4613     0.5094] |   0.0126 (x4.00)
+k secant 1rad            0.4665 |     0.4625     0.4702 |     0.4665   0.0072 [    0.4524     0.4803] |   0.0073 (x3.69)
+k secant 65deg           0.4535 |     0.4498     0.4571 |     0.4535   0.0065 [    0.4410     0.4661] |   0.0066 (x3.51)
+d at thD (px)           13.2806 |    12.0348    14.5794 |    13.2635   2.3604 [    8.6428    17.8620] |   2.3914 (x3.64)
+d at 1rad (px)          10.8531 |     9.6923    12.0660 |    10.8372   2.2175 [    6.4947    15.1565] |   2.2475 (x3.69)
+d at thF (px)           22.2964 |    20.7128    23.9129 |    22.2702   2.8707 [   16.6590    27.7440] |   2.9091 (x3.50)
+J 20deg                  1.0005 |     0.9996     1.0014 |     1.0004   0.0018 [    0.9968     1.0040] |   0.0019 (x4.04)
+J 40deg                  1.0073 |     1.0061     1.0086 |     1.0073   0.0025 [    1.0025     1.0120] |   0.0025 (x3.75)
+J 50deg                  1.0201 |     1.0185     1.0217 |     1.0201   0.0028 [    1.0146     1.0254] |   0.0028 (x3.43)
+J 1rad                   1.0382 |     1.0360     1.0403 |     1.0382   0.0035 [    1.0313     1.0451] |   0.0036 (x3.21)
+J thD                    1.0456 |     1.0432     1.0480 |     1.0456   0.0039 [    1.0380     1.0535] |   0.0040 (x3.16)
+J thF                    1.0722 |     1.0685     1.0758 |     1.0721   0.0057 [    1.0610     1.0836] |   0.0058 (x3.10)
+dth eqs(a0) thD deg      0.4260 |     0.3854     0.4685 |     0.4257   0.0768 [    0.2764     0.5762] |   0.0778 (x3.64)
+dth eqs(a0) 1rad deg     0.3444 |     0.3072     0.3837 |     0.3441   0.0712 [    0.2049     0.4824] |   0.0722 (x3.69)
+theta_D (deg)           59.4678 |    59.3751    59.5561 |    59.4732   0.1396 [   59.2018    59.7522] |   0.1439 (x3.12)
+theta_F (deg)           65.3975 |    65.2969    65.4929 |    65.4037   0.1494 [   65.1114    65.6978] |   0.1533 (x3.09)
+a0 (px)               2059.1718 |  2055.4650  2062.8104 |  2059.0133   6.2568 [ 2046.8313  2071.4839] |   6.3313 (x3.34)
+indepSE MC 95% (MATLAB SEs, correlations ignored): k a0 data [0.4229 0.5144], a0 frame [0.4137 0.5080], free data [0.4026 0.5060], free frame [0.3895 0.4953]; d at thD [-2.59 30.98] px
+
+[equisolid test] d = r_poly - 2 a0 sin(theta/2) at the exact angles: 13.28 px at theta_D = 59.47 deg, 10.85 px at 1 rad, 22.30 px at theta_F = 65.40 deg (extrapolated)
+  indepSE   95% half-width of d 16.78 px at theta_D, 22.24 px at theta_F | equisolid inside for 100 % of 10 deg..theta_D (97 % to theta_F) | excluded from 63.8 deg to the frame corner | secant k excludes 0.5 from 63.8 deg to the frame corner | equidistant / stereographic inside 0 / 0 %
+  formal    95% half-width of d 1.27 px at theta_D, 1.60 px at theta_F | equisolid inside for 42 % of 10 deg..theta_D (37 % to theta_F) | excluded from 30.7 deg to the frame corner | secant k excludes 0.5 from 30.7 deg to the frame corner | equidistant / stereographic inside 0 / 0 %
+  clustered 95% half-width of d 4.61 px at theta_D, 5.54 px at theta_F | equisolid inside for 72 % of 10 deg..theta_D (64 % to theta_F) | excluded from 45.5 deg to the frame corner | secant k excludes 0.5 from 45.5 deg to the frame corner | equidistant / stereographic inside 0 / 0 %
+  jackknife 95% half-width of d 4.69 px at theta_D, 5.70 px at theta_F | equisolid inside for 72 % of 10 deg..theta_D (64 % to theta_F) | excluded from 45.7 deg to the frame corner | secant k excludes 0.5 from 46.0 deg to the frame corner | equidistant / stereographic inside 0 / 0 %
+
+[equal-area index] J = r (dr/dtheta) / (a0^2 sin theta) = pixel area per steradian relative to the axis; equisolid with f = a0 gives J = 1
+theta (deg)                                20       40       50    57.30    59.47    65.40
+lens (polynomial)                      1.0005   1.0073   1.0201   1.0382   1.0456   1.0722
+  clustered MC 2.5 %                   0.9968   1.0025   1.0146   1.0313   1.0380   1.0610
+  clustered MC 97.5 %                  1.0040   1.0120   1.0254   1.0451   1.0535   1.0836
+equidistant f = a0                     1.0206   1.0861   1.1392   1.1884   1.2050   1.2554
+sine k=0.4657 f=a0 (frame fit)         1.0027   1.0112   1.0178   1.0239   1.0259   1.0319
+sine k=0.4730 f=a0 (data fit)          1.0022   1.0089   1.0141   1.0189   1.0205   1.0253
+sine k=0.4489 f=2054.2 (free, frame)   0.9992   1.0115   1.0213   1.0301   1.0331   1.0419
+[t = 122 s] figure: calibration\matlab\projection-model\curve\fig_rtheta_96.png
+
+==================== 68-image calibration ====================
+a = [2071.4580 -1.827664e-04 1.737963e-09 -4.834858e-12]; centre = (1953.9934, 1116.8289); S11 S12 S21 = 1.000046 0.005854 -0.003182
+images 68, corners/image 54, NaN corners 0, MATLAB mean reproj. error 0.4935 px
+extrinsics: mean reproj. error with R' (camera = world*R + t) 0.4935 px, with R 204.0570 px -> using R'; own projector vs worldToImage max 1.38e-12 px
+
+[coverage]
+rho_data_max = 2055.7 px at theta_D = 1.0324 rad (59.15 deg): image 28, pixel (76.3, 274.9); max pose theta 1.0323 rad
+detected corners with theta > 1 rad: 7 of 3672 (0.19 %) in 3 of 68 images; theta median 39.4, 90th pct 51.1, 99th pct 55.3 deg
+frame: rho_frame_max = 2247.3 px at pixel (0.5, 0.5), theta_F = 1.1356 rad (65.06 deg); corners TL 65.06 TR 63.43 BL 64.13 BR 62.16 deg
+rho at 1 rad: 1995.2 px; frame pixels beyond 1 rad: 2.84 %; interpolated for theta <= 59.15 deg, extrapolated 59.15-65.06 deg
+
+[fits] least squares in r, rho uniform (4001 pts); fit = over the fit range; band RMS over the full frame 0..65.06 deg (band max in fit_table.csv)
+model         range f       f(px)       k |  fitRMS  fitMax |  <.5RMS .5-1RMS   >1RMS
+rectilinear   data  a0    2071.46     NaN |  459.08 1412.31 |   39.28  579.59 1691.56
+stereographic data  a0    2071.46     NaN |  108.49  295.42 |   12.38  140.78  330.88
+equidistant   data  a0    2071.46     NaN |   32.03   82.80 |    4.12   41.97   90.73
+equisolid     data  a0    2071.46     NaN |    2.88   10.90 |    0.08    3.37   13.96
+orthographic  data  a0    2071.46     NaN |  102.55  277.31 |   11.93  133.25  309.83
+sine          data  a0    2071.46  0.4801 |    1.04    3.68 |    0.39    1.25    6.02
+tangent       data  a0    2071.46 -0.3445 |    0.83    3.00 |    0.31    0.99    4.93
+rectilinear   data  free  1517.91     NaN |  164.28  485.57 |  132.50  165.01  681.42
+stereographic data  free  1910.28     NaN |   41.87  112.48 |   35.90   41.22  141.03
+equidistant   data  free  2021.01     NaN |   12.19   30.73 |   10.84   11.85   37.03
+equisolid     data  free  2075.12     NaN |    1.97    7.29 |    1.13    2.09   10.31
+orthographic  data  free  2244.92     NaN |   46.03  128.39 |   38.08   45.78  159.07
+sine          data  free  2067.90  0.4658 |    0.62    2.20 |    0.50    0.59    4.06
+tangent       data  free  2068.60 -0.3360 |    0.51    1.86 |    0.40    0.49    3.44
+rectilinear   frame a0    2071.46     NaN |  683.24 2207.99 |   39.28  579.59 1691.56
+stereographic frame a0    2071.46     NaN |  144.60  395.32 |   12.38  140.78  330.88
+equidistant   frame a0    2071.46     NaN |   41.13  105.04 |    4.12   41.97   90.73
+equisolid     frame a0    2071.46     NaN |    5.17   19.33 |    0.08    3.37   13.96
+orthographic  frame a0    2071.46     NaN |  136.02  368.91 |   11.93  133.25  309.83
+sine          frame a0    2071.46  0.4725 |    1.75    6.20 |    0.51    2.04    3.19
+tangent       frame a0    2071.46 -0.3399 |    1.43    5.19 |    0.41    1.64    2.68
+rectilinear   frame free  1378.43     NaN |  234.94  717.44 |  174.54  217.15  432.05
+stereographic frame free  1877.88     NaN |   55.25  148.37 |   45.26   46.19  103.32
+equidistant   frame free  2012.29     NaN |   15.38   37.86 |   13.33   12.61   27.83
+equisolid     frame free  2077.62     NaN |    3.46   12.70 |    1.84    2.83    7.87
+orthographic  frame free  2284.42     NaN |   62.48  175.80 |   49.09   49.26  125.13
+sine          frame free  2066.07  0.4542 |    1.04    3.73 |    0.87    0.98    1.73
+tangent       frame free  2067.01 -0.3287 |    0.89    3.25 |    0.71    0.83    1.51
+detected corners (r measured, theta from pose): sine k (f=a0) = 0.4847, (f free) k = 0.4693, f = 2068.02; RMS r_obs - r_poly(theta_pose) = 0.430 px
+equisolid+u^5 r = f u + g u^5, u = 2 sin(theta/2), data  range: f 2070.18 px, c5 = g/f 0.00582, RMS 0.246 px, max 0.874 px, max |theta_model - theta| 0.0271 deg
+equisolid+u^5 r = f u + g u^5, u = 2 sin(theta/2), frame range: f 2069.66 px, c5 = g/f 0.00663, RMS 0.420 px, max 1.523 px, max |theta_model - theta| 0.0479 deg
+
+[k(theta)] secant (f = a0): (a0/k) sin(k theta) = r_poly(theta); local slope: r/(dr/dtheta) = tan(k theta)/k; paraxial k from a2: 0.5211
+theta deg  r_poly px   k secant    k local   f_loc px note
+   20.000     719.30     0.5077     0.5016    2071.20 -
+   40.000    1417.70     0.4936     0.4755    2068.48 -
+   57.296    1995.19     0.4727     0.4256    2056.73 -
+   65.000    2245.20     0.4590     0.3912    2045.59 beyond the detected corners (extrapolated)
+
+[t = 127 s] fits, bundle Jacobian and jackknife refits done
+[uncertainty] own bundle Jacobian at MATLAB's solution: N = 7344 residuals, P = 416, sigma = 0.4227 px; 1-D gauge (smallest scaled eigenvalues [-4.74e-16 3.64e-06 2.02e-05]) fixed by holding S21
+full-data refit (fixed-Jacobian Gauss-Newton, 4 it.) moves the intrinsics by <= 0.010 formal SE (last step 1.2e-12 SE)
+formal = sigma^2 (J'J)^-1 (independent residuals); clustered = (J'J)^-1 [sum over images of s_i s_i'] (J'J)^-1 x 1.0757 (CR1, 68 image clusters);
+jackknife = 68 delete-one-image refits of all intrinsics and remaining poses (4 it., last step <= 2.8e-07 SE), SE = sqrt((G-1)/G sum (x_i - mean)^2)
+par            value   SE MATLAB   SE formal   SE clust.  SE jackkn.  cl/fo  jk/fo
+a0          2071.458       2.107       2.107        8.98       9.673   4.26   4.59
+a2     -0.0001827664   1.428e-06   1.428e-06   5.366e-06   5.604e-06   3.76   3.92
+a3      1.737963e-09   1.332e-09   1.332e-09   4.903e-09   5.107e-09   3.68   3.83
+a4     -4.834858e-12   3.485e-13   3.485e-13   1.259e-12   1.307e-12   3.61   3.75
+cx          1953.993      0.6311      0.6311       2.379       2.505   3.77   3.97
+cy          1116.829      0.6709      0.6709       2.227       2.284   3.32   3.40
+S11         1.000046   0.0001016   0.0001016   0.0003723   0.0003803   3.66   3.74
+S12       0.00585369   9.591e-05   9.377e-05   0.0003321   0.0003374   3.54   3.60
+S21     -0.003182106   0.0001223           0           0           0    NaN    NaN
+correlations a2-a3 / a3-a4 / a2-a4: formal -0.985 / -0.991 / 0.956, clustered -0.988 / -0.989 / 0.959
+[t = 161 s] MC indepSE done
+[t = 192 s] MC formal done
+[t = 219 s] MC clustered done
+
+[curve quantities] theta_D = 59.15 deg (largest detected corner), theta_F = 65.06 deg (frame corner); valid draws indepSE 2000, formal 2000, clustered 2000 of 2000; jackknife 68
+quantity                  value | formal MC 95%         | image-clustered MC: mean, sd, 95%          | jackknife SE (x formal sd)
+k sine a0 data           0.4801 |     0.4749     0.4856 |     0.4801   0.0113 [    0.4575     0.5013] |   0.0116 (x4.23)
+k sine a0 frame          0.4725 |     0.4676     0.4774 |     0.4724   0.0104 [    0.4518     0.4921] |   0.0107 (x4.21)
+k sine free data         0.4658 |     0.4622     0.4695 |     0.4659   0.0075 [    0.4507     0.4805] |   0.0081 (x4.39)
+k sine free frame        0.4542 |     0.4506     0.4577 |     0.4542   0.0073 [    0.4395     0.4683] |   0.0078 (x4.25)
+f sine free frame     2066.0661 |  2062.1863  2069.8693 |  2066.1355   8.6272 [ 2049.1449  2082.0913] |   9.1423 (x4.66)
+k sine a0 <0.6rad        0.5013 |     0.4903     0.5120 |     0.5008   0.0225 [    0.4556     0.5426] |   0.0226 (x4.06)
+k sine free <0.6rad      0.4964 |     0.4894     0.5035 |     0.4962   0.0148 [    0.4663     0.5237] |   0.0151 (x4.22)
+k sine a0 <0.8rad        0.4933 |     0.4862     0.5007 |     0.4931   0.0153 [    0.4626     0.5214] |   0.0155 (x4.16)
+k sine free <0.8rad      0.4853 |     0.4808     0.4897 |     0.4853   0.0095 [    0.4660     0.5033] |   0.0099 (x4.40)
+k paraxial (a2)          0.5211 |     0.4850     0.5543 |     0.5162   0.0715 [    0.3686     0.6376] |   0.0697 (x3.88)
+k secant 20deg           0.5077 |     0.4913     0.5236 |     0.5066   0.0340 [    0.4380     0.5681] |   0.0340 (x3.98)
+k secant 40deg           0.4936 |     0.4867     0.5008 |     0.4935   0.0149 [    0.4638     0.5210] |   0.0152 (x4.18)
+k secant 1rad            0.4727 |     0.4681     0.4773 |     0.4727   0.0096 [    0.4534     0.4908] |   0.0100 (x4.22)
+k secant 65deg           0.4590 |     0.4547     0.4636 |     0.4590   0.0092 [    0.4410     0.4765] |   0.0095 (x4.09)
+d at thD (px)           10.9022 |     9.3083    12.4318 |    10.8578   3.2462 [    4.6369    17.1406] |   3.3705 (x4.20)
+d at 1rad (px)           8.9672 |     7.4811    10.3937 |     8.9258   3.0414 [    3.0829    14.8294] |   3.1569 (x4.22)
+d at thF (px)           19.3286 |    17.2896    21.2732 |    19.2767   4.0728 [   11.4329    27.1375] |   4.2165 (x4.08)
+J 20deg                  0.9996 |     0.9985     1.0007 |     0.9996   0.0022 [    0.9954     1.0039] |   0.0022 (x4.01)
+J 40deg                  1.0052 |     1.0036     1.0067 |     1.0051   0.0033 [    0.9989     1.0115] |   0.0034 (x4.34)
+J 50deg                  1.0173 |     1.0153     1.0193 |     1.0173   0.0040 [    1.0097     1.0253] |   0.0042 (x4.26)
+J 1rad                   1.0351 |     1.0323     1.0378 |     1.0350   0.0054 [    1.0248     1.0457] |   0.0056 (x3.98)
+J thD                    1.0413 |     1.0382     1.0443 |     1.0412   0.0059 [    1.0298     1.0529] |   0.0061 (x3.90)
+J thF                    1.0669 |     1.0625     1.0715 |     1.0669   0.0084 [    1.0505     1.0834] |   0.0086 (x3.71)
+dth eqs(a0) thD deg      0.3470 |     0.2957     0.3966 |     0.3460   0.1047 [    0.1466     0.5499] |   0.1086 (x4.20)
+dth eqs(a0) 1rad deg     0.2828 |     0.2355     0.3284 |     0.2819   0.0971 [    0.0966     0.4727] |   0.1006 (x4.22)
+theta_D (deg)           59.1498 |    59.0505    59.2496 |    59.1493   0.2205 [   58.7320    59.5878] |   0.2309 (x4.51)
+theta_F (deg)           65.0641 |    64.9588    65.1693 |    65.0639   0.2377 [   64.6187    65.5333] |   0.2491 (x4.61)
+a0 (px)               2071.4580 |  2067.4186  2075.5188 |  2071.5314   9.2113 [ 2053.6862  2088.6954] |   9.6730 (x4.68)
+indepSE MC 95% (MATLAB SEs, correlations ignored): k a0 data [0.4271 0.5255], a0 frame [0.4185 0.5183], free data [0.4066 0.5157], free frame [0.3932 0.5042]; d at thD [-6.52 29.33] px
+
+[equisolid test] d = r_poly - 2 a0 sin(theta/2) at the exact angles: 10.90 px at theta_D = 59.15 deg, 8.97 px at 1 rad, 19.33 px at theta_F = 65.06 deg (extrapolated)
+  indepSE   95% half-width of d 17.92 px at theta_D, 23.76 px at theta_F | equisolid inside for 100 % of 10 deg..theta_D (100 % to theta_F) | excluded nowhere up to the frame corner | secant k excludes 0.5 nowhere up to the frame corner | equidistant / stereographic inside 0 / 0 %
+  formal    95% half-width of d 1.56 px at theta_D, 1.99 px at theta_F | equisolid inside for 63 % of 10 deg..theta_D (56 % to theta_F) | excluded from 40.8 deg to the frame corner | secant k excludes 0.5 from 40.8 deg to the frame corner | equidistant / stereographic inside 0 / 0 %
+  clustered 95% half-width of d 6.25 px at theta_D, 7.85 px at theta_F | equisolid inside for 86 % of 10 deg..theta_D (77 % to theta_F) | excluded from 52.2 deg to the frame corner | secant k excludes 0.5 from 52.2 deg to the frame corner | equidistant / stereographic inside 0 / 0 %
+  jackknife 95% half-width of d 6.61 px at theta_D, 8.26 px at theta_F | equisolid inside for 87 % of 10 deg..theta_D (77 % to theta_F) | excluded from 52.7 deg to the frame corner | secant k excludes 0.5 from 53.0 deg to the frame corner | equidistant / stereographic inside 0 / 0 %
+
+[equal-area index] J = r (dr/dtheta) / (a0^2 sin theta) = pixel area per steradian relative to the axis; equisolid with f = a0 gives J = 1
+theta (deg)                                20       40       50    57.30    59.15    65.06
+lens (polynomial)                      0.9996   1.0052   1.0173   1.0351   1.0413   1.0669
+  clustered MC 2.5 %                   0.9954   0.9989   1.0097   1.0248   1.0298   1.0505
+  clustered MC 97.5 %                  1.0039   1.0115   1.0253   1.0457   1.0529   1.0834
+equidistant f = a0                     1.0206   1.0861   1.1392   1.1884   1.2025   1.2523
+sine k=0.4725 f=a0 (frame fit)         1.0022   1.0090   1.0144   1.0193   1.0207   1.0255
+sine k=0.4801 f=a0 (data fit)          1.0016   1.0066   1.0105   1.0140   1.0150   1.0185
+sine k=0.4542 f=2066.1 (free, frame)   0.9984   1.0095   1.0182   1.0262   1.0285   1.0363
+[t = 222 s] figure: calibration\matlab\projection-model\curve\fig_rtheta_68.png
+
+wrote fit_table, k_theta, mc_summary, se_table, band_tests, ext_fits, rtheta_curve_96/68 (.csv), curve_results.mat; 223 s

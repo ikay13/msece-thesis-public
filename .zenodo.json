@@ -1,0 +1,33 @@
+{
+  "title": "Companion data and code for \"Distributed Edge ALPR System Using the Savant Framework: A Low-Cost Architecture for AMBER Alert Detection via Wireless Dash Camera\"",
+  "upload_type": "dataset",
+  "description": "<p>Field data set, pipeline configuration and camera-calibration data with analysis scripts accompanying an MS in Electrical and Computer Engineering thesis (Embry-Riddle Aeronautical University, 2026): labelled vehicle cards from native 3840x2160 dash-camera field recordings with their plate crops, hand-decided transcriptions, blind-audit readings and the logged reads of the Savant module; the configuration of that module (YOLOv8n, LPDNet, NvDCF and LPRNet on a Jetson Orin Nano); and the 96-image fisheye calibration with the scripts behind the reported numbers.</p><p>License plates are shown as recorded (not blurred). Data are licensed under CC BY 4.0 and code under the MIT License; third-party files keep their own licenses.</p>",
+  "creators": [
+    {
+      "name": "Kay, James Isaac Alois",
+      "affiliation": "Embry-Riddle Aeronautical University"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Akbas, Ilhan",
+      "affiliation": "Embry-Riddle Aeronautical University",
+      "type": "Supervisor"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "notes": "Data are licensed under CC BY 4.0 (LICENSE-DATA). Code and configuration are licensed under the MIT License (LICENSE), except third-party files that keep their own licenses (Apache-2.0 files taken from or derived from Savant 0.5.15, an MIT-licensed NVIDIA DeepStream tracker configuration, and a test that ports a decode loop of NVIDIA's MIT-licensed deepstream_lpr_app); see THIRD-PARTY-NOTICES.md and REUSE.toml. Model weights and the 41 source videos are not included. The full set of 7,009 crop images (plate crops, vehicle-context crops and strip montages) is distributed separately as crops-field-4k-2026-10.zip (GitHub release asset and Zenodo file; see README.md).",
+  "keywords": [
+    "automatic license plate recognition",
+    "ALPR",
+    "edge computing",
+    "Jetson Orin Nano",
+    "Savant",
+    "DeepStream",
+    "fisheye camera calibration",
+    "dash camera"
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0.0"
+}

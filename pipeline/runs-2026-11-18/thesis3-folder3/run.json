@@ -1,0 +1,15 @@
+{
+ "label": "thesis3-folder3",
+ "input": "thesis-folder",
+ "proc_w": 1920,
+ "proc_h": 1080,
+ "clips": 3,
+ "processing_s": 42.74,
+ "processed_frames": 5400,
+ "fps": 126.3,
+ "mean_power_W": 18.78,
+ "energy_J": 802.7,
+ "mean_gpu_pct": 79.3,
+ "max_ram_MB": 5534,
+ "ok": true
+}

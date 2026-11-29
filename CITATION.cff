@@ -1,0 +1,69 @@
+# CITATION.cff (Citation File Format 1.2.0). GitHub shows "Cite this repository" from this file.
+# Zenodo ignores this file when .zenodo.json exists (Zenodo help, "Zenodo JSON file"), so the two files
+# are kept consistent by hand: same title, author, version, keywords, license and description.
+# Checked against the CFF 1.2.0 JSON schema on 2026-11-29 (no errors). A later check can use, for example:
+#   pipx run cffconvert --validate
+# Open items before the first release:
+#   - an ORCID iD for James Isaac Alois Kay, if available (orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX");
+#   - after Zenodo has minted the DOI: uncomment `doi:` (the CONCEPT DOI, which resolves to the latest
+#     version), set `date-released` to the release date, and publish that change as a new release;
+#   - the thesis URL (ERAU Scholarly Commons) or its DOI under preferred-citation, when known.
+cff-version: 1.2.0
+message: >-
+  Please cite the thesis (preferred citation) and this repository when using
+  these data or this code.
+type: dataset
+title: >-
+  Companion data and code for "Distributed Edge ALPR System Using the Savant
+  Framework: A Low-Cost Architecture for AMBER Alert Detection via Wireless
+  Dash Camera"
+authors:
+  - family-names: Kay
+    given-names: James Isaac Alois
+    email: james@jamesisaackay.com
+    affiliation: Embry-Riddle Aeronautical University
+version: 1.0.0
+# doi: 10.5281/zenodo.XXXXXXX
+# date-released: "2026-12-XX"
+repository-code: "https://github.com/ikay13/msece-thesis-public"
+url: "https://github.com/ikay13/msece-thesis-public"
+# One SPDX id only: CFF reads a list as "either/or", which would be wrong for a split
+# code (MIT) / data (CC BY 4.0) release. The license of every path is in REUSE.toml.
+license: CC-BY-4.0
+keywords:
+  - automatic license plate recognition
+  - ALPR
+  - edge computing
+  - Jetson Orin Nano
+  - Savant
+  - DeepStream
+  - fisheye camera calibration
+  - dash camera
+abstract: >-
+  Field data set, pipeline configuration and camera-calibration data with
+  analysis scripts accompanying an MS in Electrical and Computer Engineering
+  thesis (Embry-Riddle Aeronautical University, 2026): labelled vehicle cards
+  from native 3840x2160 dash-camera field recordings with their plate crops,
+  hand-decided transcriptions, blind-audit readings and the logged reads of the
+  Savant module; the configuration of that module (YOLOv8n, LPDNet, NvDCF and
+  LPRNet on a Jetson Orin Nano); and the 96-image fisheye calibration with the
+  scripts behind the reported numbers. License plates are shown as recorded
+  (not blurred). Data are licensed under CC BY 4.0 and code under the MIT
+  License; third-party files keep their own licenses.
+preferred-citation:
+  type: thesis
+  title: >-
+    Distributed Edge ALPR System Using the Savant Framework: A Low-Cost
+    Architecture for AMBER Alert Detection via Wireless Dash Camera
+  authors:
+    - family-names: Kay
+      given-names: James Isaac Alois
+  thesis-type: "Master's thesis"
+  institution:
+    name: Embry-Riddle Aeronautical University
+    city: Daytona Beach
+    country: US
+  department: Department of Electrical Engineering and Computer Science
+  year: 2026
+  month: 12
+  # url: "https://commons.erau.edu/..."

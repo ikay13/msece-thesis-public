@@ -1,0 +1,44 @@
+=== Bundle-adjustment independence test, 96-image calibration (96 images, 5184 corners)
+    StretchMatrix fixed to MATLAB's; poses start from MATLAB's; residual = reprojected - detected (px)
+
+    model                                  c        f (px)          k (+-SE)          centre (px)   mean    RMS    max    <.5   .5-1     >1  dth RMS   maxth     s
+    Scaramuzza poly (MATLAB coeffs, fixed) fixed       NaN                 -   1955.06,  1115.74  0.500  0.582   5.36  0.570  0.589  0.552    0.000   59.47   4.2
+    rectilinear                            free    3803.46                 -   1934.77,   972.87  3.084  3.796  19.28  3.075  4.182  5.264  319.250   28.39   1.9
+    stereographic                          free    2511.14                 -   2141.00,  1130.61  2.351  3.054  18.18  1.989  3.551  5.994  155.471   47.87   1.9
+    equidistant                            free    1824.24                 -   1955.17,  1097.34  0.943  1.199   5.95  0.975  1.317  2.002   65.503   64.30   1.4
+    equisolid                              free    2101.97                 -   1955.38,  1120.11  0.541  0.635   5.39  0.576  0.667  1.024   12.138   58.61   0.6
+    orthographic                           free    3029.13                 -   1958.19,  1143.14  1.743  2.348  11.84  1.750  2.643  4.917  191.845   43.02   1.9
+    sine family                            free    2044.42  0.4497 +- 0.0015   1955.56,  1116.63  0.514  0.598   5.36  0.581  0.609  0.733    3.074   59.80   0.8
+    tangent family                         free    2048.10 -0.3262 +- 0.0011   1955.45,  1116.57  0.510  0.593   5.36  0.577  0.603  0.686    2.273   59.72   0.9
+    rectilinear                            fixed   3807.07                 -   1955.06,  1115.74  3.087  3.802  19.41  3.090  4.184  5.325  317.801   28.38   1.0
+    stereographic                          fixed   2520.72                 -   1955.06,  1115.74  2.357  3.077  19.25  1.993  3.580  6.266  144.151   44.29   1.4
+    equidistant                            fixed   1825.87                 -   1955.06,  1115.74  0.946  1.208   5.79  0.981  1.327  1.967   65.477   64.47   0.9
+    equisolid                              fixed   2101.64                 -   1955.06,  1115.74  0.542  0.636   5.40  0.576  0.669  1.048   12.156   58.55   0.5
+    orthographic                           fixed   3023.61                 -   1955.06,  1115.74  1.744  2.361  11.58  1.762  2.655  4.953  191.725   42.78   1.4
+    sine family                            fixed   2043.96  0.4494 +- 0.0014   1955.06,  1115.74  0.514  0.599   5.36  0.581  0.609  0.736    3.159   59.78   0.6
+    tangent family                         fixed   2047.69 -0.3260 +- 0.0011   1955.06,  1115.74  0.510  0.594   5.36  0.577  0.603  0.689    2.343   59.71   0.5
+    columns: mean/RMS/max of |reprojection error| (px); RMS per theta bin (rad, bins from MATLAB extrinsics);
+    dth RMS = RMS change of theta_true vs MATLAB's extrinsics (mrad); maxth = max theta_true with the model's own poses (deg); s = seconds
+    MATLAB's own calibration: mean 0.5003 px (MeanReprojectionError), RMS 0.5817 px
+
+    imprint test: empirical fit of rho_meas(theta_true) (f free) with theta_true from different extrinsics (centre fixed to MATLAB's)
+    extrinsics source                                  sine k     f (px)      RMS      tangent k        RMS
+    MATLAB calibration (Scaramuzza, joint)             0.4646    2056.49    0.631        -0.3346      0.571
+    BA with Scaramuzza poly (MATLAB coeffs, fixed)       0.4646    2056.49    0.631        -0.3346      0.571
+    BA with stereographic                             -0.7216    2519.98    2.270         0.4982      2.266
+    BA with equidistant                                0.0415    1826.25    0.917        -0.0294      0.917
+    BA with equisolid                                  0.4996    2101.56    0.489        -0.3604      0.485
+    BA with orthographic                               0.9974    3022.83    1.755        -0.7357      1.736
+    BA with sine family                                0.4494    2043.96    0.457        -0.3232      0.457
+    BA with tangent family                             0.4532    2047.16    0.465        -0.3260      0.452
+
+    profile, sine family with k fixed (f, centre, poses free), RMS reprojection error (px) [11 s]:
+      k=0.00:1.1993 k=0.10:1.1507 k=0.20:1.0123 k=0.30:0.8123 k=0.40:0.6305 k=0.45:0.5985
+      k=0.50:0.6350 k=0.55:0.7375 k=0.60:0.8866 k=0.70:1.2528 k=0.80:1.6417 k=0.90:2.0135
+    RMS at k=0 (equidistant) 1.1993, k=0.5 (equisolid) 0.6350, best k=0.4497: 0.5985 px
+
+    bootstrap over images, BA sine family (f, k, centre, poses free): 40 resamples in 34 s
+      k = 0.4497 | bootstrap median 0.4506, SD 0.0067, 95% CI [0.4413, 0.4666]; f median 2044.95, SD 7.44
+      fraction of resamples with k >= 0.5: 0.000
+
+    wrote calibration\matlab\projection-model\empirical\ba_independence_96.png and ba_results_96.mat

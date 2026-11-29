@@ -1,0 +1,67 @@
+== C4: parameters and standard errors ==
+param          value      formal   clustered   jackknife  cl/fo  jk/fo
+a0           2059.17       1.903       6.311       6.331   3.32   3.33
+a2      -0.000182568   1.247e-06   4.619e-06   4.768e-06   3.70   3.82
+a3       1.27164e-09   1.169e-09   4.114e-09   4.225e-09   3.52   3.61
+a4      -4.81563e-12    3.06e-13   1.024e-12   1.046e-12   3.35   3.42
+cx           1955.06      0.6576       2.177       2.256   3.31   3.43
+cy           1115.74      0.6959       2.424       2.483   3.48   3.57
+S11         0.999833   0.0001011    0.000377    0.000386   3.73   3.82
+S12        0.0059545   0.0001316   0.0003361   0.0003434   2.55   2.61
+S21 (gauge, held fixed in clustered/jackknife): -0.002341423003010859 formal SE 0.00011102419797699316
+relative clustered SE of a0: 0.306 %
+det S = 0.999846
+clustered correlation matrix (a0 a2 a3 a4 cx cy S11 S12):
+  a0   +1.000 -0.200 +0.186 -0.130 +0.115 +0.136 -0.089 -0.021
+  a2   -0.200 +1.000 -0.985 +0.952 +0.074 +0.063 +0.220 +0.013
+  a3   +0.186 -0.985 +1.000 -0.989 -0.105 -0.032 -0.270 -0.010
+  a4   -0.130 +0.952 -0.989 +1.000 +0.130 +0.016 +0.270 +0.012
+  cx   +0.115 +0.074 -0.105 +0.130 +1.000 -0.054 +0.239 +0.221
+  cy   +0.136 +0.063 -0.032 +0.016 -0.054 +1.000 -0.016 +0.219
+  S11  -0.089 +0.220 -0.270 +0.270 +0.239 -0.016 +1.000 -0.113
+  S12  -0.021 +0.013 -0.010 +0.012 +0.221 +0.219 -0.113 +1.000
+check: empirical corr(a3,a4) of draws -0.989 (target -0.989)
+
+== C11: local scale at selected field angles (4K; 1080p = half) ==
+ theta   rho px s_r px/rad s_r px/deg 4K/1080   sd% s_t px/rad s_t px/deg 4K/1080   sd%   E-1 %         95% band  eqs s_r  eqs s_t  eqd s_t
+  0.00      0.0     2059.2     35.94/  17.97  0.31     2059.2     35.94/  17.97  0.31   0.000 [  0.00,  0.00]    35.94    35.94    35.94
+ 10.00    358.9     2051.4     35.80/  17.90  0.29     2067.0     36.08/  18.04  0.30   0.001 [ -0.15,  0.16]    35.80    36.08    36.12
+ 20.00    715.2     2028.7     35.41/  17.70  0.27     2091.1     36.50/  18.25  0.29   0.048 [ -0.31,  0.42]    35.39    36.49    36.68
+ 30.00   1066.3     1992.7     34.78/  17.39  0.24     2132.6     37.22/  18.61  0.27   0.225 [ -0.23,  0.68]    34.71    37.21    37.64
+ 40.00   1410.2     1946.9     33.98/  16.99  0.20     2193.9     38.29/  19.15  0.26   0.733 [  0.25,  1.22]    33.77    38.25    39.03
+ 50.00   1745.7     1898.0     33.13/  16.56  0.18     2278.9     39.77/  19.89  0.24   2.006 [  1.47,  2.55]    32.57    39.65    40.94
+ 59.47   2055.9     1857.6     32.42/  16.21  0.24     2386.8     41.66/  20.83  0.23   4.566 [  3.80,  5.34]    31.21    41.39    43.31
+ 65.40   2247.2     1839.5     32.11/  16.05  0.39     2471.5     43.14/  21.57  0.23   7.221 [  6.11,  8.37]    30.24    42.71    45.12
+equidistant E-1 at 59.47 deg: 20.50 %
+cross-check E at 30.0 deg: mine 0.225 %, curve CSV 0.225 %
+cross-check E at 50.0 deg: mine 2.006 %, curve CSV 2.006 %
+cross-check E at 59.5 deg: mine 4.577 %, curve CSV 4.577 %
+
+== C8: field of view (calibrated model) ==
+  HFOV 110.6° centre-row chord (L 56.4° + R 54.2°)
+  VFOV 60.8° centre-column chord (up 31.4° + down 29.4°)
+  DFOV 127.85° / 128.25° corner-to-corner chord (TL-BR / TR-BL)
+  Corner envelope 122.4° H x 92.0° V (widest per-row / per-column wall angle)
+  corner off-axis: {'TL': 65.4, 'TR': 63.75, 'BL': 64.55, 'BR': 62.46}
+  clustered SD: HFOV 0.272, VFOV 0.169, DFOV(TL-BR) 0.306 deg (statistical only; DFOV model-form +-0.5 deg not included)
+  wall factors: centre row 2.89200 Z, centre column 1.17363 Z, top corners 3.6426 Z
+  921.23 mm wall: predicted centre-row width 2664.2 mm (measured 2640)
+
+== C10: on-axis plate size in pixels, p = a0 (s/3840) W/Z ==
+relative 1-SD from the a0 clustered SE: 0.306 %
+s=3840: Z=5 m: w 125.5 (exact 125.5) h 62.8  Z=10 m: w 62.8 (exact 62.8) h 31.4  Z=20 m: w 31.4 (exact 31.4) h 15.7
+s=2560: Z=5 m: w 83.7 (exact 83.7) h 41.8  Z=10 m: w 41.8 (exact 41.8) h 20.9  Z=20 m: w 20.9 (exact 20.9) h 10.5
+s=1920: Z=5 m: w 62.8 (exact 62.7) h 31.4  Z=10 m: w 31.4 (exact 31.4) h 15.7  Z=20 m: w 15.7 (exact 15.7) h 7.8
+s=1280: Z=5 m: w 41.8 (exact 41.8) h 20.9  Z=10 m: w 20.9 (exact 20.9) h 10.5  Z=20 m: w 10.5 (exact 10.5) h 5.2
+Z_max = a0 (s/3840) W / p_min  [m]
+s=3840: p_min 18: 34.87  p_min 25: 25.11  p_min 60: 10.46  p_min 100: 6.28
+s=2560: p_min 18: 23.25  p_min 25: 16.74  p_min 60: 6.97  p_min 100: 4.18
+s=1920: p_min 18: 17.43  p_min 25: 12.55  p_min 60: 5.23  p_min 100: 3.14
+s=1280: p_min 18: 11.62  p_min 25: 8.37  p_min 60: 3.49  p_min 100: 2.09
+height-based Z_max (H = 152.4 mm) for p_h,min = 18 px: s=3840: 17.43 m, s=2560: 11.62 m, s=1920: 8.72 m, s=1280: 5.81 m
+
+== C7: corner coverage ==
+corners 5184, max theta 59.47 deg, beyond 57.30 deg: 15, beyond 50 deg: 714
+
+== C1: board poses (96 images; range from projection centre to board centre; tilt = board normal vs line of sight) ==
+n 96; range 491-922 mm (median 747); tilt 0.4-30.7 deg (median 15.9); board-centre theta 1.1-51.2 deg

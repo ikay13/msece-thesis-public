@@ -1,0 +1,29 @@
+Camera at (0, 573, 0) mm, wall at Z = 921.23 mm, axis perpendicular, no tilt.
+
+image point                      X     Y(up)         Z  surface
+top-left corner            -1744.3    1575.6     921.2  wall
+top-right corner            1611.3    1518.8     921.2  wall
+bottom-left corner         -1080.3       0.0     582.0  floor
+bottom-right corner         1026.5       0.0     613.1  floor
+top edge, centre               3.4    1135.5     921.2  wall
+bottom edge, centre           -3.1      54.3     921.2  wall
+left edge, centre row      -1384.6     576.2     921.2  wall
+right edge, centre row      1279.6     570.0     921.2  wall
+
+--- Comparison with the measurements (mm)
+Top width (top-left to top-right corner, X)    predicted   3355.6   measured     3598   diff  -242.4
+Middle width (left-right edge, camera height)  predicted   2664.2   measured     2640   diff   +24.2
+Bottom corners straight-line distance          predicted   2107.0   measured     2245   diff  -138.0
+Top corners: X magnitude                       predicted   1611.3   measured     1799   diff  -187.7
+Top corners: height above camera (|Y|-573?)    predicted    945.8   measured   831.25   diff  +114.6
+Top corners: height above floor                predicted   1518.8   measured            diff     NaN
+Top edge centre: height above floor            predicted   1135.5   measured     1059   diff   +76.5
+Left edge meets wall/floor line: |X|           predicted   1529.7   measured     1365   diff  +164.7
+Bottom edge meets wall/floor line: |X|         predicted    528.3   measured    845.5   diff  -317.2
+Bottom corners on floor: |X|                   predicted   1080.3   measured   1122.5   diff   -42.2
+Bottom corners on floor: Z                     predicted    582.0   measured   726.23   diff  -144.2
+Bottom corners: distance out from wall         predicted    339.2   measured      195   diff  +144.2
+Bottom curve length (floor + wall)             predicted   2301.9   measured     2500   diff  -198.1
+Left edge length on wall (top corner to floor) predicted   1675.5   measured     1980   diff  -304.5
+
+Angles (from the same model): HFOV 110.61, VFOV 60.79 deg; top-corner horizontal angle atan(X/Z) = 60.24 deg each side
