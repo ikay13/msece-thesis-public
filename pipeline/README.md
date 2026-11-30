@@ -90,7 +90,8 @@ on the locale (see [Hash-locked files](#hash-locked-files)).
 
 ## Thesis items
 
-Checked on 2026-11-29 against the thesis text of that date.
+Checked on 2026-11-29 against the thesis text of that date, and again on 2026-11-30 against the print copy of that
+date.
 
 | Thesis item | File or command | Expected output | Checked how |
 |---|---|---|---|
@@ -101,10 +102,10 @@ Checked on 2026-11-29 against the thesis text of that date.
 | Throughput and power rows of Table "Hardware and software configuration of the thesis runs" (`tab:sys-config`): 135 / 126 / 72 fps, 17.0 / 18.8 / 16.8 W | `run.json` of the three validation runs | 135.2, 126.3 and 72.2 fps; 16.97, 18.78 and 16.79 W | as above |
 | Note of `tab:results-app-runs`: MAXN_SUPER, CPU at 1728 MHz, GPU at 1020 MHz, 3402 and 3449 MB in use before the two runs | `state_before` in `runs-2026-11-18/thesis3-1080/provenance.json` and `thesis3-2160/provenance.json` | `nvpmodel=NV Power Mode: MAXN_SUPER 2`; `cpu0` to `cpu5` at `cur=1728000`; `devfreq gpu cur=1020000000`; `free Mem: 7619 3402` and `7619 3449` | read |
 | Clip SHA-256 `c36cc20a` and `5d28a6d5` in `tab:results-app-runs` | `inputs[0].sha256` in the same two files | `c36cc20a3b3959619a53bcec0c585457f7dbdbf691a1bc184023654e34031619`, `5d28a6d5ec217b82895730d5daea5dd9851d4a91436f255b8d9597308ab69393` | read |
-| Annotated-video rows of `tab:intro-orin-runs`: 46.6 s, 38.6 fps, 1.29x, 14.0 W, 654 J, 363 mJ/frame; 539 s, 16.7 fps, 0.56x, 14.5 W, 7804 J, 867 mJ/frame | `runs-2026-11-18/matrix/1080-baseline/run.json`, `2160-baseline/run.json`, `summary.json` | `processing_s` 46.56, `mean_power_W` 14.05, `energy_J` 654.1; 539.35, 14.47, 7801.9 | recomputed, see note 1 |
+| Annotated-video rows of `tab:intro-orin-runs`: 46.6 s, 38.7 fps, 1.29x, 14.0 W, 654 J, 363 mJ/frame; 539 s, 16.7 fps, 0.56x, 14.5 W, 7802 J, 867 mJ/frame | `runs-2026-11-18/matrix/1080-baseline/run.json`, `2160-baseline/run.json`, `summary.json` | `processing_s` 46.56, `mean_power_W` 14.05, `energy_J` 654.1; 539.35, 14.47, 7801.9 | recomputed, see note 1 |
 | Sparse schedules in Section "Pipeline Synchronization & Latency" (`sec:sync`): "kept all, or all but one, of the long, close plate tracks but lost 40--80% of all plate tracks" | `runs-2026-11-18/matrix/eval_tracks.json` | rows `1440` and `2160`, variants `eff-stride3`, `eff-stride6`, `eff-backoff`, `eff-keyframes`: `track_recall_all` 0.60, 0.44, 0.25, 0.25 and 0.53, 0.33, 0.21, 0.20 (40 % to 80 % lost); `track_recall_solid` 1.0 except 0.94 (16 of 17) for `2160` `eff-keyframes` | recomputed, see note 2 |
 | One module and one pair of images for every run with provenance | `images` and `code_md5` of the 14 provenance files | 1 set of 2 image digests; 1 set of 12 MD5 values besides the runner, which is `344e30d4...` (2026-11-18) or `29df30e4...` (2026-11-23) | compared across the 14 files |
-| Native 3840x2160 processing at 73.9 to 79.9 fps (2.5 to 2.7 times real time) in the five batches with valid timing (Introduction, `ch:intro`, and Section "Problem Statement & Objectives", `sec:problem`) | `data/field-4k-2026-10/telemetry/run_eval4k-native-1123-{b1,b2,b3,b4,last2}.json` | `fps` 78.1, 73.9, 76.4, 76.2, 79.9 | read |
+| Native 3840x2160 processing at 73.9 to 82.2 fps (2.5 to 2.7 times real time) in the seven runs, of at most eight recordings each, that together processed the 41 field recordings (Introduction, `ch:intro`, and Section "Problem Statement & Objectives", `sec:problem`) | `data/field-4k-2026-10/telemetry/run_eval4k-native-1123-{b1,b2,b3,b4,last2,v1,v2}.json` | `fps` 78.1, 73.9, 76.4, 76.2, 79.9, 82.2, 76.0 (`clips` 8, 8, 8, 5, 2, 3, 7: 41 in all); `fps` / 30 = 2.46 to 2.74 | read |
 | 41 clips, 153,675 frames, 20,667,432,960 B, and the batches of the native 3840x2160 runs | `runs-2026-11-23/batches_1123.tsv` | 88 rows: 41 in `4k_testing`; 2, 8, 8, 8, 5, 4, 3, 7, 1 and 1 in the ten batch folders | built from the 11 provenance files; 0 differences against the run folders on the Jetson (size, mtime, hard-link inode, link count), their checksum list and `data/field-4k-2026-10/videos.sha256` |
 | Final telemetry of the native 3840x2160 runs and its checks (`data/field-4k-2026-10/telemetry/MERGE.json`, `CHECKS_clips_1-10.json`, `CHECKS_clips_2-3_alone.json`) | `runs-2026-11-23/merge_runs_v2.py`, `verify_clips_1_10.py`, `verify_clips_2_3_alone.py` | SHA-256 of each script = its `script_sha256` | hashed; the scripts were not re-run |
 
@@ -112,11 +113,10 @@ Note 1. The two annotated-video runs record no frame count. Their clips are the 
 `thesis3-2160`, with 1800 and 9000 frames (`inputs[0].nb_frames`). From the records: 1800 / 46.56 s = 38.66 fps
 (`summary.json` `src_fps` 38.7); 60 s / 46.56 s = 1.29; 654.1 J / 46.56 s = 14.05 W; 654.1 J / 1800 = 363 mJ;
 9000 / 539.35 s = 16.69 fps; 300 s / 539.35 s = 0.56; 7801.9 J / 539.35 s = 14.47 W; 7801.9 J / 9000 = 867 mJ.
-Two thesis values differ slightly from these. The thesis prints 38.6 fps; `summarize.py` prints `src_fps` 38.7,
-because it divides the 1800 frames by the recorded 46.56 s (38.66 fps), while 38.6 equals 1800 / 46.6 s, the time
-as the thesis prints it. The thesis prints 7804 J; `run_one.sh` records `energy_J` 7801.9 J, because it multiplies
-the unrounded mean power by the processing time, while the thesis value is the `J` column of `summary.json`, which
-`summarize.py` computes from the mean power rounded to 14.47 W (14.47 W x 539.35 s = 7804.4 J).
+The thesis prints these values rounded, among them 38.7 fps and 7802 J (the `energy_J` 7801.9 J that `run_one.sh`
+records, the unrounded mean power multiplied by the processing time). The `J` column of `summary.json` gives 7804 J
+for the 3840x2160 run instead, because `summarize.py` computes it from the mean power rounded to 14.47 W
+(14.47 W x 539.35 s = 7804.4 J).
 These two runs used the deployed batch module, which is not in this repository
 (see [Not reproducible from this repository](#not-reproducible-from-this-repository)).
 
@@ -326,7 +326,8 @@ each file name.
   nor the earlier batch, live and demonstration configurations are published.
 - The `tegrastats` logs of the 2026-11-23 runs. The mean CPU load of 28 to 31 % and the 2890 to 3168 MB of RAM
   already in use at the start (Section `sec:res-robustness`) rest on them and cannot be checked here. The other
-  3840x2160 run values can: the thesis ranges 73.9 to 82.2 fps (72.2 to 82.2 fps where the main run is included),
+  3840x2160 run values can: the thesis ranges 73.9 to 82.2 fps (72.2 to 82.2 fps where the 72.2 fps of the
+  validation run `thesis3-2160`, Table `tab:intro-orin-runs`, is included),
   GPU 45.7 to 56.7 % and peak RAM 4650 to 5045 MB (Sections `sec:metrics`, `sec:res-simulated`,
   `sec:res-robustness` and `sec:limitations`) are those of the seven runs b1-b4, last2, v1 and v2, whose records
   are `data/field-4k-2026-10/telemetry/run_eval4k-native-1123-*.json`; the re-checks `check`, `v3` and `v4`

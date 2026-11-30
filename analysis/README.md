@@ -1,7 +1,7 @@
 # analysis
 
 Offline analysis code of the thesis: the read rules applied to the module's telemetry, and the statistics of the
-labelled 4K field recordings (Section "Recognition over the Field of View: the Labelled 4K Recordings",
+labeled 4K field recordings (Section "Recognition over the Field of View: the Labeled 4K Recordings",
 `sec:res-4k`). Every command below runs from the repository root.
 
 | Path | What it computes |

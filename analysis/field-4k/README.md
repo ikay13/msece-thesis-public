@@ -1,7 +1,7 @@
 # 4K field-evaluation statistics
 
 `eval4k_stats.py` recomputes the statistics of the thesis section "Recognition over the Field of View: the
-Labelled 4K Recordings" (`sec:res-4k`) from the published tables in `data/field-4k-2026-10`. It is the validated
+Labeled 4K Recordings" (`sec:res-4k`) from the published tables in `data/field-4k-2026-10`. It is the validated
 primary implementation of that analysis with only its input layer, its provenance texts and the rater's name in one
 report line changed; `PORT-NOTES.md` lists every changed region and the column map from the label database to the
 public files.
@@ -70,7 +70,7 @@ run; the hashes are in `PROVENANCE.json` and `stats_full.json -> provenance`.
 - **Logistic fits.** Readable by eye (495 judged tracks) and consensus correct (334 readable tracks) on
   ln(w_max), with clip-bootstrap intervals (B = 2,000) of the slope and of the widths w50 and w90.
 - **Breakdowns.** By PREDICTED box-chain range and field angle at the closest observed sighting, by w_max, by the
-  labelling plan's bin, by clip; plan-bin migration; per-sighting rate over the raw and rectified field of view.
+  labeling plan's bin, by clip; plan-bin migration; per-sighting rate over the raw and rectified field of view.
 - **Blind audit.** Cohen's kappa of the 54 blind readings against the final verdicts (card bootstrap,
   B = 10,000), exact-string and character agreement.
 - **Error anatomy** of the 149 wrong consensus reads: ties, rank of the truth, edit distance, edit operations,
@@ -101,7 +101,7 @@ run; the hashes are in `PROVENANCE.json` and `stats_full.json -> provenance`.
 
 `STATS-RESULTS.md` is the readable report of all of the above, with the definitions and the analysis choices
 (sections 13 and 14). Its texts name the label database's tables and columns; `PORT-NOTES.md` maps them to the
-public columns. Some of them also cite the review tool used for the labelling, which is not published
+public columns. Some of them also cite the review tool used for the labeling, which is not published
 (`PORT-NOTES.md`, "Text inside the outputs"). `PROVENANCE.json` lists the sha256 of every output of the run,
 including `run_log.txt` and the two diagnostic figures `out/figures/legibility_system_vs_width_range.png` and
 `out/figures/fov_per_sighting_rate_raw_rectified.png`, which are not thesis figures and are not in

@@ -1,16 +1,16 @@
-# Labelled 4K field recordings (2026-10-11 and 2026-10-13)
+# Labeled 4K field recordings (2026-10-11 and 2026-10-13)
 
-Data behind Section "Recognition over the Field of View: the Labelled 4K Recordings" of the MSECE thesis
+Data behind Section "Recognition over the Field of View: the Labeled 4K Recordings" of the MSECE thesis
 (title and citation: `../../README.md`, `../../CITATION.cff`).
 41 native 3840x2160 dashcam clips (Vantrue N4 Pro, front channel, HEVC, 30 fps) were processed frame by frame on a
 Jetson Orin Nano with the thesis module (Appendix "Pipeline Configuration"; `../../pipeline/`). Every detection card
-the module produced (545 cards in the 40 clips with a detected vehicle) was labelled by one human rater from the
+the module produced (545 cards in the 40 clips with a detected vehicle) was labeled by one human rater from the
 plate crops.
 
 ## License and rights
 
 - License: CC BY 4.0 (`../../LICENSE-DATA`, `../../LICENSES/CC-BY-4.0.txt`). Copyright 2026 James Isaac Alois Kay;
-  the clips were recorded on 2026-10-11 and 2026-10-13 and labelled on 2026-11-24.
+  the clips were recorded on 2026-10-11 and 2026-10-13 and labeled on 2026-11-24.
 - License plates and plate strings are shown and listed as recorded (not blurred, not masked).
 - CC BY 4.0 Section 2(b)(1): publicity, privacy and similar personality rights are not licensed.
 - CC BY 4.0 Section 2(b)(2): trademark rights are not licensed. The camera maker's overlay logo, which appears in
@@ -58,7 +58,7 @@ Not here:
   (`mode` N) carry an audio track (AAC, mono, 16 kHz; the three time-lapse clips have none; read from the videos with
   ffprobe, not a column of `clips.csv`); the videos are therefore not published.
 - the full crop set: 7,009 PNG files, 908,699,953 bytes, including the 545 `best_native` crops above. It is
-  published as the GitHub release asset and Zenodo file `crops-field-4k-2026-10.zip` (909,564,989 bytes, sha256
+  published as a GitHub release asset (v1.0.0 and later), `crops-field-4k-2026-10.zip` (909,564,989 bytes, sha256
   `0c43475fe215c843abf0004034985653d091ca4e26fa392836fd349a49be8b61`; files stored uncompressed, in manifest order),
   which holds exactly the files of `crops_manifest.csv` at the paths in its `file` column (`crops/V####/<name>.png`; names per kind in the `file` column; for example
   `crops/V0001/best_native.png`). Unpacked in this folder, it adds the `crops/V####/` folders next to
@@ -95,7 +95,7 @@ t_first_video_s, t_last_video_s` (first and last plate sighting), `veh_t_first_v
 and last frame of the card's vehicle tracks, in seconds of video; empty for the same 45 cards), `capture_speedup` (as
 in `clips.csv`), `t_first_real_s, t_last_real_s` (the same in real time: `capture_speedup` x the video time),
 `w_min_px, w_max_px, w_best_px` (plate box width), `plate_conf_mean, veh_conf_mean`,
-`plan_range_m, plan_range_bin` (on-axis width model, used only to order the labelling), `plan_stratum` (far >= 10 m,
+`plan_range_m, plan_range_bin` (on-axis width model, used only to order the labeling), `plan_stratum` (far >= 10 m,
 near < 5 m, mid 5-10 m), `plan_mid_rank` (the fixed random order of the mid stratum: sort by sha256 of
 `plan-20261124:<vehicle_id>`), `top1_read, top1_accepted_read, position_vote, pos_shares, pos_n`, `module_outcome,
 module_consensus` (offline track rule on the telemetry), `D_box_*_m, az_deg_*` (PREDICTED box-chain range and azimuth
@@ -125,7 +125,7 @@ any member is mixed, else `readable` if a member has a truth, else `partial`, `c
 `blind_read` (a string, `?` per unreadable character, or `cannot read` / `not a plate` / `two vehicles`),
 `blind_date, rater`, and the later review result `review_verdict, review_truth, review_typed_string`.
 
-The 54 cards were drawn when the label database was built, before any card was labelled, with the blind rate 0.1 and
+The 54 cards were drawn when the label database was built, before any card was labeled, with the blind rate 0.1 and
 the seed 20261120 recorded in that database (which is not published). Of the 417 cards in priority tiers 1 and 2 of
 the review tool (tier 1: `n_accepted` >= 5, `n_sightings` >= 10 and `w_max_px` >= 40; tier 2, of the rest:
 `n_accepted` >= 1, or `n_sightings` >= 5 and `w_max_px` >= 30; the other 128 cards are tier 3), the draw takes the
@@ -145,7 +145,7 @@ changed afterwards (each `blind_read` field has exactly one `set` entry and no `
 
 ### label_log.csv
 `id` (order), `vehicle_id, field, old, new, action` (`set`, `changed`, `cleared`), `save_batch` (one page save of the
-review tool; 1,064 batches), `at` (local clock time of the labelling computer, 2026-11-24 01:28:43 to 15:44:28; no
+review tool; 1,064 batches), `at` (local clock time of the labeling computer, 2026-11-24 01:28:43 to 15:44:28; no
 UTC offset is recorded). The `field` names are those of the label database: `true_plate` is `labels.csv`
 `typed_string`, `reviewer` is `labels.csv` `rater`, and `blind_reviewer` is `blind_audit.csv` `rater`; the other
 names equal the column names of `labels.csv` and `blind_audit.csv`, and `verdict` values use the `labels.csv` names.
@@ -244,7 +244,7 @@ silent failure.
 Built from the label database (sha256 d17003035103b523..., not published) that the thesis statistics read. The 540
 tracks and their categories equal the statistics' `track_outcomes.csv`
 (`../../analysis/field-4k/reference-output/track_outcomes.csv`). The verdicts, transcriptions, merges, plate states,
-frame classes, notes and blind readings equal a CSV export of the label entries saved at the end of labelling on
+frame classes, notes and blind readings equal a CSV export of the label entries saved at the end of labeling on
 2026-11-24 (verdict names mapped one to one); the only difference is `candidate_no` on V0003 and V0111, which that
 export gives as `1` and the database (and `labels.csv`) leaves empty; both are `top1_correct` cards. All 7,009 crop
 files referenced by the database exist, and every crop PNG holds only image data (no text or time chunks).

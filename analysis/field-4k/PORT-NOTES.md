@@ -30,7 +30,7 @@ Line numbers are those of the port.
 | 8 | 785-792 | New check after the category block: `tracks.csv` must hold exactly the merge groups, members, categories and truths computed here. | Ties the published track table to the validated rule. |
 | 9 | 795 | The review-page JSON read (HTML file, regular expression, `json.loads`) is replaced by `page = {"rows": page_rows}`. | The page is not published; the three fields read from it (`rbin`, `clip`, `plan[0]`) are columns of `cards.csv`. |
 | 10 | 803-808 | `G` and `Rd` are both read from `sightings.csv` (`G` without the `read` column). The `dtype` entries of the two absent columns and the assert `alias_of == ""` / `label_vehicle_id == vehicle_id` are removed. | `sightings.csv` is the geometry CSV plus `read`, without `alias_of`, `label_vehicle_id` and `wall_time_local`; the export asserted both conditions on every row before dropping the columns. |
-| 11 | 1508-1518 | The check "label database unchanged during the run" becomes "every input unchanged" (all 16 inputs re-hashed and compared). Provenance: repository-relative `code` and input paths; `port_of_code_sha256`; `inputs_unchanged_after_run`; `telemetry_decompressed_sha256`. Removed: `label_db_sha256_after`, `label_plan` (seed) and `label_plan_stop` (mid stop), which came from the unpublished `meta` table. | Provenance only. The plan seed `plan-20261124` and the mid stratum (312 cards, all labelled) are documented in `data/field-4k-2026-10/README.md` and `cards.csv`. |
+| 11 | 1508-1518 | The check "label database unchanged during the run" becomes "every input unchanged" (all 16 inputs re-hashed and compared). Provenance: repository-relative `code` and input paths; `port_of_code_sha256`; `inputs_unchanged_after_run`; `telemetry_decompressed_sha256`. Removed: `label_db_sha256_after`, `label_plan` (seed) and `label_plan_stop` (mid stop), which came from the unpublished `meta` table. | Provenance only. The plan seed `plan-20261124` and the mid stratum (312 cards, all labeled) are documented in `data/field-4k-2026-10/README.md` and `cards.csv`. |
 | 12 | 1704 | `stats_full.json -> checks.label_db_unchanged` renamed `checks.inputs_unchanged` (value `true`). | There is no database in the port; the renamed check covers every input. |
 | 13 | 1741-1742 | PNG metadata `Description`: the port's code sha256 and the `sightings.csv` sha256 instead of the database sha256. | Provenance only; the pixels are unchanged. |
 | 14 | 1920-1925 | `STATS-RESULTS.md` line 3 (provenance sentence): names the public tables, the `sightings.csv` sha256 and the code sha256 of the port and of the ported file. | Provenance only. |
@@ -126,7 +126,7 @@ The definitions, the list of ambiguities and report sections 12-14 still name da
 example `vehicles.range_bin`, `sightings.accepted`, `verdicts.same_vehicle_as`). They are unchanged so that the
 outputs stay equal to the run behind the thesis; the column map above gives the public column for each.
 
-In the same way, three texts of the validated code and its outputs cite the review tool used for the labelling by
+In the same way, three texts of the validated code and its outputs cite the review tool used for the labeling by
 its file name, with function names, a version or line numbers: the category rule
 (`stats_full.json -> definitions.category` and section 13 of `STATS-RESULTS.md`) and the meaning of
 `vehicles.thesis_outcome` / `vehicles.thesis_consensus` and of `vehicles.pos_vote` (section 12). The review tool

@@ -3,10 +3,13 @@
 # are kept consistent by hand: same title, author, version, keywords, license and description.
 # Checked against the CFF 1.2.0 JSON schema on 2026-11-29 (no errors). A later check can use, for example:
 #   pipx run cffconvert --validate
-# Open items before the first release:
+# Open items:
 #   - an ORCID iD for James Isaac Alois Kay, if available (orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX");
-#   - after Zenodo has minted the DOI: uncomment `doi:` (the CONCEPT DOI, which resolves to the latest
-#     version), set `date-released` to the release date, and publish that change as a new release;
+#   - the Zenodo DOI. Zenodo has reserved 10.5281/zenodo.24663637 for the archive of this repository; the
+#     archive is not published yet and will be published only after the thesis is deposited with the
+#     university library, so the DOI does not resolve until then. After publication: uncomment `doi:`
+#     (the reserved version DOI, or the concept DOI, which resolves to the latest version), set
+#     `date-released` to the release date, and publish that change as a new release;
 #   - the thesis URL (ERAU Scholarly Commons) or its DOI under preferred-citation, when known.
 cff-version: 1.2.0
 message: >-
@@ -22,8 +25,8 @@ authors:
     given-names: James Isaac Alois
     email: james@jamesisaackay.com
     affiliation: Embry-Riddle Aeronautical University
-version: 1.0.0
-# doi: 10.5281/zenodo.XXXXXXX
+version: 1.0.1
+# doi: 10.5281/zenodo.24663637   # reserved, not published yet (see the open items above)
 # date-released: "2026-12-XX"
 repository-code: "https://github.com/ikay13/msece-thesis-public"
 url: "https://github.com/ikay13/msece-thesis-public"
@@ -42,7 +45,7 @@ keywords:
 abstract: >-
   Field data set, pipeline configuration and camera-calibration data with
   analysis scripts accompanying an MS in Electrical and Computer Engineering
-  thesis (Embry-Riddle Aeronautical University, 2026): labelled vehicle cards
+  thesis (Embry-Riddle Aeronautical University, 2026): labeled vehicle cards
   from native 3840x2160 dash-camera field recordings with their plate crops,
   hand-decided transcriptions, blind-audit readings and the logged reads of the
   Savant module; the configuration of that module (YOLOv8n, LPDNet, NvDCF and

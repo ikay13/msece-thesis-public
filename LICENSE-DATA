@@ -28,10 +28,11 @@ licenses.
 Suggested attribution (title, creator, source, license; from CITATION.cff):
   "Companion data and code for 'Distributed Edge ALPR System Using the Savant Framework:
   A Low-Cost Architecture for AMBER Alert Detection via Wireless Dash Camera'"
-  (version 1.0.0) by James Isaac Alois Kay, https://doi.org/10.5281/zenodo.XXXXXXX,
+  (version 1.0.1) by James Isaac Alois Kay, https://github.com/ikay13/msece-thesis-public,
   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-  (The DOI is a placeholder until Zenodo mints it at the first release; until then the source
-  is https://github.com/ikay13/msece-thesis-public.)
+  (Zenodo has reserved the DOI 10.5281/zenodo.24663637 for an archive of this repository. The
+  archive is not published yet: it will be published only after the thesis is deposited with
+  the university library, and the DOI does not resolve until then.)
 State any changes made to the data, as Section 3(a)(1)(B) of CC BY 4.0 requires.
 
 Notes:

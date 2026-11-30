@@ -3,7 +3,7 @@
 This repository is the public companion of the master's thesis "Distributed Edge ALPR System Using the Savant
 Framework: A Low-Cost Architecture for AMBER Alert Detection via Wireless Dash Camera" by James Isaac Alois Kay
 (MS in Electrical & Computer Engineering, Department of Electrical Engineering & Computer Science, Embry-Riddle
-Aeronautical University, Daytona Beach, Florida, December 2026). It holds the labelled 4K field data set, the
+Aeronautical University, Daytona Beach, Florida, December 2026). It holds the labeled 4K field data set, the
 configuration of the Savant module that produced the telemetry analyzed in the thesis (every read in
 `data/field-4k-2026-10/` and the validation runs), the run records, the camera calibration with
 its photographs, and the scripts behind the numbers of the 4K field evaluation, the pipeline appendix and the
@@ -15,10 +15,10 @@ to the printed table, figure and section numbers.
 
 | Path | Content | Thesis part | License |
 |---|---|---|---|
-| [`data/field-4k-2026-10/`](data/field-4k-2026-10/README.md) | Labels and telemetry of 41 native 3840x2160 clips (videos not included) of 2026-10-11 and 2026-10-13: 545 labelled detection cards (540 tracks), 45,081 plate sightings, the blind audit, the label log, 545 best plate crops, the crop manifest, the module telemetry and the run records | Section "Recognition over the Field of View: the Labelled 4K Recordings" | CC BY 4.0 |
+| [`data/field-4k-2026-10/`](data/field-4k-2026-10/README.md) | Labels and telemetry of 41 native 3840x2160 clips (videos not included) of 2026-10-11 and 2026-10-13: 545 labeled detection cards (540 tracks), 45,081 plate sightings, the blind audit, the label log, 545 best plate crops, the crop manifest, the module telemetry and the run records | Section "Recognition over the Field of View: the Labeled 4K Recordings" | CC BY 4.0 |
 | [`calibration/`](calibration/README.md) | 96 ChArUco photographs, the 96-image fisheye calibration, MATLAB and Python scripts with reference outputs, six figures; [`calibration/NUMBERS.md`](calibration/NUMBERS.md) maps the calibration numbers of the thesis to their scripts and lists those not reproduced here | Section "Camera Calibration & Measurement Geometry", Appendix "Calibration Data" | CC BY 4.0 (images, data, outputs); MIT (scripts) |
 | [`pipeline/`](pipeline/README.md) | the thesis module `module_thesis.yml` with its stages, the NvDCF tracker configuration, the compose file, the runner scripts, the model lock file and the run records of 2026-11-18 and 2026-11-23 | Appendix "Pipeline Configuration" | MIT; Savant-derived files Apache-2.0; tracker configuration MIT (NVIDIA); run records CC BY 4.0 |
-| [`analysis/`](analysis/README.md) | the offline read rules and the statistics of the 4K field evaluation, with reference outputs | Section "Recognition over the Field of View: the Labelled 4K Recordings" | MIT (code); CC BY 4.0 (reference outputs) |
+| [`analysis/`](analysis/README.md) | the offline read rules and the statistics of the 4K field evaluation, with reference outputs | Section "Recognition over the Field of View: the Labeled 4K Recordings" | MIT (code); CC BY 4.0 (reference outputs) |
 | `tools/` | read-only pre-publication checks: file sizes, image and PDF metadata, required files (`prepublish_check.py`); local paths in `.mat` files (`mat_path_scan.m`) | | MIT |
 | `LICENSE`, `LICENSE-DATA`, `LICENSES/`, `REUSE.toml`, `THIRD-PARTY-NOTICES.md` | license texts and the license of every path | | |
 | `CITATION.cff`, `.zenodo.json` | citation and archive metadata | | MIT |
@@ -49,8 +49,8 @@ License plates are shown as recorded. The crops show plates unblurred, and the t
   burned-in band with the GPS position, and 38 clips have an audio track.
 - **Model weights.** `pipeline/models/models.lock.yml` gives the name, size, MD5 and SHA-256 of the three model files
   (YOLOv8n, LPDNet, LPRNet), their download sources and their terms, and the digests of the two container images.
-- **The full crop set** (7,009 PNG files, 908,699,953 bytes). It is attached to the GitHub release and uploaded to the Zenodo
-  record as the file
+- **The full crop set** (7,009 PNG files, 908,699,953 bytes). It is attached to the GitHub releases (v1.0.0 and later)
+  as the file
   `crops-field-4k-2026-10.zip` (909,564,989 bytes, sha256
   `0c43475fe215c843abf0004034985653d091ca4e26fa392836fd349a49be8b61`), which holds exactly the files listed in
   `data/field-4k-2026-10/crops_manifest.csv` at the paths of its `file` column (`crops/V####/<name>.png`; names per kind in the `file` column). The 545
@@ -75,12 +75,13 @@ shows the preferred citation (the thesis), and the repository entry is in `CITAT
 - Kay, J. I. A. (2026). *Distributed Edge ALPR System Using the Savant Framework: A Low-Cost Architecture for AMBER
   Alert Detection via Wireless Dash Camera* [Master's thesis, Embry-Riddle Aeronautical University].
 - Kay, J. I. A. (2026). *Companion data and code for "Distributed Edge ALPR System Using the Savant Framework: A
-  Low-Cost Architecture for AMBER Alert Detection via Wireless Dash Camera"* (Version 1.0.0) [Data set]. Zenodo.
-  https://doi.org/10.5281/zenodo.XXXXXXX
+  Low-Cost Architecture for AMBER Alert Detection via Wireless Dash Camera"* (Version 1.0.1) [Data set]. GitHub.
+  https://github.com/ikay13/msece-thesis-public
 
-The DOI is a placeholder: Zenodo mints it for the first release (v1.0.0). `CITATION.cff`, `.zenodo.json`,
-`LICENSE-DATA` and this README then receive it in release v1.0.1; the concept DOI always resolves to the latest
-version.
+The GitHub repository is the published source. Zenodo has reserved the DOI 10.5281/zenodo.24663637 for an archive
+of this repository, but that archive is not published yet: it will be published only after the thesis is deposited
+with the university library, and the DOI does not resolve until then. A later release will add the DOI to
+`CITATION.cff`, `.zenodo.json`, `LICENSE-DATA` and this README.
 
 ## Quick checks
 
@@ -107,7 +108,7 @@ python -m pytest -q pipeline/tests analysis/tests
 
 Expected: every checksum line ends in `OK`, and the tests report `17 passed` (9 in `pipeline/tests`, 8 in
 `analysis/tests`; CPython 3.14.10, pytest 9.2.0, 2026-11-29). The checksums hold only on the stored bytes:
-`.gitattributes` turns off line-ending conversion, so a clone or the GitHub/Zenodo source archive keeps them.
+`.gitattributes` turns off line-ending conversion, so a clone or the source archive of a release keeps them.
 The MATLAB part of the calibration needs MATLAB (checked with R2026b Update 1) and the toolboxes listed in
 `calibration/README.md`; its Python part needs `calibration/requirements.txt`. The 4K statistics run as described
 in `analysis/README.md`.
